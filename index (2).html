@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>LG V60 All Files by Dark — Complete Mega Pack</title>
+<meta name="description" content="Every essential tool, ROM, root file and guide for the LG V60 ThinQ 5G (timelm) in one folder.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#f4f6fb; --muted:#aab3c7; --accent:#ff3d7f; --cyan:#3fd8ff; --violet:#7a5cff;
+  --head:"Sora","Segoe UI",system-ui,sans-serif;
+  --body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;color-scheme:dark}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.6 var(--body);background:#080b16;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+
+/* liquid background */
+.blobs{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(120% 80% at 50% 0%,#141a35 0%,#080b16 70%)}
+.blobs i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;animation:drift 28s ease-in-out infinite alternate}
+.blobs i:nth-child(1){width:46vmax;height:46vmax;left:-12vmax;top:-10vmax;background:var(--accent)}
+.blobs i:nth-child(2){width:40vmax;height:40vmax;right:-10vmax;top:18vh;background:var(--violet);animation-delay:-9s}
+.blobs i:nth-child(3){width:36vmax;height:36vmax;left:22vw;bottom:-16vmax;background:var(--cyan);opacity:.4;animation-delay:-17s}
+@keyframes drift{to{transform:translate(8vmax,6vmax) scale(1.18)}}
+@media (prefers-reduced-motion:reduce){.blobs i{animation:none}html{scroll-behavior:auto}}
+
+/* glass */
+.glass{
+  position:relative;border-radius:26px;
+  background:linear-gradient(145deg,rgba(255,255,255,.17),rgba(255,255,255,.05));
+  -webkit-backdrop-filter:blur(20px) saturate(1.7);backdrop-filter:blur(20px) saturate(1.7);
+  border:1px solid rgba(255,255,255,.2);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.06),0 18px 40px -12px rgba(0,0,0,.55);
+  overflow:hidden;
+}
+.glass::after{ /* specular light that follows the pointer */
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;opacity:0;transition:opacity .25s;
+  background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.22),transparent 60%);
+}
+.glass:hover::after{opacity:1}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:rgba(30,36,62,.92)}}
+
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+
+/* top pill */
+.top{position:sticky;top:12px;z-index:10;display:flex;justify-content:center;padding:12px 16px 0}
+.pill{display:flex;gap:4px;padding:5px;border-radius:999px}
+.pill button{font:600 .85rem var(--body);color:var(--muted);background:none;border:0;padding:8px 16px;border-radius:999px;cursor:pointer}
+.pill button[aria-pressed="true"]{color:#fff;background:rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+
+/* hero */
+.hero{padding:64px 0 36px;text-align:center}
+.hero h1{font:800 clamp(2.3rem,8vw,4.6rem)/1.02 var(--head);margin:0 0 10px;letter-spacing:-.03em}
+.hero h1 span{background:linear-gradient(90deg,#ff7aa8,#ffd1e0 40%,#8be9ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{font:600 clamp(1.05rem,3.2vw,1.35rem)/1.3 var(--head);margin:0 0 22px;color:#e7ebf6}
+.hero p{max-width:60ch;margin:0 auto 14px;color:var(--muted)}
+.hero p.ur{font-size:.95rem}
+.cta{display:inline-flex;align-items:center;gap:10px;margin-top:20px;padding:16px 30px;border-radius:999px;text-decoration:none;font:700 1.05rem var(--head);color:#fff;
+  background:linear-gradient(135deg,rgba(255,61,127,.85),rgba(122,92,255,.8));
+  border:1px solid rgba(255,255,255,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 14px 34px -8px rgba(255,61,127,.6);transition:transform .2s,box-shadow .2s}
+.cta:hover{transform:translateY(-2px) scale(1.02);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 20px 40px -8px rgba(255,61,127,.75)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:26px 0 0;padding:0;list-style:none}
+.chips li{padding:6px 14px;border-radius:999px;font-size:.82rem;color:var(--muted);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}
+
+h2.sec{font:700 1.5rem/1.2 var(--head);margin:48px 0 6px}
+.sec-sub{color:var(--muted);margin:0 0 20px;font-size:.95rem}
+
+/* folder grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.tile{padding:22px}
+.tile .ic{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;font-size:1.5rem;margin-bottom:14px;
+  background:linear-gradient(145deg,rgba(255,255,255,.25),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.25);box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.tile h3{font:700 1.08rem/1.3 var(--head);margin:0 0 8px}
+.tile p{margin:0;font-size:.92rem;color:#d3d9e8}
+.tile p.ur{color:var(--muted);margin-top:4px}
+.tile code{display:block;margin-top:12px;padding:8px 10px;border-radius:10px;background:rgba(0,0,0,.35);font:.78rem ui-monospace,Consolas,monospace;overflow-x:auto;color:#9fe9ff}
+.tile.wide{grid-column:1/-1;display:flex;gap:18px;align-items:flex-start}
+.tile.wide .ic{flex:none;margin:0;background:linear-gradient(145deg,rgba(255,61,127,.5),rgba(255,255,255,.08))}
+
+/* note */
+.note{padding:22px 26px;display:flex;gap:16px;align-items:flex-start;margin-top:28px;border-color:rgba(255,200,90,.4)}
+.note .ic{font-size:1.6rem;line-height:1}
+.note p{margin:0}
+.note p.ur{color:var(--muted);margin-top:4px}
+
+/* community */
+.com{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.com a{display:flex;align-items:center;gap:14px;padding:20px 22px;text-decoration:none;font-weight:600}
+.com a small{display:block;font-weight:400;color:var(--muted);font-size:.85rem}
+.com .ic{font-size:1.6rem}
+
+/* posts */
+.post{padding:22px 24px;margin-bottom:16px}
+.post .meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.post .tag{padding:2px 10px;border-radius:999px;font-size:.78rem;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);color:#d3d9e8}
+.post h3{font:700 1.2rem/1.3 var(--head);margin:0 0 6px}
+.post p{margin:0 0 12px;color:var(--muted)}
+.post details summary{cursor:pointer;font-weight:600;padding:6px 0;color:var(--cyan)}
+.post ol{margin:8px 0;padding-left:1.4em;max-width:68ch}
+.post li{margin:6px 0}
+.post pre{background:rgba(0,0,0,.4);padding:12px;border-radius:12px;overflow-x:auto;font:.82rem ui-monospace,Consolas,monospace;color:#9fe9ff}
+.btn{display:inline-block;padding:10px 20px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.92rem;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.btn:hover{background:rgba(255,255,255,.24)}
+
+footer{padding:56px 0 48px;text-align:center;color:var(--muted);font-size:.85rem}
+footer .tags{margin-top:10px;opacity:.7}
+
+.cta .en,.cta .ur,h2.sec .en,h2.sec .ur{display:block}
+.cta .ur{font:400 .8rem var(--body);opacity:.85}
+h2.sec .ur{font:400 .8rem var(--body);color:var(--muted);margin-top:2px}
+
+/* language switch */
+body[data-lang="en"] .ur{display:none}
+body[data-lang="ur"] .en{display:none}
+@media (max-width:560px){.tile.wide{flex-direction:column}.hero{padding-top:44px}}
+</style>
+</head>
+<body data-lang="both">
+<div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<nav class="top" aria-label="Language">
+  <div class="pill glass" role="group">
+    <button type="button" data-set="both" aria-pressed="true">EN + UR</button>
+    <button type="button" data-set="en" aria-pressed="false">English</button>
+    <button type="button" data-set="ur" aria-pressed="false">Roman Urdu</button>
+  </div>
+</nav>
+
+<header class="wrap hero">
+  <h1><span>LG V60</span><br>All Files by Dark</h1>
+  <div class="sub">Complete Mega Pack</div>
+  <p class="en">One folder. Every essential tool, ROM, root file and guide for the LG V60 ThinQ 5G (timelm). Root your device, flash a custom ROM, or fix network and IMEI issues. It is all here.</p>
+  <p class="ur">LG V60 users ke liye har zaroori file, tool aur guide ab ek hi Google Drive folder mein available hai. Chahe aapko root karna ho, custom ROM flash karni ho, ya network/IMEI issue fix karna ho, sab kuch yahan mil jayega.</p>
+  <a class="cta" id="cta" href="#" target="_blank" rel="noopener noreferrer">
+    <span>📥</span><span><span class="en">Download Complete Mega Pack</span><span class="ur" id="ctaur">Mega Pack Download Karein</span></span>
+  </a>
+  <ul class="chips"><li>LG V60 ThinQ 5G</li><li>timelm</li><li>Google Drive</li><li>Root</li><li>Custom ROM</li><li>EDL</li></ul>
+</header>
+
+<main class="wrap">
+  <h2 class="sec"><span class="en">What's inside</span><span class="ur">Is folder mein kya kuch hai</span></h2>
+  <p class="sec-sub en">Eleven folders in the Drive, from root modules to video tutorials.</p>
+  <p class="sec-sub ur">Drive mein gyarah folders hain, root modules se le kar video tutorials tak.</p>
+  <div class="grid" id="grid"></div>
+
+  <div class="note glass">
+    <div class="ic">⚠️</div>
+    <div>
+      <p class="en"><b>Important.</b> Always back up your data and carefully follow the guide before flashing any file.</p>
+      <p class="ur"><b>Zaroori hidayat.</b> Koi bhi file flash karne se pehle apne data ka backup zaroor bana lein aur guide ko dhyan se follow karein.</p>
+    </div>
+  </div>
+
+  <h2 class="sec"><span class="en">Join the community</span><span class="ur">Madad aur updates ke liye join karein</span></h2>
+  <p class="sec-sub en">Ask questions and get updates from other LG V60 users.</p>
+  <p class="sec-sub ur">Sawal poochein aur dosray LG V60 users se updates len.</p>
+  <div class="com" id="com"></div>
+
+  <h2 class="sec"><span class="en">More guides and links</span><span class="ur">Mazeed guides aur links</span></h2>
+  <div id="posts"></div>
+</main>
+
+<footer class="wrap">
+  <div>Unofficial community page. Flashing can erase your data and may void your warranty.</div>
+  <div class="tags">#LGV60 #LGV60ThinQ #LGV60Pakistani #Root #CustomROM #Flashing #AndroidMods #TechByDark</div>
+</footer>
+
+<script>
+/* =====================================================================
+   YAHAN SE EDIT KAREIN  (links, folders aur naye posts, sab yahin hain)
+   ===================================================================== */
+// Add guide entries to this array when you have them.
+const POSTS = [];
+
+const LINKS = {
+  drive:    "https://drive.google.com/drive/u/1/folders/1Z-9cEXo1MeruN2J1vz3JIfgAzn3FzxuB",
+  whatsapp: "https://chat.whatsapp.com/JCJh4ai1LYZAI7bbNQWkcy",
+  tgGroup:  "https://t.me/LG_V60_PAKISTANI",
+  tgChannel:"https://t.me/qcloudlgv60"
+};
+
+// [icon, folder name, English, Roman Urdu, (optional) file name]
+const FOLDERS = [
+  ["🛠️","ROOT Modules & Files","Magisk modules & essential root files","Zaroori root files aur modules"],
+  ["📶","Network & IMEI FIX","Complete signal & IMEI repair solutions","Signal aur IMEI repair ke complete solutions"],
+  ["⚙️","Kernal & Recovery","Custom kernels & custom recoveries","Custom kernels aur custom recoveries"],
+  ["💾","Flash IMG Files","Partition & boot/stock image files","Zaroori partition aur stock/boot files"],
+  ["🧰","Flash Tools","QFIL & other flashing tools","QFIL aur deegar flashing tools"],
+  ["🎨","Gapps & Rom UI","Custom ROMs, UI mods & Google Apps","Custom ROMs, UI mods aur Google Apps"],
+  ["📱","Dual Sim & Files","Dual SIM conversion & related files","Dual SIM conversion aur mutaliqa files"],
+  ["📦","APPS & Root","Useful root apps & utilities","Mufeed root apps aur utilities"],
+  ["🎥","Guide & Videos","Step-by-step video tutorials","Step-by-step video tutorials"],
+  ["🖼️","Guide With Img","Easy written guides with screenshots","Pictures ke saath asaan written guides"],
+  ["🔥","Firehose Loader","Ready-to-use file for EDL mode flashing","EDL mode flashing ke liye tayyar file","prog_ufs_firehose_8250_lge.elf"]
+];
+/* ================ Neeche code ko haath na lagayein ================ */
+
+function el(tag, cls, text){ const e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
+function safe(u){ try{ const x=new URL(u); return /^https?:$/.test(x.protocol)?x.href:null; }catch(e){ return null; } }
+function bi(parent, tag, en, ur){ // English + Roman Urdu pair
+  parent.append(el(tag,"en",en)); if(ur) parent.append(el(tag,"ur",ur));
+}
+
+// CTA
+const cta=document.getElementById("cta"); cta.href=safe(LINKS.drive)||"#";
+
+// folders
+const grid=document.getElementById("grid");
+FOLDERS.forEach(([ic,name,en,ur,file])=>{
+  const t=el("article","tile glass"+(file?" wide":""));
+  t.append(el("div","ic",ic));
+  const b=el("div");
+  b.append(el("h3","",name));
+  b.append(el("p","en",en)); b.append(el("p","ur",ur));
+  if(file) b.append(el("code","",file));
+  t.append(b); grid.append(t);
+});
+
+// community
+const com=document.getElementById("com");
+[["💬","WhatsApp Group","Join WhatsApp",LINKS.whatsapp],
+ ["✈️","Telegram Group","Join Telegram Group",LINKS.tgGroup],
+ ["📢","Telegram Channel","Join Channel",LINKS.tgChannel]].forEach(([ic,name,sub,url])=>{
+  const h=safe(url); if(!h) return;
+  const a=el("a","glass"); a.href=h; a.target="_blank"; a.rel="noopener noreferrer";
+  a.append(el("span","ic",ic));
+  const d=el("div"); d.append(document.createTextNode(name)); d.append(el("small","",sub)); a.append(d);
+  com.append(a);
+});
+
+// posts
+const posts=document.getElementById("posts");
+POSTS.forEach(p=>{
+  const a=el("article","post glass");
+  if(p.tags){ const m=el("div","meta"); p.tags.forEach(t=>m.append(el("span","tag",t))); a.append(m); }
+  a.append(el("h3","",p.title), el("p","",p.desc));
+  if(p.steps){
+    const d=el("details"); d.append(el("summary","","Show guide"));
+    const ol=el("ol"); p.steps.forEach(s=>ol.append(el("li","",s))); d.append(ol);
+    if(p.code){ const pre=el("pre"); pre.append(el("code","",p.code)); d.append(pre); }
+    a.append(d);
+  }
+  const h=p.url&&safe(p.url);
+  if(h){ const b=el("a","btn",p.btn||"Open"); b.href=h; b.target="_blank"; b.rel="noopener noreferrer"; a.append(b); }
+  posts.append(a);
+});
+
+// pointer light on glass
+document.addEventListener("pointermove",e=>{
+  const g=e.target.closest&&e.target.closest(".glass"); if(!g) return;
+  const r=g.getBoundingClientRect();
+  g.style.setProperty("--mx",(e.clientX-r.left)+"px");
+  g.style.setProperty("--my",(e.clientY-r.top)+"px");
+});
+
+// language switch
+document.querySelectorAll(".pill button").forEach(b=>b.addEventListener("click",()=>{
+  document.body.dataset.lang=b.dataset.set;
+  document.querySelectorAll(".pill button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+}));
+</script>
+</body>
+</html>
