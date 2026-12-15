@@ -54,12 +54,12 @@ label{display:block;font-weight:600;font-size:.8rem;color:#cdd5ea;margin:14px 0 
 .lb{position:fixed;inset:0;z-index:90;background:#04060ef0;display:none;place-items:center;padding:16px;cursor:zoom-out}.lb.on{display:grid}.lb img{max-width:100%;max-height:92vh;border-radius:10px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:99;background:#10162c;border:1px solid var(--line);padding:11px 18px;border-radius:99px;display:none;max-width:90vw;font-size:.9rem}.toast.on{display:block}
 table{width:100%;border-collapse:collapse}th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;font-size:.88rem;vertical-align:top}th{color:var(--mut);font-weight:600}.tw{overflow-x:auto}
-summary{cursor:pointer;font-weight:700}.fl details{margin-top:10px;border-top:1px solid var(--line);padding-top:6px}.fl summary{color:var(--gold);font-size:.88rem}.fl ol{padding-left:1.2em;font-size:.82rem;color:var(--mut);margin:6px 0 0}.gd details{border-top:1px solid var(--line);padding:6px 0}.gd summary{padding:8px 0}.bx code{background:#0b1020;padding:2px 6px;border-radius:6px;color:#9fe9ff;font-size:.85rem}.cmd{display:flex;gap:8px;align-items:center;margin:6px 0}.cmd code{flex:1;display:block;overflow-x:auto;white-space:nowrap;padding:9px 12px}.cg details{border-top:1px solid var(--line);padding:6px 0}.cg summary{padding:8px 0}.ph{display:block;margin:20px auto 0;width:min(86vw,400px);height:auto;filter:drop-shadow(0 28px 40px #000b) drop-shadow(0 0 40px #7a5cff55);animation:flt 5s ease-in-out infinite;will-change:transform}@keyframes flt{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-14px) rotate(1deg)}}@media (prefers-reduced-motion:reduce){.ph{animation:none}}
+summary{cursor:pointer;font-weight:700}.fl details{margin-top:10px;border-top:1px solid var(--line);padding-top:6px}.fl summary{color:var(--gold);font-size:.88rem}.fl ol{padding-left:1.2em;font-size:.82rem;color:var(--mut);margin:6px 0 0}.gd details{border-top:1px solid var(--line);padding:6px 0}.gd summary{padding:8px 0}.bx code{background:#0b1020;padding:2px 6px;border-radius:6px;color:#9fe9ff;font-size:.85rem}.cmd{display:flex;gap:8px;align-items:center;margin:6px 0}.cmd code{flex:1;display:block;overflow-x:auto;white-space:nowrap;padding:9px 12px}.cg details{border-top:1px solid var(--line);padding:6px 0}.cg summary{padding:8px 0}.th.m{display:flex;gap:2px}.th.m img{flex:1;min-width:0}.fc[hidden]{display:none}.ph{display:block;margin:20px auto 0;width:min(86vw,400px);height:auto;filter:drop-shadow(0 28px 40px #000b) drop-shadow(0 0 40px #7a5cff55);animation:flt 5s ease-in-out infinite;will-change:transform}@keyframes flt{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-14px) rotate(1deg)}}@media (prefers-reduced-motion:reduce){.ph{animation:none}}
 </style>
 </head>
 <body>
 <nav><div class="w"><a class="logo" href="#home">LG V60 <b>by Dark</b></a>
-<div class="links"><a href="#home">Home</a><a href="#roms">ROMs</a><a href="#guide">Flash Guide</a><a href="#kdz">Stock KDZ</a><a href="#network">Network &amp; NT-Code</a><a href="#crossflash">Crossflash</a><a href="#commands">Commands</a><a href="#files">Files</a><a href="#community">Community</a></div>
+<div class="links"><a href="#home">Home</a><a href="#roms" data-fold="">Folders</a><a href="#roms" data-fold="Thunder OS">Thunder OS</a><a href="#roms" data-fold="Custom ROMs">Custom ROMs</a><a href="#roms" data-fold="Guides">Guides</a><a href="#roms" data-fold="Stock ROMs (KDZ)">Stock ROM</a><a href="#roms" data-fold="Network Fix">Network Fix</a><a href="#roms" data-fold="ADB &amp; Fastboot">Commands</a><a href="#files">Files</a><a href="#community">Community</a></div>
 <a class="btn p" id="dl" target="_blank" rel="noopener noreferrer">Mega Pack</a></div></nav>
 
 <header class="hero" id="home"><div class="w">
@@ -73,10 +73,9 @@ summary{cursor:pointer;font-weight:700}.fl details{margin-top:10px;border-top:1p
 </div></header>
 
 <main class="w">
-<h2 class="t" id="roms">Latest ROMs &amp; Guides</h2><p class="sub">Click any post for screenshots, install steps and download links.</p>
+<h2 class="t" id="roms">Folders</h2><p class="sub">Folder chunein: Thunder OS, Custom ROMs, Guides, Stock ROM, Network Fix ya Commands.</p>
 <div class="bar" id="tabs"></div><div class="grid" id="posts"></div>
-
-<h2 class="t" id="guide">Basic ROM flashing guide</h2><p class="sub">ROM flash karne ka buniyadi tareeqa</p>
+<div class="fc" data-f="Guides" hidden><h2 class="t" id="guide">Basic ROM flashing guide</h2><p class="sub">ROM flash karne ka buniyadi tareeqa</p>
 <div class="bx" style="margin:0 0 16px;max-width:none">
 <h4 style="margin-top:0">Requirements / Zaroori cheezein</h4>
 <ul><li>Unlocked bootloader</li><li>Compatible OrangeFox or Lineage Recovery</li><li>Compatible OpenEU EA40G firmware</li><li>ADB &amp; Fastboot platform tools</li><li>ROM ZIP file</li></ul>
@@ -135,7 +134,22 @@ summary{cursor:pointer;font-weight:700}.fl details{margin-top:10px;border-top:1p
 <ol><li>Boot your LG V60 into custom recovery. (Recovery mode mein jayein)</li><li>Tap Advanced, then ADB Sideload, and swipe to start.</li><li>Connect the phone to your PC with a USB cable.</li><li>Open a platform-tools terminal and run:<br><code>adb devices</code><br><code>adb sideload ThunderOS.zip</code></li></ol>
 <p class="sub">Replace ThunderOS.zip with your exact downloaded filename. ThunderOS.zip ki jagah apni asal file ka naam likhein.</p></div>
 
-<h2 class="t" id="kdz">Stock firmware (KDZ) hub</h2><p class="sub">LG V60 ThinQ 5G (LMV600TM / EA / VM / AM) • Tool: LGUP (Partition DL / Upgrade) • Android 10, 11, 12, 13</p>
+<h2 class="t" id="crossflash">Crossflash &amp; Dual SIM guide</h2><p class="sub">Partition backup, erase aur LGUP crossflash ka tareeqa • LG V60 ThinQ 5G (timelm)</p>
+<div class="bx" style="margin:0 0 16px;max-width:none">
+<div class="warn" style="margin:0 0 14px">⚠️ <b>Critical warning / zaroori hidayat.</b> Never erase or overwrite sid_a, sid_b, abl_a, abl_b, or LUN 5 IMEI/Modem partitions without a verified backup! LGUP mein sid_a, sid_b, abl_a, abl_b ko kabhi select mat karein.</div>
+<div class="tw"><table><tr><th>Phase</th><th>Target partitions / files</th><th>Action (EN / UR)</th></tr>
+<tr><td>A: Engineering ABL</td><td>abl_a, abl_b (ABL_ENG_V60.bin)</td><td>Back up original abl_a &amp; abl_b first, then flash ABL_ENG_V60.bin to both slots.<br>Pehle abl_a aur abl_b ka backup lein, phir dono par ABL_ENG_V60.bin flash karein.</td></tr>
+<tr><td>B (1): Core radio &amp; FTM backup</td><td>ftm, op_a, op_b, modem_a, modem_b, sid_a, sid_b</td><td>Back up all 7 critical partitions before making changes.<br>Kisi bhi tabdeeli se pehle in 7 partitions ka mukammal backup lein.</td></tr>
+<tr><td>B (2): All LUN 5 partitions backup</td><td>ALIGN_TO_128K_2, modemst1, modemst2, fsg, fsc, mdm1m9kefs1, mdm1m9kefs2, mdm1m9kefs3, last_parti</td><td>Back up all 9 LUN 5 partitions (IMEI &amp; EFS calibration data).<br>Tamam 9 LUN 5 partitions (IMEI aur EFS data) ka backup lazmi banayein.</td></tr>
+<tr><td>C: Erase target partitions</td><td>ftm, op_a, op_b, modem_a, modem_b, sid_a, sid_b</td><td>Erase only these 7 partitions (do NOT erase LUN 5).<br>Sirf in 7 partitions ko erase karein, LUN 5 ko nahi.</td></tr>
+<tr><td>D: Crossflash via LGUP</td><td>Partition DL mode (all partitions EXCEPT sid_a, sid_b, abl_a, abl_b)</td><td>Open LGUP, select Partition DL, manually select ALL partitions EXCEPT sid_a, sid_b, abl_a and abl_b.<br>sid_a, sid_b, abl_a, abl_b ko chhor kar baqi sab partitions select karke flash karein.</td></tr></table></div>
+<h4>📶 Dual SIM steps (update DSDS v2.0)</h4>
+<ol><li><b>Install EA40G firmware and verify NTCODE.</b> Install <code>V600EA40g_00_0920.kdz</code> and make sure the NTCODE in FTM is set to <code>"1","FFF,FFF,FFFFFFFF,FFFFFFFF,11"</code></li>
+<li><b>Flash the Dual SIM images</b> (boot.img, OP.img, vbmeta.img, vbmeta_system.img) with QFIL, or with Fastboot:<br><code>fastboot flash boot boot.img</code><br><code>fastboot flash OP OP.img</code><br><code>fastboot flash vbmeta vbmeta.img</code><br><code>fastboot flash vbmeta_system vbmeta_system.img</code></li>
+<li><b>Engineering menu reset.</b> Open the dialer, dial <code>*#546368#*600#</code>, then go to SVC Menu, then Factory Reset (R&amp;D Only). Once the phone reboots, Dual SIM setup is complete.</li></ol></div>
+
+</div>
+<div class="fc" data-f="Stock ROMs (KDZ)" hidden><h2 class="t" id="kdz">Stock firmware (KDZ) hub</h2><p class="sub">LG V60 ThinQ 5G (LMV600TM / EA / VM / AM) • Tool: LGUP (Partition DL / Upgrade) • Android 10, 11, 12, 13</p>
 <div class="bx" style="margin:0 0 16px;max-width:none">
 <p>Official stock KDZ database for all regions and Android versions (141+ V60 builds, plus Velvet, Wing, G8, V50, V40, G7, V30, G6).</p>
 <p><a class="btn p" href="https://docs.google.com/spreadsheets/d/10G72--uM5viwszJt8eY0q5PUjC53yzS2jvncdiJPaEk/edit?usp=drivesdk" target="_blank" rel="noopener noreferrer">📊 Open KDZ master spreadsheet</a></p>
@@ -155,7 +169,8 @@ summary{cursor:pointer;font-weight:700}.fl details{margin-top:10px;border-top:1p
 <tr><td>🔥 V40 / G7 / V30 / G6</td><td>LMV409N, LMG710, VS996, LGMG600</td><td>546</td></tr></table></div>
 <div class="warn">⚠️ Before flashing any KDZ with LGUP (Partition DL), back up your LUN 5 (IMEI/Modem) and ftm partitions via QFIL, and NEVER overwrite abl_a, abl_b, sid_a or sid_b on crossflashed/unlocked devices.<br>KDZ flash se pehle QFIL se LUN 5 (IMEI/Modem) aur ftm ka backup lazmi banayein, aur abl_a, abl_b, sid_a, sid_b ko kabhi overwrite mat karein.</div></div>
 
-<h2 class="t" id="network">Network: NT-Code &amp; FTM fix</h2><p class="sub">NT-Code mismatch error aur serial number fix (crossflash ke baad) • Tools: HxD Hex Editor (offset 0x14000) &amp; QFIL</p>
+</div>
+<div class="fc" data-f="Network Fix" hidden><h2 class="t" id="network">Network: NT-Code &amp; FTM fix</h2><p class="sub">NT-Code mismatch error aur serial number fix (crossflash ke baad) • Tools: HxD Hex Editor (offset 0x14000) &amp; QFIL</p>
 <div class="bx" style="margin:0 0 16px;max-width:none">
 <div class="warn" style="margin:0 0 14px">⚠️ <b>Step 0: mandatory backups / zaroori backups.</b><br>1. Back up the ftm partition of your current ROM before crossflashing. (Crossflash se pehle maujooda ROM ke ftm ka backup lein.)<br>2. Back up the ftm partition of the newly flashed ROM after crossflashing. (Nayi ROM flash karne ke baad uske ftm ka backup lein.)</div>
 <h4 style="margin-top:0">Fixing the NT-Code error with HxD</h4>
@@ -170,26 +185,16 @@ summary{cursor:pointer;font-weight:700}.fl details{margin-top:10px;border-top:1p
 <p><a class="btn" href="https://shorturl.at/sHIR6" target="_blank" rel="noopener noreferrer">▶ Serial number fix video</a> <a class="btn" href="https://shorturl.at/uxEH6" target="_blank" rel="noopener noreferrer">YouTube channel</a></p>
 <p class="sub">Credits: lucasdessy &amp; Surgemanxx. Original XDA guide: <a href="https://xdaforums.com/t/v600am-guide-how-to-crossflash-your-at-t-v60.4535765/" target="_blank" rel="noopener noreferrer" style="color:var(--gold)">V600AM Guide: How to Crossflash Your AT&amp;T V60 (XDA Forums)</a></p></div>
 
-<h2 class="t" id="crossflash">Crossflash &amp; Dual SIM guide</h2><p class="sub">Partition backup, erase aur LGUP crossflash ka tareeqa • LG V60 ThinQ 5G (timelm)</p>
-<div class="bx" style="margin:0 0 16px;max-width:none">
-<div class="warn" style="margin:0 0 14px">⚠️ <b>Critical warning / zaroori hidayat.</b> Never erase or overwrite sid_a, sid_b, abl_a, abl_b, or LUN 5 IMEI/Modem partitions without a verified backup! LGUP mein sid_a, sid_b, abl_a, abl_b ko kabhi select mat karein.</div>
-<div class="tw"><table><tr><th>Phase</th><th>Target partitions / files</th><th>Action (EN / UR)</th></tr>
-<tr><td>A: Engineering ABL</td><td>abl_a, abl_b (ABL_ENG_V60.bin)</td><td>Back up original abl_a &amp; abl_b first, then flash ABL_ENG_V60.bin to both slots.<br>Pehle abl_a aur abl_b ka backup lein, phir dono par ABL_ENG_V60.bin flash karein.</td></tr>
-<tr><td>B (1): Core radio &amp; FTM backup</td><td>ftm, op_a, op_b, modem_a, modem_b, sid_a, sid_b</td><td>Back up all 7 critical partitions before making changes.<br>Kisi bhi tabdeeli se pehle in 7 partitions ka mukammal backup lein.</td></tr>
-<tr><td>B (2): All LUN 5 partitions backup</td><td>ALIGN_TO_128K_2, modemst1, modemst2, fsg, fsc, mdm1m9kefs1, mdm1m9kefs2, mdm1m9kefs3, last_parti</td><td>Back up all 9 LUN 5 partitions (IMEI &amp; EFS calibration data).<br>Tamam 9 LUN 5 partitions (IMEI aur EFS data) ka backup lazmi banayein.</td></tr>
-<tr><td>C: Erase target partitions</td><td>ftm, op_a, op_b, modem_a, modem_b, sid_a, sid_b</td><td>Erase only these 7 partitions (do NOT erase LUN 5).<br>Sirf in 7 partitions ko erase karein, LUN 5 ko nahi.</td></tr>
-<tr><td>D: Crossflash via LGUP</td><td>Partition DL mode (all partitions EXCEPT sid_a, sid_b, abl_a, abl_b)</td><td>Open LGUP, select Partition DL, manually select ALL partitions EXCEPT sid_a, sid_b, abl_a and abl_b.<br>sid_a, sid_b, abl_a, abl_b ko chhor kar baqi sab partitions select karke flash karein.</td></tr></table></div>
-<h4>📶 Dual SIM steps (update DSDS v2.0)</h4>
-<ol><li><b>Install EA40G firmware and verify NTCODE.</b> Install <code>V600EA40g_00_0920.kdz</code> and make sure the NTCODE in FTM is set to <code>"1","FFF,FFF,FFFFFFFF,FFFFFFFF,11"</code></li>
-<li><b>Flash the Dual SIM images</b> (boot.img, OP.img, vbmeta.img, vbmeta_system.img) with QFIL, or with Fastboot:<br><code>fastboot flash boot boot.img</code><br><code>fastboot flash OP OP.img</code><br><code>fastboot flash vbmeta vbmeta.img</code><br><code>fastboot flash vbmeta_system vbmeta_system.img</code></li>
-<li><b>Engineering menu reset.</b> Open the dialer, dial <code>*#546368#*600#</code>, then go to SVC Menu, then Factory Reset (R&amp;D Only). Once the phone reboots, Dual SIM setup is complete.</li></ol></div>
-
-<h2 class="t" id="commands">ADB, Fastboot &amp; EDL commands</h2><p class="sub">LG V60 command reference. Har command ke saath Copy button hai.</p>
+</div>
+<div class="fc" data-f="ADB & Fastboot" hidden><h2 class="t" id="commands">ADB, Fastboot &amp; EDL commands</h2><p class="sub">LG V60 command reference. Har command ke saath Copy button hai.</p>
 <div class="bx cg" style="margin:0 0 16px;max-width:none">
 <div class="warn" style="margin:0 0 14px">⚠️ <b>Partition safety.</b> This is a reference list, not a validated flashing recipe. Partition names, slot targets, image compatibility and syntax depend on your exact model, firmware, bootloader and Fastboot implementation. Wrong writes or erases to ABL, modem, FTM, SID, OP or userdata can cause boot failure, network loss or permanent data loss. Back up critical partitions before any partition operation.<br>Yeh sirf reference list hai, tested flashing recipe nahi. Koi bhi partition operation se pehle backup zaroor lein.</div>
 <div class="warn" style="margin:0 0 14px">ℹ️ <b>EDL note.</b> The EDL commands in sections 2 and 3 are experimental examples, not confirmed working LG V60 commands. Qualcomm 9008 detection is evidence of EDL mode; ADB disconnecting alone does not prove EDL.</div>
 <input id="cq" type="search" placeholder="Search commands… (e.g. sideload, vbmeta, edl)" aria-label="Search commands" style="width:100%;padding:10px 14px;border-radius:99px;border:1px solid var(--line);background:#0b1020;color:var(--ink);font:inherit;margin-bottom:10px">
 <div id="cmds"></div></div>
+
+</div>
+
 
 <h2 class="t" id="files">Drive folders</h2><p class="sub">Everything inside the Mega Pack. Mega Pack mein kya kuch hai.</p>
 <div class="files" id="fl"></div>
@@ -210,6 +215,7 @@ summary{cursor:pointer;font-weight:700}.fl details{margin-top:10px;border-top:1p
 <div id="panel" hidden><h2>👑 Add / edit post</h2><p class="sub">Sab kuch dropdown aur tick boxes se. Phir Publish file dabayein.</p>
 <form id="f" autocomplete="off">
 <div class="r2"><div><label for="cat">Category</label><select id="cat"></select></div><div><label for="rom">ROM / Item name</label><select id="rom"></select></div></div>
+<label for="fd">Folder (kis folder mein dikhana hai)</label><select id="fd"></select>
 <input id="romx" placeholder="Custom name" hidden style="margin-top:8px">
 <label for="title">Post title *</label><input id="title" required placeholder="e.g. LineageOS 20 for LG V60">
 <div class="r2"><div><label for="and">Android version</label><select id="and"></select></div><div><label for="st">Status</label><select id="st"><option value="stable">Stable</option><option value="beta">Beta</option><option value="test">Testing</option></select></div></div>
@@ -240,8 +246,8 @@ const LINKS={drive:"https://drive.google.com/drive/u/1/folders/1Z-9cEXo1MeruN2J1
 const FOLDERS=[["🛠️","ROOT Modules & Files","Magisk modules & root files","Zaroori root files aur modules","",["Back up your data", "Flash the ROM, then boot into Recovery", "Flash Magisk / ReSukiSU / BakaSU as optional package", "Reboot and install the Manager app"]],["📶","Network & IMEI FIX","Signal & IMEI repair","Signal aur IMEI repair","",["Back up ftm and all LUN 5 partitions first","Fix NT-Code mismatch: see the Network & NT-Code section","Crossflash steps: see the Crossflash & Dual SIM section","Never erase sid_a, sid_b, abl_a, abl_b without a backup"]],["⚙️","Kernal & Recovery","Custom kernels & recoveries","Custom kernels aur recoveries","",["Back up your data and boot image", "Download the kernel / recovery that matches your ROM", "Boot into custom recovery and flash the kernel ZIP", "For recovery: fastboot flash recovery recovery.img", "Reboot and test. If it bootloops, reflash the old one"]],["💾","Flash IMG Files","Partition & boot/stock images","Partition aur stock/boot files"],["🧰","Flash Tools","QFIL & flashing tools","QFIL aur flashing tools"],["🎨","Gapps & Rom UI","Custom ROMs, UI mods & GApps","Custom ROMs, UI mods, GApps","",["GApps only for Vanilla builds", "Flash GApps in recovery right after the ROM", "Reboot to System"]],["📱","Dual Sim & Files","Dual SIM conversion files","Dual SIM conversion files","",["Apply the EA40G Dual SIM patch on stock first", "Then flash the ROM", "Flash the AOSP Dual SIM patch as optional package if needed"]],["📦","APPS & Root","Useful root apps","Mufeed root apps"],["🎥","Guide & Videos","Video tutorials","Video tutorials"],["🖼️","Guide With Img","Guides with screenshots","Screenshots wali guides"],["🔥","Firehose Loader","EDL mode flashing file","EDL flashing ke liye file","prog_ufs_firehose_8250_lge.elf",["Back up LUN 5 (IMEI/Modem) and ftm first","Put the phone in EDL mode","Open QFIL and select this loader","Load the files and flash","Reboot"]]];
 // ===== Dropdown options: yahan naye options add kar sakte hain =====
 const OPT={
- cat:["ROM","Kernel","Recovery","Root","Tool","Network/IMEI","Guide","Other"],
- rom:["LineageOS","crDroid","PixelExperience","EvolutionX","Paranoid Android","Thunder OS","Infinity X","AlphaDroid","AxionOS","LunarisAOSP","Stock LG","Other (custom)"],
+ cat:["ROM","Stock ROM","Kernel","Recovery","Root","Tool","Network/IMEI","Guide","ADB/Fastboot","Other"],
+ rom:["LineageOS","crDroid","PixelExperience","EvolutionX","Paranoid Android","Thunder OS","Infinity X","AlphaDroid","AxionOS","LunarisAOSP","Stock LG","Not applicable","Other (custom)"],
  and:["Android 9","Android 10","Android 11","Android 12","Android 12L","Android 13","Android 14","Android 15","Android 16","Android 17","Not applicable"],
  host:["Google Drive","Mega","MediaFire","Telegram","GitHub","SourceForge","Other"],
  work:["WiFi","Mobile data","VoLTE","5G","Dual SIM","Camera","Fingerprint","Face unlock","Bluetooth","NFC","Audio","GPS","Fast charging","Root ready"]
@@ -266,24 +272,44 @@ FOLDERS.forEach(([i,n,en,ur,f,g])=>{const d=el("div","fl");d.append(el("i","",i)
 let posts=load(),unlocked=false,editId=null,shots=[],cat="All";
 function load(){try{const t=localStorage.getItem(DRAFT);if(t){const a=JSON.parse(t);if(Array.isArray(a))return a}}catch(e){}return JSON.parse(JSON.stringify(PUBLISHED))}
 function persist(){try{localStorage.setItem(DRAFT,JSON.stringify(posts));return true}catch(e){toast("Storage full. Publish file abhi karein ya screenshots kam karein.");return false}}
-function tabs(){const b=$("tabs");b.replaceChildren();["All",...OPT.cat].forEach(c=>{const t=el("button","tab"+(c===cat?" on":""),c);t.type="button";t.onclick=()=>{cat=c;tabs();render()};b.append(t)});
- const q=el("input");q.id="q";q.type="search";q.placeholder="Search…";q.setAttribute("aria-label","Search");q.value=window._q||"";q.oninput=()=>{window._q=q.value;render()};b.append(q)}
+OPT.folder=["Thunder OS","Custom ROMs","Guides","Stock ROMs (KDZ)","Network Fix","ADB & Fastboot","Other files"];
+const BUILTIN=["Guides","Stock ROMs (KDZ)","Network Fix","ADB & Fastboot"];
+const FICON={"Thunder OS":"⚡","Custom ROMs":"🎨","Guides":"📋","Stock ROMs (KDZ)":"💾","Network Fix":"📶","ADB & Fastboot":"💻","Other files":"📦"};
+const FDESC={"Thunder OS":"Thunder OS ke saare versions, 1.0 se 1.5 tak.","Custom ROMs":"Evolution X, crDroid, Infinity X, AlphaDroid, AxionOS, LunarisAOSP aur doosri custom ROMs.","Guides":"Flash guides: ROM, kernel, recovery, root, Thunder OS 1.2, crossflash aur Dual SIM.","Stock ROMs (KDZ)":"Official LG stock firmware (KDZ) database aur LGUP ki info.","Network Fix":"NT-Code table, FTM fix aur serial number repair.","ADB & Fastboot":"ADB, Fastboot aur EDL commands, copy button ke saath.","Other files":"Kernel, recovery, root aur baqi files."};
+let fold=null;
+function catFolder(cat,rom){return cat==="ROM"?(rom==="Thunder OS"?"Thunder OS":"Custom ROMs"):({"Guide":"Guides","Stock ROM":"Stock ROMs (KDZ)","Network/IMEI":"Network Fix","ADB/Fastboot":"ADB & Fastboot"}[cat]||"Other files")}
+function folderOf(p){return p.folder||catFolder(p.cat,p.rom)}
+function openFolder(f){fold=f||null;window._q="";tabs();render();$("roms").scrollIntoView()}
+document.querySelectorAll("[data-fold]").forEach(a=>a.onclick=e=>{e.preventDefault();openFolder(a.dataset.fold)});
+function tabs(){const b=$("tabs");b.replaceChildren();
+ if(fold){const k=el("button","btn s","← All folders");k.type="button";k.onclick=()=>{fold=null;tabs();render()};b.append(k,el("b","",(FICON[fold]||"📁")+" "+fold))}
+ const q=el("input");q.id="q";q.type="search";q.placeholder="Search all folders…";q.setAttribute("aria-label","Search");q.value=window._q||"";q.oninput=()=>{window._q=q.value;render()};b.append(q)}
+function card(p){const c=el("article","card");c.tabIndex=0;
+ const th=el("div","th");const s=(p.shots||[]).filter(okImg)[0];if(s){const i=el("img");i.src=s;i.alt=p.title;i.loading="lazy";th.append(i)}else th.textContent="📱";
+ const b=el("div","cb");const tg=el("div","tg");
+ if(p.status)tg.append(el("span","tag "+p.status,{stable:"Stable",beta:"Beta",test:"Testing"}[p.status]));
+ [folderOf(p),p.android,p.build].forEach(x=>{if(x&&x!=="Not applicable")tg.append(el("span","tag",x))});
+ b.append(tg,el("h3","",p.title));if(p.desc)b.append(el("p","",p.desc.length>90?p.desc.slice(0,90)+"…":p.desc));
+ c.append(th,b);c.onclick=()=>open(p);c.onkeydown=e=>{if(e.key==="Enter")open(p)};return c}
 function render(){
  $("sc").textContent=posts.length;const g=$("posts");g.replaceChildren();
+ document.querySelectorAll(".fc").forEach(e=>e.hidden=!(fold&&e.dataset.f===fold&&!(window._q||"")));
  const q=(window._q||"").toLowerCase();
- const l=posts.filter(p=>(cat==="All"||p.cat===cat)&&(!q||[p.title,p.rom,p.android,p.desc,p.cat].join(" ").toLowerCase().includes(q)));
- if(!l.length){g.append(el("p","sub",posts.length?"Kuch nahi mila.":"Abhi koi post nahi. Jald aa raha hai!"));return}
- l.forEach(p=>{const c=el("article","card");c.tabIndex=0;
-  const th=el("div","th");const s=(p.shots||[]).filter(okImg)[0];if(s){const i=el("img");i.src=s;i.alt=p.title;i.loading="lazy";th.append(i)}else th.textContent="📱";
-  const b=el("div","cb");const tg=el("div","tg");
-  if(p.status)tg.append(el("span","tag "+p.status,{stable:"Stable",beta:"Beta",test:"Testing"}[p.status]));
-  [p.cat,p.android,p.build].forEach(x=>{if(x&&x!=="Not applicable")tg.append(el("span","tag",x))});
-  b.append(tg,el("h3","",p.title));if(p.desc)b.append(el("p","",p.desc.length>90?p.desc.slice(0,90)+"…":p.desc));
-  c.append(th,b);c.onclick=()=>open(p);c.onkeydown=e=>{if(e.key==="Enter")open(p)};g.append(c)})
+ if(!fold&&!q){
+  OPT.folder.forEach(f=>{const l=posts.filter(p=>folderOf(p)===f);if(!l.length&&!unlocked&&!BUILTIN.includes(f))return;
+   const c=el("article","card");c.tabIndex=0;const th=el("div","th m");
+   const im=l.map(p=>(p.shots||[]).filter(okImg)[0]).filter(Boolean).slice(0,3);
+   if(im.length)im.forEach(u=>{const i=el("img");i.src=u;i.alt="";i.loading="lazy";th.append(i)});else th.textContent=FICON[f]||"📁";
+   const b=el("div","cb");b.append(el("h3","",(FICON[f]||"📁")+" "+f),el("p","",FDESC[f]||""));const tg=el("div","tg");tg.append(el("span","tag",l.length+(l.length===1?" post":" posts")));if(BUILTIN.includes(f))tg.append(el("span","tag stable","Built-in guide"));b.append(tg);
+   c.append(th,b);const go=()=>openFolder(f);c.onclick=go;c.onkeydown=e=>{if(e.key==="Enter")go()};g.append(c)});
+  if(!g.children.length)g.append(el("p","sub","Abhi koi post nahi. Jald aa raha hai!"));return}
+ const l=posts.filter(p=>(!fold||folderOf(p)===fold)&&(!q||[p.title,p.rom,p.android,p.desc,p.cat,folderOf(p)].join(" ").toLowerCase().includes(q)));
+ if(!l.length){if(!(fold&&BUILTIN.includes(fold)&&!q))g.append(el("p","sub","Kuch nahi mila."));return}
+ l.forEach(p=>g.append(card(p)))
 }
 function open(p){
  const v=$("vb");v.replaceChildren();v.append(el("h2","",p.title));
- v.append(el("p","sub",[p.rom,p.android,p.size,p.credit&&"by "+p.credit,p.date].filter(Boolean).join("  •  ")));
+ v.append(el("p","sub",[p.rom,p.android,p.size,p.credit&&"by "+p.credit,p.date].filter(x=>x&&x!=="Not applicable").join("  •  ")));
  const sh=(p.shots||[]).filter(okImg);if(sh.length){const d=el("div","sh");sh.forEach(u=>{const i=el("img");i.src=u;i.alt="Screenshot";i.onclick=()=>{$("lbi").src=u;$("lb").classList.add("on")};d.append(i)});v.append(d)}
  if(p.chg)v.append(el("h4","","📝 Changelog"),el("p","pre",p.chg.split("|").map(x=>"• "+x.trim()).join("\n")));
  if(p.nen)v.append(el("h4","","ℹ️ Notes"),el("p","pre",p.nen));if(p.nur)v.append(el("p","pre",p.nur));
@@ -302,9 +328,10 @@ $("view").onclick=e=>{if(e.target.id==="view")close_()};$("lb").onclick=()=>$("l
 document.onkeydown=e=>{if(e.key==="Escape"){$("lb").classList.remove("on");close_();$("adm").classList.remove("on")}};
 
 // ===== admin =====
-opts($("cat"),OPT.cat);opts($("rom"),OPT.rom);opts($("and"),OPT.and);opts($("host"),OPT.host);opts($("mt"),Object.keys(METHODS));
+opts($("cat"),OPT.cat);opts($("fd"),OPT.folder);opts($("rom"),OPT.rom);opts($("and"),OPT.and);opts($("host"),OPT.host);opts($("mt"),Object.keys(METHODS));
 OPT.work.forEach(w=>{const l=el("label");const i=el("input");i.type="checkbox";i.value=w;l.append(i,document.createTextNode(w));$("wk").append(l)});
-$("rom").onchange=()=>{$("romx").hidden=$("rom").value.indexOf("Other")!==0};
+function autoFold(){$("fd").value=catFolder($("cat").value,$("rom").value)}
+$("rom").onchange=()=>{$("romx").hidden=$("rom").value.indexOf("Other")!==0;autoFold()};$("cat").onchange=()=>{if($("cat").value!=="ROM")$("rom").value="Not applicable";else if($("rom").value==="Not applicable")$("rom").value="LineageOS";$("romx").hidden=true;autoFold()};
 $("mt").onchange=()=>{const m=METHODS[$("mt").value];if(m&&m.length)$("stp").value=m.join("\n")};
 function admOpen(){$("adm").classList.add("on");$("gate").hidden=unlocked;$("panel").hidden=!unlocked;if(!unlocked)$("pw").focus()}
 $("openAdm").onclick=admOpen;document.querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>$("adm").classList.remove("on"));
@@ -314,17 +341,17 @@ if(location.hash==="#admin")admOpen();
 function compress(f){return new Promise((ok,no)=>{const r=new FileReader();r.onerror=no;r.onload=()=>{const i=new Image();i.onerror=no;i.onload=()=>{const k=Math.min(1,1000/Math.max(i.width,i.height)),w=Math.round(i.width*k),h=Math.round(i.height*k),c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(i,0,0,w,h);ok(c.toDataURL("image/jpeg",.78))};i.src=r.result};r.readAsDataURL(f)})}
 function prev(){const p=$("pv");p.replaceChildren();shots.forEach((u,n)=>{const d=el("div"),i=el("img");i.src=u;i.alt="";const x=el("button","","×");x.type="button";x.onclick=()=>{shots.splice(n,1);prev()};d.append(i,x);p.append(d)})}
 $("sf").onchange=async e=>{for(const f of e.target.files){try{shots.push(await compress(f))}catch(x){toast("Image load nahi hui")}}e.target.value="";prev()};
-function reset(){$("f").reset();shots=[];editId=null;prev();$("romx").hidden=true;$("sv").textContent="Add post";$("ce").hidden=true}
+function reset(){$("f").reset();shots=[];autoFold();editId=null;prev();$("romx").hidden=true;$("sv").textContent="Add post";$("ce").hidden=true}
 $("ce").onclick=reset;
 function edit(id){const p=posts.find(z=>z.id===id);if(!p)return;editId=id;admOpen();
- $("cat").value=p.cat||"Other";const known=OPT.rom.includes(p.rom);$("rom").value=known?p.rom:"Other (custom)";$("romx").hidden=known;$("romx").value=known?"":(p.rom||"");
+ $("cat").value=p.cat||"Other";$("fd").value=folderOf(p);const known=OPT.rom.includes(p.rom);$("rom").value=known?p.rom:"Other (custom)";$("romx").hidden=known;$("romx").value=known?"":(p.rom||"");
  $("title").value=p.title||"";$("and").value=p.android||OPT.and[0];$("st").value=p.status||"stable";$("bld").value=p.build||"GApps";$("cr").value=p.credit||"";$("ds").value=p.desc||"";
  $("host").value=p.host||OPT.host[0];$("sz").value=p.size||"";$("u1").value=p.url||"";$("u2").value=p.url2||"";$("lk").value=(p.links||[]).map(x=>x.t+" | "+x.u).join("\n");$("chg").value=p.chg||"";$("nen").value=p.nen||"";$("nur").value=p.nur||"";$("stp").value=(p.steps||[]).join("\n");$("bug").value=p.bugs||"";
  document.querySelectorAll("#wk input").forEach(i=>i.checked=(p.work||[]).includes(i.value));shots=(p.shots||[]).slice();prev();$("sv").textContent="Save changes";$("ce").hidden=false}
 $("f").onsubmit=e=>{e.preventDefault();const u1=$("u1").value.trim(),u2=$("u2").value.trim();
  if((u1&&!safe(u1))||(u2&&!safe(u2))){toast("Link http:// ya https:// se start hona chahiye");return}
  const rv=$("rom").value.indexOf("Other")===0?$("romx").value.trim():$("rom").value;
- const p={id:editId||"p"+Date.now().toString(36),cat:$("cat").value,rom:rv,title:$("title").value.trim(),android:$("and").value,status:$("st").value,build:$("bld").value,credit:$("cr").value.trim(),desc:$("ds").value.trim(),host:$("host").value,size:$("sz").value.trim(),url:u1,url2:u2,links:$("lk").value.split("\n").map(l=>{const[t,...r]=l.split("|");return{t:t.trim(),u:r.join("|").trim()}}).filter(x=>x.t&&safe(x.u)),chg:$("chg").value.trim(),nen:$("nen").value.trim(),nur:$("nur").value.trim(),credits:editId?((posts.find(z=>z.id===editId)||{}).credits||""):"",
+ const p={id:editId||"p"+Date.now().toString(36),cat:$("cat").value,folder:$("fd").value,rom:rv,title:$("title").value.trim(),android:$("and").value,status:$("st").value,build:$("bld").value,credit:$("cr").value.trim(),desc:$("ds").value.trim(),host:$("host").value,size:$("sz").value.trim(),url:u1,url2:u2,links:$("lk").value.split("\n").map(l=>{const[t,...r]=l.split("|");return{t:t.trim(),u:r.join("|").trim()}}).filter(x=>x.t&&safe(x.u)),chg:$("chg").value.trim(),nen:$("nen").value.trim(),nur:$("nur").value.trim(),credits:editId?((posts.find(z=>z.id===editId)||{}).credits||""):"",
   steps:$("stp").value.split("\n").map(s=>s.trim()).filter(Boolean),work:[...document.querySelectorAll("#wk input:checked")].map(i=>i.value),bugs:$("bug").value.trim(),shots:shots.slice(),
   date:editId?(posts.find(z=>z.id===editId)||{}).date:new Date().toISOString().slice(0,10)};
  posts=editId?posts.map(z=>z.id===editId?p:z):[p,...posts];
