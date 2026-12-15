@@ -1,7 +1,6 @@
-# LG-V60-FILES
 <div align="center">
 
-# ⚡ LG V60 FILES
+# ⚡ LG V60 FILES BY  DARK
 
 ### THE ULTIMATE LG V60 THINQ 5G RESOURCE HUB
 
