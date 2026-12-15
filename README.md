@@ -49,7 +49,7 @@ for the **LG V60 ThinQ 5G**.
 
 ## 🌐 OFFICIAL WEBSITE
 
-**https://www.shakeelahmed.cv/**
+**(https://www.lgv60.dev/)/**
 
 Browse the resource collection and access LG V60 files through the website.
 
