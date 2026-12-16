@@ -55,15 +55,59 @@ label{display:block;font-weight:600;font-size:.8rem;color:#cdd5ea;margin:14px 0 
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:99;background:#10162c;border:1px solid var(--line);padding:11px 18px;border-radius:99px;display:none;max-width:90vw;font-size:.9rem}.toast.on{display:block}
 table{width:100%;border-collapse:collapse}th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;font-size:.88rem;vertical-align:top}th{color:var(--mut);font-weight:600}.tw{overflow-x:auto}
 summary{cursor:pointer;font-weight:700}.fl details{margin-top:10px;border-top:1px solid var(--line);padding-top:6px}.fl summary{color:var(--gold);font-size:.88rem}.fl ol{padding-left:1.2em;font-size:.82rem;color:var(--mut);margin:6px 0 0}.gd details{border-top:1px solid var(--line);padding:6px 0}.gd summary{padding:8px 0}.bx code{background:#0b1020;padding:2px 6px;border-radius:6px;color:#9fe9ff;font-size:.85rem}.cmd{display:flex;gap:8px;align-items:center;margin:6px 0}.cmd code{flex:1;display:block;overflow-x:auto;white-space:nowrap;padding:9px 12px}.cg details{border-top:1px solid var(--line);padding:6px 0}.cg summary{padding:8px 0}.th.m{display:flex;gap:2px}.th.m img{flex:1;min-width:0}.fc[hidden]{display:none}.ph{display:block;margin:20px auto 0;width:min(86vw,400px);height:auto;filter:drop-shadow(0 28px 40px #000b) drop-shadow(0 0 40px #7a5cff55);animation:flt 5s ease-in-out infinite;will-change:transform}@keyframes flt{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-14px) rotate(1deg)}}@media (prefers-reduced-motion:reduce){.ph{animation:none}}
+nav .w{flex-wrap:wrap;height:auto;gap:8px 12px;padding-top:10px;padding-bottom:10px}
+nav #dl{margin-left:auto;padding:8px 16px}
+.links{order:3;width:100%;margin:0;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;overflow:visible}
+.links a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;border:1px solid var(--line);border-radius:10px;background:var(--card);text-align:center;font-size:.74rem;line-height:1.2;color:#cdd5ea}
+.links a i{font-style:normal;font-size:1.05rem}
+.links a:hover,.links a:active{border-color:var(--acc2);color:#fff}
+@media(min-width:700px){.links a{flex-direction:row;justify-content:center;gap:6px;font-size:.85rem;padding:8px 6px}}
+@media(max-width:699px){nav{position:static}html{scroll-padding-top:8px}.logo{font-size:1rem}}
+
+/* ===== Liquid glass premium + animations ===== */
+.blobs{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(120% 80% at 50% 0,#141a35 0%,#080b16 70%)}
+.blobs i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;animation:drift 26s ease-in-out infinite alternate}
+.blobs i:nth-child(1){width:46vmax;height:46vmax;left:-12vmax;top:-10vmax;background:#ff3d7f}
+.blobs i:nth-child(2){width:40vmax;height:40vmax;right:-10vmax;top:18vh;background:#7a5cff;animation-delay:-9s}
+.blobs i:nth-child(3){width:36vmax;height:36vmax;left:22vw;bottom:-16vmax;background:#3fd8ff;opacity:.35;animation-delay:-17s}
+@keyframes drift{to{transform:translate(8vmax,6vmax) scale(1.18)}}
+.card,.fl,.com a,.links a{position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.04));-webkit-backdrop-filter:blur(18px) saturate(1.7);backdrop-filter:blur(18px) saturate(1.7);border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.06),0 18px 40px -14px rgba(0,0,0,.6)}
+.card{border-radius:22px;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s;animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
+.card::after,.fl::after,.com a::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.26),transparent 60%)}
+.card:hover::after,.fl:hover::after,.com a:hover::after{opacity:1}
+.card::before{content:"";position:absolute;top:0;bottom:0;left:0;width:55%;pointer-events:none;z-index:2;background:linear-gradient(115deg,transparent 20%,rgba(255,255,255,.28) 50%,transparent 80%);transform:translateX(-130%) skewX(-12deg);transition:transform .9s ease}
+.card:hover::before{transform:translateX(260%) skewX(-12deg)}
+.card:hover{transform:translateY(-7px) scale(1.015);border-color:rgba(255,255,255,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 26px 50px -14px rgba(122,92,255,.55)}
+.card .th{margin:8px 8px 0;border-radius:16px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.15)}
+.card .th img{transition:transform .7s cubic-bezier(.2,.8,.2,1)}.card:hover .th img{transform:scale(1.1)}
+.card .cb h3{font-size:1.08rem}
+.fl,.com a{border-radius:18px;transition:transform .3s,box-shadow .3s}.fl:hover,.com a:hover{transform:translateY(-4px)}
+.links a{border-radius:12px}.links a:hover{transform:translateY(-2px)}
+.bx{background:linear-gradient(145deg,rgba(26,34,62,.92),rgba(16,22,44,.92));-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-color:rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 24px 60px -20px #000}
+nav{background:rgba(11,15,29,.55);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6)}
+.hero{background:none}
+.vip{position:relative;overflow:hidden;font-size:.85rem;padding:6px 18px;animation:vglow 3s ease-in-out infinite}
+.vip::after{content:"";position:absolute;top:0;bottom:0;left:0;width:50%;background:linear-gradient(110deg,transparent 20%,rgba(255,255,255,.85) 50%,transparent 80%);transform:translateX(-130%) skewX(-15deg);animation:vshine 3.2s ease-in-out infinite}
+@keyframes vshine{0%,35%{transform:translateX(-130%) skewX(-15deg)}75%,100%{transform:translateX(330%) skewX(-15deg)}}
+@keyframes vglow{0%,100%{box-shadow:0 6px 22px -6px rgba(255,180,60,.55)}50%{box-shadow:0 8px 34px -2px rgba(255,180,60,.95)}}
+.hero h1 span{background:linear-gradient(90deg,#ff3d7f,#ffb3d0,#7a5cff,#3fd8ff,#ff3d7f);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 7s linear infinite}
+@keyframes flow{to{background-position:300% 0}}
+.hero .vip,.hero h1,.hero p,.hero .b,.hero .stats{animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
+.hero h1{animation-delay:.1s}.hero p{animation-delay:.2s}.hero .b{animation-delay:.3s}.hero .stats{animation-delay:.4s}
+.btn.p{background-size:200% 100%;transition:transform .25s,box-shadow .25s}.btn.p:hover{transform:translateY(-2px);box-shadow:0 12px 28px -8px rgba(255,61,127,.7)}
+@keyframes rise{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:none}}
+#posts .card:nth-child(1){animation-delay:70ms}#posts .card:nth-child(2){animation-delay:140ms}#posts .card:nth-child(3){animation-delay:210ms}#posts .card:nth-child(4){animation-delay:280ms}#posts .card:nth-child(5){animation-delay:350ms}#posts .card:nth-child(6){animation-delay:420ms}#posts .card:nth-child(7){animation-delay:490ms}#posts .card:nth-child(8){animation-delay:560ms}#posts .card:nth-child(9){animation-delay:630ms}#posts .card:nth-child(10){animation-delay:700ms}#posts .card:nth-child(11){animation-delay:770ms}#posts .card:nth-child(12){animation-delay:840ms}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
 <nav><div class="w"><a class="logo" href="#home">LG V60 <b>by Dark</b></a>
-<div class="links"><a href="#home">Home</a><a href="#roms" data-fold="">Folders</a><a href="#roms" data-fold="Thunder OS">Thunder OS</a><a href="#roms" data-fold="Custom ROMs">Custom ROMs</a><a href="#roms" data-fold="Guides">Guides</a><a href="#roms" data-fold="Stock ROMs (KDZ)">Stock ROM</a><a href="#roms" data-fold="Network Fix">Network Fix</a><a href="#roms" data-fold="ADB &amp; Fastboot">Commands</a><a href="#files">Files</a><a href="#community">Community</a></div>
+<div class="links"><a href="#roms" data-fold=""><i>📁</i>Folders</a><a href="#roms" data-fold="Thunder OS"><i>⚡</i>Thunder OS</a><a href="#roms" data-fold="Custom ROMs"><i>🎨</i>Custom ROMs</a><a href="#roms" data-fold="Guides"><i>📋</i>Guides</a><a href="#roms" data-fold="Stock ROMs (KDZ)"><i>💾</i>Stock ROM</a><a href="#roms" data-fold="Network Fix"><i>📶</i>Network Fix</a><a href="#roms" data-fold="ADB &amp; Fastboot"><i>💻</i>Commands</a><a href="#roms" data-fold="Modules &amp; Patches"><i>🧩</i>Modules</a><a href="#roms" data-fold="Drive Mega Pack"><i>📥</i>Drive Files</a><a href="#community"><i>💬</i>Community</a></div>
 <a class="btn p" id="dl" target="_blank" rel="noopener noreferrer">Mega Pack</a></div></nav>
 
 <header class="hero" id="home"><div class="w">
-<span class="vip">👑 VIP</span>
+<span class="vip">👑 Dark</span>
 <h1><span>LG V60</span> ROMs, Root &amp; Tools</h1>
 <p>Every essential file, custom ROM and install guide for the LG V60 ThinQ 5G (timelm), all in one place.</p>
 <p>LG V60 ke liye har zaroori file, ROM aur guide ek hi jagah.</p>
@@ -73,7 +117,7 @@ summary{cursor:pointer;font-weight:700}.fl details{margin-top:10px;border-top:1p
 </div></header>
 
 <main class="w">
-<h2 class="t" id="roms">Folders</h2><p class="sub">Folder chunein: Thunder OS, Custom ROMs, Guides, Stock ROM, Network Fix ya Commands.</p>
+<h2 class="t" id="roms">Browse folders</h2><p class="sub">Apna folder chunein aur seedha files, guides aur links tak pahunchein.</p>
 <div class="bar" id="tabs"></div><div class="grid" id="posts"></div>
 <div class="fc" data-f="Guides" hidden><h2 class="t" id="guide">Basic ROM flashing guide</h2><p class="sub">ROM flash karne ka buniyadi tareeqa</p>
 <div class="bx" style="margin:0 0 16px;max-width:none">
@@ -186,6 +230,11 @@ summary{cursor:pointer;font-weight:700}.fl details{margin-top:10px;border-top:1p
 <p class="sub">Credits: lucasdessy &amp; Surgemanxx. Original XDA guide: <a href="https://xdaforums.com/t/v600am-guide-how-to-crossflash-your-at-t-v60.4535765/" target="_blank" rel="noopener noreferrer" style="color:var(--gold)">V600AM Guide: How to Crossflash Your AT&amp;T V60 (XDA Forums)</a></p></div>
 
 </div>
+<div class="fc" data-f="Drive Mega Pack" hidden><h2 class="t" id="files">Drive folders</h2><p class="sub">Everything inside the Mega Pack. Mega Pack mein kya kuch hai.</p>
+<div class="files" id="fl"></div>
+<div class="warn">⚠️ Always back up your data and follow the guide before flashing. Flash karne se pehle backup zaroor lein.</div>
+
+</div>
 <div class="fc" data-f="ADB & Fastboot" hidden><h2 class="t" id="commands">ADB, Fastboot &amp; EDL commands</h2><p class="sub">LG V60 command reference. Har command ke saath Copy button hai.</p>
 <div class="bx cg" style="margin:0 0 16px;max-width:none">
 <div class="warn" style="margin:0 0 14px">⚠️ <b>Partition safety.</b> This is a reference list, not a validated flashing recipe. Partition names, slot targets, image compatibility and syntax depend on your exact model, firmware, bootloader and Fastboot implementation. Wrong writes or erases to ABL, modem, FTM, SID, OP or userdata can cause boot failure, network loss or permanent data loss. Back up critical partitions before any partition operation.<br>Yeh sirf reference list hai, tested flashing recipe nahi. Koi bhi partition operation se pehle backup zaroor lein.</div>
@@ -195,10 +244,6 @@ summary{cursor:pointer;font-weight:700}.fl details{margin-top:10px;border-top:1p
 
 </div>
 
-
-<h2 class="t" id="files">Drive folders</h2><p class="sub">Everything inside the Mega Pack. Mega Pack mein kya kuch hai.</p>
-<div class="files" id="fl"></div>
-<div class="warn">⚠️ Always back up your data and follow the guide before flashing. Flash karne se pehle backup zaroor lein.</div>
 
 <h2 class="t" id="community">Community</h2><p class="sub">Ask questions and get updates. Madad aur updates ke liye join karein.</p>
 <div class="com" id="com"></div>
@@ -210,7 +255,7 @@ summary{cursor:pointer;font-weight:700}.fl details{margin-top:10px;border-top:1p
 <div class="lb" id="lb"><img id="lbi" alt=""></div><div class="toast" id="toast" role="status"></div>
 
 <div class="ov" id="adm"><div class="bx">
-<div id="gate"><h2>🔐 Admin login</h2><label for="pw">Password</label><input id="pw" type="password" autocomplete="off">
+<div id="gate"><h2>🔐 Password dalein</h2><p class="sub">Post edit ya admin panel kholne ke liye password zaroori hai.</p><label for="pw">Password</label><input id="pw" type="password" autocomplete="off">
 <div class="acts"><button class="btn g" id="login" type="button">Unlock</button><button class="btn" data-x type="button">Close</button></div></div>
 <div id="panel" hidden><h2>👑 Add / edit post</h2><p class="sub">Sab kuch dropdown aur tick boxes se. Phir Publish file dabayein.</p>
 <form id="f" autocomplete="off">
@@ -218,7 +263,7 @@ summary{cursor:pointer;font-weight:700}.fl details{margin-top:10px;border-top:1p
 <label for="fd">Folder (kis folder mein dikhana hai)</label><select id="fd"></select>
 <input id="romx" placeholder="Custom name" hidden style="margin-top:8px">
 <label for="title">Post title *</label><input id="title" required placeholder="e.g. LineageOS 20 for LG V60">
-<div class="r2"><div><label for="and">Android version</label><select id="and"></select></div><div><label for="st">Status</label><select id="st"><option value="stable">Stable</option><option value="beta">Beta</option><option value="test">Testing</option></select></div></div>
+<div class="r2"><div><label for="and">Android version</label><select id="and"></select></div><div><label for="st">Status</label><select id="st"><option value="">No status</option><option value="stable">Stable</option><option value="beta">Beta</option><option value="test">Testing</option></select></div></div>
 <div class="r2"><div><label for="bld">Build type</label><select id="bld"><option>GApps</option><option>Vanilla</option><option>GApps + Vanilla</option><option>Not applicable</option></select></div><div><label for="cr">Maintainer / credit</label><input id="cr"></div></div>
 <label for="ds">Description</label><textarea id="ds"></textarea>
 <div class="r2"><div><label for="host">Download host</label><select id="host"></select></div><div><label for="sz">File size</label><input id="sz" placeholder="e.g. 1.2 GB"></div></div>
@@ -233,6 +278,7 @@ summary{cursor:pointer;font-weight:700}.fl details{margin-top:10px;border-top:1p
 <label>Working features (tick karein)</label><div class="chk" id="wk"></div>
 <label for="bug">Known bugs / notes</label><textarea id="bug"></textarea>
 <label for="sf">Screenshots</label><input id="sf" type="file" accept="image/*" multiple><div class="prev" id="pv"></div>
+<label for="zf">Zip / patch / module file (optional, max 2 MB)</label><input id="zf" type="file" accept=".zip,.7z,.rar,application/zip"><div class="sub" id="zpv" style="margin:6px 0 0"></div><p class="sub" style="margin:4px 0 0">Bari file ho to upar "Download link" ya "More links" mein link lagayein.</p>
 <div class="acts"><button class="btn g" id="sv" type="submit">Add post</button><button class="btn" id="ce" type="button" hidden>Cancel edit</button></div></form>
 <h4>Publish</h4><p class="sub">Posts abhi sirf aapke browser mein draft hain. File download karke hosting par replace karein.</p>
 <div class="acts"><button class="btn g" id="pub" type="button">⬇ Publish file</button><button class="btn" id="cp" type="button">Copy posts code</button><button class="btn d" id="rs" type="button">Reset draft</button><button class="btn" data-x type="button">Close</button></div>
@@ -246,7 +292,7 @@ const LINKS={drive:"https://drive.google.com/drive/u/1/folders/1Z-9cEXo1MeruN2J1
 const FOLDERS=[["🛠️","ROOT Modules & Files","Magisk modules & root files","Zaroori root files aur modules","",["Back up your data", "Flash the ROM, then boot into Recovery", "Flash Magisk / ReSukiSU / BakaSU as optional package", "Reboot and install the Manager app"]],["📶","Network & IMEI FIX","Signal & IMEI repair","Signal aur IMEI repair","",["Back up ftm and all LUN 5 partitions first","Fix NT-Code mismatch: see the Network & NT-Code section","Crossflash steps: see the Crossflash & Dual SIM section","Never erase sid_a, sid_b, abl_a, abl_b without a backup"]],["⚙️","Kernal & Recovery","Custom kernels & recoveries","Custom kernels aur recoveries","",["Back up your data and boot image", "Download the kernel / recovery that matches your ROM", "Boot into custom recovery and flash the kernel ZIP", "For recovery: fastboot flash recovery recovery.img", "Reboot and test. If it bootloops, reflash the old one"]],["💾","Flash IMG Files","Partition & boot/stock images","Partition aur stock/boot files"],["🧰","Flash Tools","QFIL & flashing tools","QFIL aur flashing tools"],["🎨","Gapps & Rom UI","Custom ROMs, UI mods & GApps","Custom ROMs, UI mods, GApps","",["GApps only for Vanilla builds", "Flash GApps in recovery right after the ROM", "Reboot to System"]],["📱","Dual Sim & Files","Dual SIM conversion files","Dual SIM conversion files","",["Apply the EA40G Dual SIM patch on stock first", "Then flash the ROM", "Flash the AOSP Dual SIM patch as optional package if needed"]],["📦","APPS & Root","Useful root apps","Mufeed root apps"],["🎥","Guide & Videos","Video tutorials","Video tutorials"],["🖼️","Guide With Img","Guides with screenshots","Screenshots wali guides"],["🔥","Firehose Loader","EDL mode flashing file","EDL flashing ke liye file","prog_ufs_firehose_8250_lge.elf",["Back up LUN 5 (IMEI/Modem) and ftm first","Put the phone in EDL mode","Open QFIL and select this loader","Load the files and flash","Reboot"]]];
 // ===== Dropdown options: yahan naye options add kar sakte hain =====
 const OPT={
- cat:["ROM","Stock ROM","Kernel","Recovery","Root","Tool","Network/IMEI","Guide","ADB/Fastboot","Other"],
+ cat:["ROM","Module/Patch","Stock ROM","Kernel","Recovery","Root","Tool","Network/IMEI","Guide","ADB/Fastboot","Other"],
  rom:["LineageOS","crDroid","PixelExperience","EvolutionX","Paranoid Android","Thunder OS","Infinity X","AlphaDroid","AxionOS","LunarisAOSP","Stock LG","Not applicable","Other (custom)"],
  and:["Android 9","Android 10","Android 11","Android 12","Android 12L","Android 13","Android 14","Android 15","Android 16","Android 17","Not applicable"],
  host:["Google Drive","Mega","MediaFire","Telegram","GitHub","SourceForge","Other"],
@@ -269,26 +315,29 @@ FOLDERS.forEach(([i,n,en,ur,f,g])=>{const d=el("div","fl");d.append(el("i","",i)
 [["💬","WhatsApp Group","Join WhatsApp",LINKS.whatsapp],["✈️","Telegram Group","Join the group",LINKS.tgGroup],["📢","Telegram Channel","Join the channel",LINKS.tgChannel]].forEach(([i,n,s,u])=>{const h=safe(u);if(!h)return;const a=el("a","",i+" "+n);a.href=h;a.target="_blank";a.rel="noopener noreferrer";a.append(el("small","",s));$("com").append(a)});
 
 // ===== posts =====
-let posts=load(),unlocked=false,editId=null,shots=[],cat="All";
+let zipf=null,pend=null,posts=load(),unlocked=false,editId=null,shots=[],cat="All";
 function load(){try{const t=localStorage.getItem(DRAFT);if(t){const a=JSON.parse(t);if(Array.isArray(a))return a}}catch(e){}return JSON.parse(JSON.stringify(PUBLISHED))}
 function persist(){try{localStorage.setItem(DRAFT,JSON.stringify(posts));return true}catch(e){toast("Storage full. Publish file abhi karein ya screenshots kam karein.");return false}}
-OPT.folder=["Thunder OS","Custom ROMs","Guides","Stock ROMs (KDZ)","Network Fix","ADB & Fastboot","Other files"];
-const BUILTIN=["Guides","Stock ROMs (KDZ)","Network Fix","ADB & Fastboot"];
-const FICON={"Thunder OS":"⚡","Custom ROMs":"🎨","Guides":"📋","Stock ROMs (KDZ)":"💾","Network Fix":"📶","ADB & Fastboot":"💻","Other files":"📦"};
-const FDESC={"Thunder OS":"Thunder OS ke saare versions, 1.0 se 1.5 tak.","Custom ROMs":"Evolution X, crDroid, Infinity X, AlphaDroid, AxionOS, LunarisAOSP aur doosri custom ROMs.","Guides":"Flash guides: ROM, kernel, recovery, root, Thunder OS 1.2, crossflash aur Dual SIM.","Stock ROMs (KDZ)":"Official LG stock firmware (KDZ) database aur LGUP ki info.","Network Fix":"NT-Code table, FTM fix aur serial number repair.","ADB & Fastboot":"ADB, Fastboot aur EDL commands, copy button ke saath.","Other files":"Kernel, recovery, root aur baqi files."};
+OPT.folder=["Thunder OS","Custom ROMs","Guides","Stock ROMs (KDZ)","Network Fix","ADB & Fastboot","Modules & Patches","Drive Mega Pack","Other files"];
+const FNAME={"Thunder OS":"Thunder OS Archive","Custom ROMs":"Latest Custom ROMs","Guides":"Flashing Guides","Stock ROMs (KDZ)":"Stock Firmware (KDZ)","Network Fix":"Network & IMEI Fix","ADB & Fastboot":"ADB & Fastboot Commands","Modules & Patches":"Modules & Patches","Drive Mega Pack":"Mega Pack (Drive Files)","Other files":"More Files"};
+const fname=f=>FNAME[f]||f;
+const BUILTIN=["Guides","Stock ROMs (KDZ)","Network Fix","ADB & Fastboot","Drive Mega Pack"];
+const FICON={"Thunder OS":"⚡","Custom ROMs":"🎨","Guides":"📋","Stock ROMs (KDZ)":"💾","Network Fix":"📶","ADB & Fastboot":"💻","Modules & Patches":"🧩","Drive Mega Pack":"📥","Other files":"📦"};
+const FDESC={"Thunder OS":"Thunder OS ke saare versions, 1.0 se 1.5 tak.","Custom ROMs":"Evolution X, crDroid, Infinity X, AlphaDroid, AxionOS, LunarisAOSP aur doosri custom ROMs.","Guides":"Flash guides: ROM, kernel, recovery, root, Thunder OS 1.2, crossflash aur Dual SIM.","Stock ROMs (KDZ)":"Official LG stock firmware (KDZ) database aur LGUP ki info.","Network Fix":"NT-Code table, FTM fix aur serial number repair.","ADB & Fastboot":"ADB, Fastboot aur EDL commands, copy button ke saath.","Modules & Patches":"Magisk modules, Dual SIM patches, fixes aur flashable zips. Zip download ya link ke saath.","Drive Mega Pack":"Google Drive ke 11 folders: root, kernel, recovery, flash tools, Firehose loader aur mazeed.","Other files":"Kernel, recovery, root aur baqi files."};
+const FCOVER={"Modules & Patches":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 200\"><defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#1d2650\"/><stop offset=\"1\" stop-color=\"#2b1a3f\"/></linearGradient><linearGradient id=\"a\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ff3d7f\"/><stop offset=\"1\" stop-color=\"#7a5cff\"/></linearGradient></defs><rect width=\"400\" height=\"200\" fill=\"url(#g)\"/><circle cx=\"330\" cy=\"30\" r=\"60\" fill=\"#7a5cff\" opacity=\".18\"/><circle cx=\"60\" cy=\"180\" r=\"70\" fill=\"#ff3d7f\" opacity=\".15\"/><g transform=\"translate(-14,-4)\"><circle cx=\"200\" cy=\"52\" r=\"17\" fill=\"#131a2e\" stroke=\"url(#a)\" stroke-width=\"3\"/><circle cx=\"258\" cy=\"104\" r=\"17\" fill=\"#131a2e\" stroke=\"url(#a)\" stroke-width=\"3\"/><rect x=\"150\" y=\"60\" width=\"108\" height=\"88\" rx=\"12\" fill=\"#131a2e\" stroke=\"url(#a)\" stroke-width=\"3\"/><circle cx=\"200\" cy=\"52\" r=\"15.5\" fill=\"#131a2e\"/><circle cx=\"258\" cy=\"104\" r=\"15.5\" fill=\"#131a2e\"/><rect x=\"186\" y=\"54\" width=\"28\" height=\"12\" fill=\"#131a2e\"/><rect x=\"246\" y=\"90\" width=\"14\" height=\"28\" fill=\"#131a2e\"/><text x=\"204\" y=\"112\" font-family=\"system-ui,sans-serif\" font-weight=\"800\" font-size=\"20\" fill=\"#eef1f8\" text-anchor=\"middle\">MOD</text></g><g transform=\"translate(262,92)\"><path d=\"M0 8a8 8 0 0 1 8-8h40l22 22v62a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8z\" fill=\"#10152b\" stroke=\"#ffc85a\" stroke-width=\"3\"/><path d=\"M48 0v22h22\" fill=\"none\" stroke=\"#ffc85a\" stroke-width=\"3\"/><g fill=\"#ffc85a\"><rect x=\"30\" y=\"10\" width=\"6\" height=\"5\"/><rect x=\"34\" y=\"17\" width=\"6\" height=\"5\"/><rect x=\"30\" y=\"24\" width=\"6\" height=\"5\"/><rect x=\"34\" y=\"31\" width=\"6\" height=\"5\"/></g><text x=\"35\" y=\"66\" font-family=\"system-ui,sans-serif\" font-weight=\"800\" font-size=\"15\" fill=\"#ffc85a\" text-anchor=\"middle\">ZIP</text></g><text x=\"165\" y=\"186\" font-family=\"system-ui,sans-serif\" font-weight=\"700\" font-size=\"12\" fill=\"#9aa6c2\" text-anchor=\"middle\" letter-spacing=\"2\">MODULES · PATCHES</text></svg>","Guides": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 200\"><defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#1d2650\"/><stop offset=\"1\" stop-color=\"#2b1a3f\"/></linearGradient><linearGradient id=\"a\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ff3d7f\"/><stop offset=\"1\" stop-color=\"#7a5cff\"/></linearGradient></defs><rect width=\"400\" height=\"200\" fill=\"url(#g)\"/><circle cx=\"330\" cy=\"30\" r=\"60\" fill=\"#7a5cff\" opacity=\".18\"/><circle cx=\"60\" cy=\"180\" r=\"70\" fill=\"#ff3d7f\" opacity=\".15\"/><rect x=\"130\" y=\"24\" width=\"140\" height=\"152\" rx=\"14\" fill=\"#131a2e\" stroke=\"url(#a)\" stroke-width=\"3\"/><circle cx=\"156\" cy=\"60\" r=\"11\" fill=\"url(#a)\"/><text x=\"156\" y=\"65\" font-family=\"system-ui,sans-serif\" font-weight=\"800\" font-size=\"13\" fill=\"#fff\" text-anchor=\"middle\">1</text><rect x=\"177\" y=\"54\" width=\"72\" height=\"8\" rx=\"4\" fill=\"#9aa6c2\"/><rect x=\"177\" y=\"66\" width=\"48\" height=\"6\" rx=\"3\" fill=\"#4a5890\"/><circle cx=\"156\" cy=\"98\" r=\"11\" fill=\"url(#a)\"/><text x=\"156\" y=\"103\" font-family=\"system-ui,sans-serif\" font-weight=\"800\" font-size=\"13\" fill=\"#fff\" text-anchor=\"middle\">2</text><rect x=\"177\" y=\"92\" width=\"72\" height=\"8\" rx=\"4\" fill=\"#9aa6c2\"/><rect x=\"177\" y=\"104\" width=\"48\" height=\"6\" rx=\"3\" fill=\"#4a5890\"/><circle cx=\"156\" cy=\"136\" r=\"11\" fill=\"url(#a)\"/><text x=\"156\" y=\"141\" font-family=\"system-ui,sans-serif\" font-weight=\"800\" font-size=\"13\" fill=\"#fff\" text-anchor=\"middle\">3</text><rect x=\"177\" y=\"130\" width=\"72\" height=\"8\" rx=\"4\" fill=\"#9aa6c2\"/><rect x=\"177\" y=\"142\" width=\"48\" height=\"6\" rx=\"3\" fill=\"#4a5890\"/><path d=\"M300 50l14 14-30 30-18 4 4-18z\" fill=\"#ffc85a\"/></svg>", "Stock ROMs (KDZ)": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 200\"><defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#1d2650\"/><stop offset=\"1\" stop-color=\"#2b1a3f\"/></linearGradient><linearGradient id=\"a\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ff3d7f\"/><stop offset=\"1\" stop-color=\"#7a5cff\"/></linearGradient></defs><rect width=\"400\" height=\"200\" fill=\"url(#g)\"/><circle cx=\"330\" cy=\"30\" r=\"60\" fill=\"#7a5cff\" opacity=\".18\"/><circle cx=\"60\" cy=\"180\" r=\"70\" fill=\"#ff3d7f\" opacity=\".15\"/><rect x=\"96\" y=\"28\" width=\"74\" height=\"144\" rx=\"14\" fill=\"#10152b\" stroke=\"#4a5890\" stroke-width=\"3\"/><rect x=\"104\" y=\"42\" width=\"58\" height=\"112\" rx=\"6\" fill=\"url(#a)\" opacity=\".85\"/><circle cx=\"133\" cy=\"35\" r=\"3\" fill=\"#4a5890\"/><path d=\"M190 100h40m-12-12l12 12-12 12\" stroke=\"#ffc85a\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M246 46h56l24 24v84a8 8 0 0 1-8 8h-72a8 8 0 0 1-8-8V54a8 8 0 0 1 8-8z\" fill=\"#131a2e\" stroke=\"#ffc85a\" stroke-width=\"3\"/><path d=\"M302 46v24h24\" fill=\"none\" stroke=\"#ffc85a\" stroke-width=\"3\"/><text x=\"272\" y=\"124\" font-family=\"system-ui,sans-serif\" font-weight=\"800\" font-size=\"26\" fill=\"#ffc85a\" text-anchor=\"middle\">KDZ</text></svg>", "Network Fix": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 200\"><defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#1d2650\"/><stop offset=\"1\" stop-color=\"#2b1a3f\"/></linearGradient><linearGradient id=\"a\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ff3d7f\"/><stop offset=\"1\" stop-color=\"#7a5cff\"/></linearGradient></defs><rect width=\"400\" height=\"200\" fill=\"url(#g)\"/><circle cx=\"330\" cy=\"30\" r=\"60\" fill=\"#7a5cff\" opacity=\".18\"/><circle cx=\"60\" cy=\"180\" r=\"70\" fill=\"#ff3d7f\" opacity=\".15\"/><rect x=\"150\" y=\"120\" width=\"22\" height=\"30\" rx=\"5\" fill=\"#ff3d7f\"/><rect x=\"184\" y=\"90\" width=\"22\" height=\"60\" rx=\"5\" fill=\"#d84cc0\"/><rect x=\"218\" y=\"60\" width=\"22\" height=\"90\" rx=\"5\" fill=\"#a05cf0\"/><rect x=\"252\" y=\"30\" width=\"22\" height=\"120\" rx=\"5\" fill=\"#7a5cff\"/><path d=\"M126 52a110 110 0 0 1 148 0M146 72a80 80 0 0 1 108 0\" fill=\"none\" stroke=\"#3fd8ff\" stroke-width=\"5\" stroke-linecap=\"round\" opacity=\".8\"/><text x=\"200\" y=\"182\" font-family=\"ui-monospace,monospace\" font-weight=\"700\" font-size=\"14\" fill=\"#9fe9ff\" text-anchor=\"middle\">NT-CODE · FTM · IMEI</text></svg>", "ADB & Fastboot": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 200\"><defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#1d2650\"/><stop offset=\"1\" stop-color=\"#2b1a3f\"/></linearGradient><linearGradient id=\"a\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ff3d7f\"/><stop offset=\"1\" stop-color=\"#7a5cff\"/></linearGradient></defs><rect width=\"400\" height=\"200\" fill=\"url(#g)\"/><circle cx=\"330\" cy=\"30\" r=\"60\" fill=\"#7a5cff\" opacity=\".18\"/><circle cx=\"60\" cy=\"180\" r=\"70\" fill=\"#ff3d7f\" opacity=\".15\"/><rect x=\"60\" y=\"30\" width=\"280\" height=\"140\" rx=\"12\" fill=\"#0b1020\" stroke=\"#4a5890\" stroke-width=\"3\"/><path d=\"M60 42a12 12 0 0 1 12-12h256a12 12 0 0 1 12 12v14H60z\" fill=\"#1d2650\"/><circle cx=\"80\" cy=\"43\" r=\"5\" fill=\"#ff5a78\"/><circle cx=\"98\" cy=\"43\" r=\"5\" fill=\"#ffc85a\"/><circle cx=\"116\" cy=\"43\" r=\"5\" fill=\"#46dc8c\"/><g font-family=\"ui-monospace,Consolas,monospace\" font-size=\"15\"><text x=\"80\" y=\"86\" fill=\"#46dc8c\">$ adb devices</text><text x=\"80\" y=\"112\" fill=\"#9fe9ff\">$ fastboot flash boot</text><text x=\"80\" y=\"138\" fill=\"#ffc85a\">$ adb reboot edl</text></g><rect x=\"80\" y=\"146\" width=\"10\" height=\"16\" fill=\"#eef1f8\"/></svg>", "Drive Mega Pack": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 200\"><defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#1d2650\"/><stop offset=\"1\" stop-color=\"#2b1a3f\"/></linearGradient><linearGradient id=\"a\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ff3d7f\"/><stop offset=\"1\" stop-color=\"#7a5cff\"/></linearGradient></defs><rect width=\"400\" height=\"200\" fill=\"url(#g)\"/><circle cx=\"330\" cy=\"30\" r=\"60\" fill=\"#7a5cff\" opacity=\".18\"/><circle cx=\"60\" cy=\"180\" r=\"70\" fill=\"#ff3d7f\" opacity=\".15\"/><path d=\"M110 70a12 12 0 0 1 12-12h56l16 18h84a12 12 0 0 1 12 12v68a12 12 0 0 1-12 12H122a12 12 0 0 1-12-12z\" fill=\"#1d2650\" stroke=\"url(#a)\" stroke-width=\"3\"/><path d=\"M110 92h192v54a12 12 0 0 1-12 12H122a12 12 0 0 1-12-12z\" fill=\"#131a2e\" stroke=\"#4a5890\" stroke-width=\"2\"/><path d=\"M206 104v34m-14-14l14 14 14-14\" stroke=\"#ffc85a\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"206\" y=\"154\" font-family=\"system-ui,sans-serif\" font-weight=\"800\" font-size=\"11\" fill=\"#9aa6c2\" text-anchor=\"middle\">MEGA PACK</text></svg>", "Other files": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 200\"><defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#1d2650\"/><stop offset=\"1\" stop-color=\"#2b1a3f\"/></linearGradient><linearGradient id=\"a\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ff3d7f\"/><stop offset=\"1\" stop-color=\"#7a5cff\"/></linearGradient></defs><rect width=\"400\" height=\"200\" fill=\"url(#g)\"/><circle cx=\"330\" cy=\"30\" r=\"60\" fill=\"#7a5cff\" opacity=\".18\"/><circle cx=\"60\" cy=\"180\" r=\"70\" fill=\"#ff3d7f\" opacity=\".15\"/><path d=\"M200 36l62 30v68l-62 30-62-30V66z\" fill=\"#131a2e\" stroke=\"url(#a)\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M138 66l62 30 62-30M200 96v68\" fill=\"none\" stroke=\"#4a5890\" stroke-width=\"3\" stroke-linejoin=\"round\"/><rect x=\"170\" y=\"70\" width=\"28\" height=\"10\" rx=\"3\" fill=\"#ffc85a\" transform=\"rotate(26 184 75)\"/></svg>"};
 let fold=null;
-function catFolder(cat,rom){return cat==="ROM"?(rom==="Thunder OS"?"Thunder OS":"Custom ROMs"):({"Guide":"Guides","Stock ROM":"Stock ROMs (KDZ)","Network/IMEI":"Network Fix","ADB/Fastboot":"ADB & Fastboot"}[cat]||"Other files")}
+function catFolder(cat,rom){return cat==="ROM"?(rom==="Thunder OS"?"Thunder OS":"Custom ROMs"):({"Guide":"Guides","Stock ROM":"Stock ROMs (KDZ)","Network/IMEI":"Network Fix","ADB/Fastboot":"ADB & Fastboot","Module/Patch":"Modules & Patches"}[cat]||"Other files")}
 function folderOf(p){return p.folder||catFolder(p.cat,p.rom)}
 function openFolder(f){fold=f||null;window._q="";tabs();render();$("roms").scrollIntoView()}
 document.querySelectorAll("[data-fold]").forEach(a=>a.onclick=e=>{e.preventDefault();openFolder(a.dataset.fold)});
 function tabs(){const b=$("tabs");b.replaceChildren();
- if(fold){const k=el("button","btn s","← All folders");k.type="button";k.onclick=()=>{fold=null;tabs();render()};b.append(k,el("b","",(FICON[fold]||"📁")+" "+fold))}
+ if(fold){const k=el("button","btn s","← All folders");k.type="button";k.onclick=()=>{fold=null;tabs();render()};b.append(k,el("b","",(FICON[fold]||"📁")+" "+fname(fold)))}
  const q=el("input");q.id="q";q.type="search";q.placeholder="Search all folders…";q.setAttribute("aria-label","Search");q.value=window._q||"";q.oninput=()=>{window._q=q.value;render()};b.append(q)}
 function card(p){const c=el("article","card");c.tabIndex=0;
  const th=el("div","th");const s=(p.shots||[]).filter(okImg)[0];if(s){const i=el("img");i.src=s;i.alt=p.title;i.loading="lazy";th.append(i)}else th.textContent="📱";
  const b=el("div","cb");const tg=el("div","tg");
  if(p.status)tg.append(el("span","tag "+p.status,{stable:"Stable",beta:"Beta",test:"Testing"}[p.status]));
- [folderOf(p),p.android,p.build].forEach(x=>{if(x&&x!=="Not applicable")tg.append(el("span","tag",x))});
+ [fname(folderOf(p)),p.android,p.build].forEach(x=>{if(x&&x!=="Not applicable")tg.append(el("span","tag",x))});if(p.zip)tg.append(el("span","tag","📦 ZIP"));
  b.append(tg,el("h3","",p.title));if(p.desc)b.append(el("p","",p.desc.length>90?p.desc.slice(0,90)+"…":p.desc));
  c.append(th,b);c.onclick=()=>open(p);c.onkeydown=e=>{if(e.key==="Enter")open(p)};return c}
 function render(){
@@ -296,15 +345,15 @@ function render(){
  document.querySelectorAll(".fc").forEach(e=>e.hidden=!(fold&&e.dataset.f===fold&&!(window._q||"")));
  const q=(window._q||"").toLowerCase();
  if(!fold&&!q){
-  OPT.folder.forEach(f=>{const l=posts.filter(p=>folderOf(p)===f);if(!l.length&&!unlocked&&!BUILTIN.includes(f))return;
+  OPT.folder.forEach(f=>{const l=posts.filter(p=>folderOf(p)===f);if(!l.length&&!unlocked&&!BUILTIN.includes(f)&&f!=="Modules & Patches")return;
    const c=el("article","card");c.tabIndex=0;const th=el("div","th m");
    const im=l.map(p=>(p.shots||[]).filter(okImg)[0]).filter(Boolean).slice(0,3);
-   if(im.length)im.forEach(u=>{const i=el("img");i.src=u;i.alt="";i.loading="lazy";th.append(i)});else th.textContent=FICON[f]||"📁";
-   const b=el("div","cb");b.append(el("h3","",(FICON[f]||"📁")+" "+f),el("p","",FDESC[f]||""));const tg=el("div","tg");tg.append(el("span","tag",l.length+(l.length===1?" post":" posts")));if(BUILTIN.includes(f))tg.append(el("span","tag stable","Built-in guide"));b.append(tg);
+   const cv=FCOVER[f];if(cv){const i=el("img");i.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(cv);i.alt=f;th.append(i)}else if(im.length)im.forEach(u=>{const i=el("img");i.src=u;i.alt="";i.loading="lazy";th.append(i)});else th.textContent=FICON[f]||"📁";
+   const b=el("div","cb");b.append(el("h3","",(FICON[f]||"📁")+" "+fname(f)),el("p","",FDESC[f]||""));const tg=el("div","tg");tg.append(el("span","tag",l.length+(l.length===1?" post":" posts")));if(BUILTIN.includes(f))tg.append(el("span","tag stable","Built-in"));b.append(tg);
    c.append(th,b);const go=()=>openFolder(f);c.onclick=go;c.onkeydown=e=>{if(e.key==="Enter")go()};g.append(c)});
   if(!g.children.length)g.append(el("p","sub","Abhi koi post nahi. Jald aa raha hai!"));return}
  const l=posts.filter(p=>(!fold||folderOf(p)===fold)&&(!q||[p.title,p.rom,p.android,p.desc,p.cat,folderOf(p)].join(" ").toLowerCase().includes(q)));
- if(!l.length){if(!(fold&&BUILTIN.includes(fold)&&!q))g.append(el("p","sub","Kuch nahi mila."));return}
+ if(!l.length){if(!(fold&&BUILTIN.includes(fold)&&!q))g.append(el("p","sub",fold&&!q?"Is folder mein abhi koi post nahi. Jald aa raha hai!":"Kuch nahi mila."));return}
  l.forEach(p=>g.append(card(p)))
 }
 function open(p){
@@ -320,7 +369,9 @@ function open(p){
  if(p.steps&&p.steps.length){v.append(el("h4","","📋 Install guide"));const o=el("ol");p.steps.forEach(s=>o.append(el("li","",s)));v.append(o)}
  const a=el("div","acts");
  const L=(p.links||[]).map(x=>({t:"📥 "+x.t,u:x.u}));if(p.url)L.unshift({t:"📥 Download"+(p.host?" ("+p.host+")":""),u:p.url});if(p.url2)L.push({t:"Mirror link",u:p.url2});L.forEach((x,i)=>{const h=x.u&&safe(x.u);if(h){const b=el("a","btn "+(i?"":"p"),x.t);b.href=h;b.target="_blank";b.rel="noopener noreferrer";a.append(b)}});
- if(unlocked){const e=el("button","btn s","✏️ Edit");e.type="button";e.onclick=()=>{close_();edit(p.id)};const x=el("button","btn s d","🗑 Delete");x.type="button";x.onclick=()=>{if(x.dataset.s){posts=posts.filter(z=>z.id!==p.id);persist();close_();render();toast("Deleted (draft)")}else{x.dataset.s=1;x.textContent="Sure? Tap again"}};a.append(e,x)}
+ if(p.zip&&/^data:[\w\/+.\-]*;base64,/.test(p.zip.data||"")){const z=el("button","btn p","⬇ "+p.zip.name+" ("+(p.zip.size<1048576?Math.round(p.zip.size/1024)+" KB":(p.zip.size/1048576).toFixed(1)+" MB")+")");z.type="button";z.onclick=()=>{try{const bin=atob(p.zip.data.split(",")[1]),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);const url=URL.createObjectURL(new Blob([u],{type:"application/octet-stream"}));const a2=document.createElement("a");a2.href=url;a2.download=p.zip.name.replace(/[\\/:*?"<>|]/g,"_");document.body.append(a2);a2.click();a2.remove();setTimeout(()=>URL.revokeObjectURL(url),4000)}catch(x){toast("Download nahi hua")}};a.append(z)}
+ const e=el("button","btn s","✏️ Edit");e.type="button";e.onclick=()=>{close_();if(unlocked)edit(p.id);else{pend=p.id;admOpen()}};a.append(e);
+ if(unlocked){const x=el("button","btn s d","🗑 Delete");x.type="button";x.onclick=()=>{if(x.dataset.s){posts=posts.filter(z=>z.id!==p.id);persist();close_();render();toast("Deleted (draft)")}else{x.dataset.s=1;x.textContent="Sure? Tap again"}};a.append(x)}
  const c=el("button","btn","Close");c.type="button";c.onclick=close_;a.append(c);v.append(a);$("view").classList.add("on")
 }
 function close_(){$("view").classList.remove("on")}
@@ -328,34 +379,36 @@ $("view").onclick=e=>{if(e.target.id==="view")close_()};$("lb").onclick=()=>$("l
 document.onkeydown=e=>{if(e.key==="Escape"){$("lb").classList.remove("on");close_();$("adm").classList.remove("on")}};
 
 // ===== admin =====
-opts($("cat"),OPT.cat);opts($("fd"),OPT.folder);opts($("rom"),OPT.rom);opts($("and"),OPT.and);opts($("host"),OPT.host);opts($("mt"),Object.keys(METHODS));
+opts($("cat"),OPT.cat);OPT.folder.forEach(v=>{const o=el("option","",fname(v));o.value=v;$("fd").append(o)});opts($("rom"),OPT.rom);opts($("and"),OPT.and);{const o=el("option","","— Not set —");o.value="";$("host").append(o)}opts($("host"),OPT.host);opts($("mt"),Object.keys(METHODS));
 OPT.work.forEach(w=>{const l=el("label");const i=el("input");i.type="checkbox";i.value=w;l.append(i,document.createTextNode(w));$("wk").append(l)});
 function autoFold(){$("fd").value=catFolder($("cat").value,$("rom").value)}
-$("rom").onchange=()=>{$("romx").hidden=$("rom").value.indexOf("Other")!==0;autoFold()};$("cat").onchange=()=>{if($("cat").value!=="ROM")$("rom").value="Not applicable";else if($("rom").value==="Not applicable")$("rom").value="LineageOS";$("romx").hidden=true;autoFold()};
+$("rom").onchange=()=>{$("romx").hidden=$("rom").value.indexOf("Other")!==0;autoFold()};$("cat").onchange=()=>{if($("cat").value!=="ROM"){$("rom").value="Not applicable";$("and").value="Not applicable";$("bld").value="Not applicable";$("st").value="";$("host").value=""}else{if($("rom").value==="Not applicable")$("rom").value="LineageOS";if($("and").value==="Not applicable")$("and").value=OPT.and[0];if($("bld").value==="Not applicable")$("bld").value="GApps";if(!$("st").value)$("st").value="stable";if(!$("host").value)$("host").value=OPT.host[0]}$("romx").hidden=true;autoFold()};
 $("mt").onchange=()=>{const m=METHODS[$("mt").value];if(m&&m.length)$("stp").value=m.join("\n")};
 function admOpen(){$("adm").classList.add("on");$("gate").hidden=unlocked;$("panel").hidden=!unlocked;if(!unlocked)$("pw").focus()}
-$("openAdm").onclick=admOpen;document.querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>$("adm").classList.remove("on"));
-function login(){if($("pw").value===ADMIN_PASS){unlocked=true;$("pw").value="";admOpen()}else toast("Wrong password")}
+$("openAdm").onclick=admOpen;document.querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>{pend=null;$("adm").classList.remove("on")});
+function login(){if($("pw").value===ADMIN_PASS){unlocked=true;$("pw").value="";admOpen();if(pend){const id=pend;pend=null;edit(id)}}else toast("Wrong password")}
 $("login").onclick=login;$("pw").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();login()}};
 if(location.hash==="#admin")admOpen();
 function compress(f){return new Promise((ok,no)=>{const r=new FileReader();r.onerror=no;r.onload=()=>{const i=new Image();i.onerror=no;i.onload=()=>{const k=Math.min(1,1000/Math.max(i.width,i.height)),w=Math.round(i.width*k),h=Math.round(i.height*k),c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(i,0,0,w,h);ok(c.toDataURL("image/jpeg",.78))};i.src=r.result};r.readAsDataURL(f)})}
 function prev(){const p=$("pv");p.replaceChildren();shots.forEach((u,n)=>{const d=el("div"),i=el("img");i.src=u;i.alt="";const x=el("button","","×");x.type="button";x.onclick=()=>{shots.splice(n,1);prev()};d.append(i,x);p.append(d)})}
+function zprev(){const z=$("zpv");z.replaceChildren();if(!zipf)return;z.append(document.createTextNode("📦 "+zipf.name+" ("+Math.round(zipf.size/1024)+" KB) "));const x=el("button","btn s d","Remove");x.type="button";x.onclick=()=>{zipf=null;zprev()};z.append(x)}
+$("zf").onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f)return;if(f.size>2*1024*1024){toast("File 2 MB se bari hai. Download link mein link lagayein.");return}const r=new FileReader();r.onload=()=>{zipf={name:f.name,size:f.size,data:r.result};zprev()};r.onerror=()=>toast("File load nahi hui");r.readAsDataURL(f)};
 $("sf").onchange=async e=>{for(const f of e.target.files){try{shots.push(await compress(f))}catch(x){toast("Image load nahi hui")}}e.target.value="";prev()};
-function reset(){$("f").reset();shots=[];autoFold();editId=null;prev();$("romx").hidden=true;$("sv").textContent="Add post";$("ce").hidden=true}
+function reset(){$("f").reset();shots=[];zipf=null;zprev();autoFold();editId=null;prev();$("romx").hidden=true;$("sv").textContent="Add post";$("ce").hidden=true}
 $("ce").onclick=reset;
 function edit(id){const p=posts.find(z=>z.id===id);if(!p)return;editId=id;admOpen();
  $("cat").value=p.cat||"Other";$("fd").value=folderOf(p);const known=OPT.rom.includes(p.rom);$("rom").value=known?p.rom:"Other (custom)";$("romx").hidden=known;$("romx").value=known?"":(p.rom||"");
- $("title").value=p.title||"";$("and").value=p.android||OPT.and[0];$("st").value=p.status||"stable";$("bld").value=p.build||"GApps";$("cr").value=p.credit||"";$("ds").value=p.desc||"";
- $("host").value=p.host||OPT.host[0];$("sz").value=p.size||"";$("u1").value=p.url||"";$("u2").value=p.url2||"";$("lk").value=(p.links||[]).map(x=>x.t+" | "+x.u).join("\n");$("chg").value=p.chg||"";$("nen").value=p.nen||"";$("nur").value=p.nur||"";$("stp").value=(p.steps||[]).join("\n");$("bug").value=p.bugs||"";
- document.querySelectorAll("#wk input").forEach(i=>i.checked=(p.work||[]).includes(i.value));shots=(p.shots||[]).slice();prev();$("sv").textContent="Save changes";$("ce").hidden=false}
+ $("title").value=p.title||"";$("and").value=p.android||"Not applicable";$("st").value=p.status||"";$("bld").value=p.build||"Not applicable";$("cr").value=p.credit||"";$("ds").value=p.desc||"";
+ $("host").value=p.host||"";$("sz").value=p.size||"";$("u1").value=p.url||"";$("u2").value=p.url2||"";$("lk").value=(p.links||[]).map(x=>x.t+" | "+x.u).join("\n");$("chg").value=p.chg||"";$("nen").value=p.nen||"";$("nur").value=p.nur||"";$("stp").value=(p.steps||[]).join("\n");$("bug").value=p.bugs||"";
+ document.querySelectorAll("#wk input").forEach(i=>i.checked=(p.work||[]).includes(i.value));shots=(p.shots||[]).slice();prev();zipf=p.zip||null;zprev();$("sv").textContent="Save changes";$("ce").hidden=false}
 $("f").onsubmit=e=>{e.preventDefault();const u1=$("u1").value.trim(),u2=$("u2").value.trim();
  if((u1&&!safe(u1))||(u2&&!safe(u2))){toast("Link http:// ya https:// se start hona chahiye");return}
  const rv=$("rom").value.indexOf("Other")===0?$("romx").value.trim():$("rom").value;
  const p={id:editId||"p"+Date.now().toString(36),cat:$("cat").value,folder:$("fd").value,rom:rv,title:$("title").value.trim(),android:$("and").value,status:$("st").value,build:$("bld").value,credit:$("cr").value.trim(),desc:$("ds").value.trim(),host:$("host").value,size:$("sz").value.trim(),url:u1,url2:u2,links:$("lk").value.split("\n").map(l=>{const[t,...r]=l.split("|");return{t:t.trim(),u:r.join("|").trim()}}).filter(x=>x.t&&safe(x.u)),chg:$("chg").value.trim(),nen:$("nen").value.trim(),nur:$("nur").value.trim(),credits:editId?((posts.find(z=>z.id===editId)||{}).credits||""):"",
-  steps:$("stp").value.split("\n").map(s=>s.trim()).filter(Boolean),work:[...document.querySelectorAll("#wk input:checked")].map(i=>i.value),bugs:$("bug").value.trim(),shots:shots.slice(),
+  steps:$("stp").value.split("\n").map(s=>s.trim()).filter(Boolean),work:[...document.querySelectorAll("#wk input:checked")].map(i=>i.value),bugs:$("bug").value.trim(),shots:shots.slice(),zip:zipf,
   date:editId?(posts.find(z=>z.id===editId)||{}).date:new Date().toISOString().slice(0,10)};
  posts=editId?posts.map(z=>z.id===editId?p:z):[p,...posts];
- if(persist())toast("Saved (draft). Ab Publish file dabayein.");reset();render()};
+ if(persist())toast("Saved (draft). Ab Publish file dabayein.");const was=editId;reset();render();if(was)$("adm").classList.remove("on")};
 
 // ===== publish =====
 const MS="/*POSTS_"+"START*/",ME="/*POSTS_"+"END*/";
@@ -383,6 +436,7 @@ const NT=[["OPEN KR", "South Korea (Open)", "\"1\",\"FFF,FFF,FFFFFFFFFFFFFFFF,60
 function ntRender(){const q=($("nq").value||"").toLowerCase(),b=$("ntb");b.replaceChildren();
  NT.filter(r=>!q||r.join(" ").toLowerCase().includes(q)).forEach(([c,g,z])=>{const tr=el("tr");tr.append(el("td","",c),el("td","",g));const td=el("td");td.append(el("code","",z));const cb=el("td");const bt=el("button","btn s","Copy");bt.type="button";bt.onclick=async()=>{try{await navigator.clipboard.writeText(z);toast("Copied: "+c)}catch(e){toast("Copy nahi hua")}};cb.append(bt);tr.append(td,cb);b.append(tr)})}
 $("nq").oninput=ntRender;ntRender();
+document.addEventListener("pointermove",e=>{const g=e.target.closest&&e.target.closest(".card,.fl,.com a");if(!g)return;const r=g.getBoundingClientRect();g.style.setProperty("--mx",(e.clientX-r.left)+"px");g.style.setProperty("--my",(e.clientY-r.top)+"px")});
 tabs();render();
 </script>
 </body>
