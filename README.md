@@ -8,8 +8,8 @@
   <b>ROMs • Firmware • Recovery • Drivers • Tools • Guides</b>
 </p>
 
-<a href="https://www.shakeelahmed.cv/">
-  <img src="https://img.shields.io/badge/🌐_VISIT_WEBSITE-shakeelahmed.cv-8B5CF6?style=for-the-badge" />
+<a href="https://www.lgv60.dev//">
+  <img src="https://img.shields.io/badge/🌐_VISIT_WEBSITE-lgv60.dev-8B5CF6?style=for-the-badge" />
 </a>
 
 <a href="https://github.com/shakeel277/LG-V60-FILES">
@@ -75,6 +75,6 @@ Browse the resource collection and access LG V60 files through the website.
 
 **BUILT FOR USERS • SHARED WITH THE COMMUNITY**
 
-[WEBSITE](https://www.shakeelahmed.cv/) · [GITHUB](https://github.com/shakeel277/LG-V60-FILES)
+[WEBSITE](https://www.lgv60.dev/) · [GITHUB](https://github.com/shakeel277/LG-V60-FILES)
 
 </div>
