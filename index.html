@@ -711,7 +711,7 @@ $("openAdm").onclick=admOpen;document.querySelectorAll("[data-x]").forEach(b=>b.
 function login(){if($("pw").value===ADMIN_PASS){unlocked=true;$("pw").value="";admOpen()}else toast(tr("admin.wrongPassword"))}
 $("login").onclick=login;$("pw").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();login()}};
 if(location.hash==="#admin")admOpen();
-function compress(f){return new Promise((ok,no)=>{const r=new FileReader();r.onerror=no;r.onload=()=>{const i=new Image();i.onerror=no;i.onload=()=>{const k=Math.min(1,1000/Math.max(i.width,i.height)),w=Math.round(i.width*k),h=Math.round(i.height*k),c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(i,0,0,w,h);ok(c.toDataURL("image/jpeg",.78))};i.src=r.result};r.readAsDataURL(f)})}
+function compress(f){return new Promise((ok,no)=>{const r=new FileReader();r.onerror=no;r.onload=()=>{const i=new Image();i.onerror=no;i.onload=()=>{try{let scale=Math.min(1,800/Math.max(i.width,i.height)),data="";for(let attempt=0;attempt<5;attempt++){const c=document.createElement("canvas");c.width=Math.max(1,Math.round(i.width*scale));c.height=Math.max(1,Math.round(i.height*scale));const ctx=c.getContext("2d");if(!ctx)throw new Error("Canvas unavailable");ctx.drawImage(i,0,0,c.width,c.height);data=c.toDataURL("image/webp",Math.max(.4,.68-attempt*.07));if(!data.startsWith("data:image/webp"))data=c.toDataURL("image/jpeg",Math.max(.4,.68-attempt*.07));if(data.length<=150000||attempt===4)break;scale*=.78}ok(data)}catch(e){no(e)}};i.src=r.result};r.readAsDataURL(f)})}
 function prev(){const p=$("pv");p.replaceChildren();shots.forEach((u,n)=>{const d=el("div"),i=el("img");i.src=u;i.alt="";const x=el("button");x.append(ico("x"));x.setAttribute("aria-label","Remove");x.type="button";x.onclick=()=>{shots.splice(n,1);prev()};d.append(i,x);p.append(d)})}
 function zprev(){const z=$("zpv");z.replaceChildren();if(!zipf)return;z.append(ico("file-archive"),document.createTextNode(zipf.name+" ("+Math.round(zipf.size/1024)+" KB) "));const x=el("button","btn s d","Remove");x.type="button";x.onclick=()=>{zipf=null;zprev()};z.append(x)}
 $("zf").onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f)return;if(f.size>2*1024*1024){toast("File is over 2 MB. Use a download link instead. / File 2 MB se bari hai. Download link mein link lagayein.");return}const r=new FileReader();r.onload=()=>{zipf={name:f.name,size:f.size,data:r.result};zprev()};r.onerror=()=>toast("Could not read the file / File load nahi hui");r.readAsDataURL(f)};
@@ -829,7 +829,7 @@ function applyFolderImageSettings(image,name,settings){
 }
 function persistContent(){
  try{localStorage.setItem(CONTENT_DRAFT,JSON.stringify(siteContent));contentReady=true;return true}
- catch(e){toast("Storage full. Publish now or use smaller images. / Storage bhar gayi hai; chhoti tasveer use karein.");return false}
+ catch(e){toast("Browser storage is full. Publish existing drafts, then try the image again. / Browser storage bhar gayi hai; pehle drafts publish karein.");return false}
 }
 function sanitizedGuideHtml(html){
  const parsed=new DOMParser().parseFromString("<body>"+html+"</body>","text/html"),allowed=new Set(["A","B","BR","CODE","DETAILS","DIV","EM","H3","H4","H5","LI","OL","P","SECTION","SMALL","SPAN","STRONG","SUMMARY","TABLE","TBODY","TD","TH","THEAD","TR","UL"]),classes=new Set(["bx","gd","warn","sub","tw","bg","pre"]);
