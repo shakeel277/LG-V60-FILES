@@ -53,6 +53,10 @@ for the **LG V60 ThinQ 5G**.
 
 Browse the resource collection and access LG V60 files through the website.
 
+## ADMIN EDITING
+
+Open **Admin Panel** in the website footer to manage posts, move posts between folders from the post list, create or delete custom folders, edit folder thumbnails and adjust their fit/crop position, guides, and ADB/Fastboot command groups. Post links can be added as named rows; maintainer credit and known-bug checkboxes are also available in the editor. JPG, JPEG, PNG, and WebP screenshots are compressed in the browser and saved as drafts. When publishing to GitHub, screenshots are stored as files under `screenshots/<rom-slug>/` and the post data stores their relative paths; existing Base64 screenshots are migrated automatically. The image gallery, card thumbnails, and lightbox continue to work, and removed/replaced screenshot files are cleaned up in the same commit as the updated `index.html`. Drafts stay in that browser. Configure the existing GitHub settings with Contents read/write permission to publish the website and screenshot files together in one commit; **Publish file** remains available for an HTML download.
+
 ## 🤝 JOIN THE COMMUNITY
 
 - **WhatsApp:** https://chat.whatsapp.com/JCJh4ai1LYZAI7bbNQWkcy
