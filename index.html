@@ -379,7 +379,7 @@ nav,.dock{-webkit-backdrop-filter:none;backdrop-filter:none}
 /* Full Liquid Glass visual system */
 :root{--bg:#07111e;--card:#122138;--line:rgba(206,225,255,.15);--ink:#f2f6ff;--mut:#9eafc7;--acc:#a4aaff;--acc2:#65e2d0;--gold:#ffd886;--ok:#70e1ac;--glass:rgba(255,255,255,.065);--glass-strong:rgba(255,255,255,.105);--glass-shadow:0 24px 64px -40px rgba(0,0,0,.85)}
 html{scroll-padding-top:100px}
-body{background:radial-gradient(ellipse at 12% 0,rgba(65,91,157,.22),transparent 42%),radial-gradient(ellipse at 92% 18%,rgba(52,176,179,.12),transparent 34%),linear-gradient(160deg,#07111e,#0a1422 52%,#09101b);background-attachment:fixed}
+body{background:radial-gradient(ellipse at 12% 0,rgba(65,91,157,.22),transparent 42%),radial-gradient(ellipse at 92% 18%,rgba(52,176,179,.12),transparent 34%),linear-gradient(160deg,#07111e,#0a1422 52%,#09101b);background-attachment:scroll}
 .blobs{background:transparent}
 .w{max-width:1220px}
 a{transition:color .18s ease}
@@ -817,6 +817,22 @@ html[data-theme="light"] .blobs i{opacity:.3;filter:blur(58px)}
 html[data-theme="light"]{--liquid-surface:rgba(255,255,255,.76);--liquid-soft:rgba(246,249,255,.58);--liquid-pane:rgba(248,250,253,.84)}
 html[data-theme="light"] .card,html[data-theme="light"] .fl,html[data-theme="light"] .com a,html[data-theme="light"] .community-section,html[data-theme="light"] .hero .w,html[data-theme="light"] .stats>div,html[data-theme="light"] .bx,html[data-theme="light"] .admin-security{border-color:rgba(255,255,255,.8);background:radial-gradient(125% 90% at 0 0,rgba(255,255,255,.9),transparent 60%),linear-gradient(145deg,rgba(255,255,255,.76),rgba(241,246,253,.62) 58%,rgba(232,239,250,.56));box-shadow:inset 0 1px 0 rgba(255,255,255,.98),inset 0 -1px 0 rgba(91,113,151,.12),0 20px 46px -30px rgba(40,55,80,.24);color:#1b2b40}
 html[data-theme="light"] #adm .bx{border-color:#d5deea;background:linear-gradient(145deg,#fff,#f3f6fa);box-shadow:0 28px 80px -36px rgba(23,35,57,.42),inset 0 1px 0 #fff}
+body{background-attachment:scroll}
+.blobs i{display:none!important}
+.blobs::before{animation:none!important}
+.blobs::after{filter:none;opacity:.16;animation:neo-aurora 72s ease-in-out infinite alternate}
+html[data-theme="light"] .blobs::after{filter:none;opacity:.2}
+.dark-mark::before,.resource-link{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.card,.fl,.com a{animation:none!important;transition:transform .14s ease,border-color .14s ease}
+html[data-theme="light"] .card,html[data-theme="light"] .fl,html[data-theme="light"] .com a{transition:transform .14s ease,border-color .14s ease!important}
+.card:hover,.fl:hover,.com a:hover{transform:translateY(-2px);box-shadow:none}
+.card,.fl{transform-style:flat}
+.card:hover,.fl:hover{will-change:auto}
+.card::before,.card::after,.fl::before,.fl::after,.com a::after{display:none!important}
+.fl .folder-cover,.fl>i:first-child,.fl h4,.fl>p,.fl>code,.fl>details,.card .th,.card .cb{transform:none!important}
+@media(max-width:699px){.blobs::after{animation:none!important}}
+@media(hover:none){.card:hover,.fl:hover,.com a:hover{transform:none!important}}
+@media(prefers-reduced-motion:reduce){.blobs::after,.dark-mark{animation:none!important}}
 </style>
 <script>try{if(localStorage.getItem("v60_theme")==="light")document.documentElement.dataset.theme="light";const skin=localStorage.getItem("v60_skin");if(skin)document.documentElement.dataset.skin=skin}catch(e){}</script>
 </head>
@@ -1913,8 +1929,6 @@ function syncNav(){const k=curKey();
   ind.dataset.p=k;const want=a.offsetLeft-(dk.clientWidth-a.offsetWidth)/2;if(dk.scrollTo)dk.scrollTo({left:want,behavior:"smooth"})}}
 let tk=0;addEventListener("scroll",()=>{if(tk)return;tk=requestAnimationFrame(()=>{tk=0;if(!fold)syncNav()})},{passive:true});
 addEventListener("resize",()=>{const i=$("ind");delete i.dataset.p;syncNav()});addEventListener("load",()=>{const i=$("ind");delete i.dataset.p;syncNav()});
-document.addEventListener("pointermove",e=>{if(e.pointerType==="touch")return;const g=e.target.closest&&e.target.closest(".card,.fl,.com a");if(!g)return;const r=g.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;g.style.setProperty("--mx",x+"px");g.style.setProperty("--my",y+"px");if(g.classList.contains("card")||g.classList.contains("fl")){g.style.setProperty("--tilt-x",(((x/r.width)-.5)*7).toFixed(2)+"deg");g.style.setProperty("--tilt-y",((.5-(y/r.height))*7).toFixed(2)+"deg")}});
-document.addEventListener("pointerout",e=>{const g=e.target.closest&&e.target.closest(".card,.fl");if(!g||g.contains(e.relatedTarget))return;g.style.removeProperty("--tilt-x");g.style.removeProperty("--tilt-y")});
 tabs();render();
 const THEME_KEY="v60_theme";
 function setTheme(theme,save){
