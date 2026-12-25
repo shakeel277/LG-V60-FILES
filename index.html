@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<style id="v60w">html.v60-wait{background:#eef1f6}html.v60-wait.v60-night{background:#0b0d12}html.v60-wait body{visibility:hidden!important}</style>
+<script>(()=>{const c=document.documentElement.classList;c.add("v60-wait");try{const o=localStorage.getItem("v60_design8")==="Original";if(o?localStorage.getItem("v60_theme")!=="light":localStorage.getItem("v60_mode")==="dark")c.add("v60-night")}catch(e){}setTimeout(()=>c.remove("v60-wait"),6000)})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>LG V60 Files by Dark — ROMs, Root, Tools &amp; Guides</title>
 <meta name="description" content="Custom ROMs, root files, tools and install guides for the LG V60 ThinQ 5G (timelm).">
@@ -977,7 +979,7 @@ html:root:root .dark-mark{display:none!important}
 html:root:root:root body .dock{background:linear-gradient(180deg,var(--t1),var(--t2)),color-mix(in srgb,var(--page) 92%,transparent)!important}
 </style></template>
 <script>
-try{if(localStorage.getItem("v60_design8")==="Original"){window.__orig=1;document.querySelectorAll("head style").forEach(s=>s.remove());document.head.append(document.getElementById("orig-css").content.cloneNode(true))}}catch(e){}
+try{if(localStorage.getItem("v60_design8")==="Original"){window.__orig=1;document.querySelectorAll("head style:not(#v60w)").forEach(s=>s.remove());document.head.append(document.getElementById("orig-css").content.cloneNode(true))}}catch(e){}
 </script>
 </head>
 <body>
@@ -2266,5 +2268,6 @@ document.head.append(el("style","","html body #posts .card[hidden]{display:none!
 apply();
 })();
 </script>
+<script>requestAnimationFrame(()=>document.documentElement.classList.remove("v60-wait","v60-night"));</script>
 </body>
 </html>
