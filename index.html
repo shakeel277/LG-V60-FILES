@@ -193,16 +193,49 @@ html.pv-open{overflow:hidden}
 .sec ol+.sub{margin-top:14px}.sec p>.btn{margin:0 6px 10px 0}.sec p.sub a{color:var(--acc)!important}.kdz-lead{margin:0 0 14px}.sec .kdz-open .btn{display:flex;justify-content:center;min-height:52px;margin:0;text-align:center}.sec .kdz-models{flex-wrap:wrap;margin:0}
 @media(max-width:600px){.sec .bx{padding:14px}}
 </style>
+<style>
+.pf-face{flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;overflow:hidden;background:linear-gradient(140deg,#8b5cf6,#4f46e5);color:#fff}.pf-face[hidden]{display:none}.pf-face img{width:100%;height:100%;object-fit:cover}.pf-face .ic{width:46%;height:46%;margin:0}.v60-pop-head .pf-face{width:34px;height:34px}
+.so-dot{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;overflow:hidden;background:var(--c);color:#fff}.so-dot img{width:100%;height:100%;object-fit:cover}.so-dot .ic{width:16px;height:16px;margin:0}
+.pf-strip{margin:0 0 14px;padding:14px;border:1px solid var(--line);border-radius:22px;background:var(--panel);color:var(--ink)}.pf-strip[hidden]{display:none!important}.pf-top{display:flex;align-items:center;gap:12px}.pf-copy{min-width:0;display:grid;gap:2px}.pf-copy b{font-size:1.05rem}.pf-copy small{color:var(--mut);font-size:.84rem;overflow-wrap:anywhere}
+.pf-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.pf-links a{display:inline-flex;align-items:center;gap:8px;min-height:42px;max-width:100%;padding:4px 14px 4px 5px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--ink);font-size:.82rem;font-weight:700;text-decoration:none}.pf-links a>span:last-child{min-width:0;overflow-wrap:anywhere}
+#adm{padding:10px}#adm>.bx{padding:14px}.adm-head{position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:10px;margin:-14px -14px 14px;padding:12px 14px;border-bottom:1px solid var(--line);border-radius:26px 26px 0 0;background:var(--pop)}#adm .adm-head h2{flex:1;min-width:0;margin:0;font-size:1.15rem;line-height:1.2;text-align:left}
+.adm-tool{flex:none;display:grid;place-items:center;min-width:42px;height:42px;padding:0 8px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-size:.76rem;font-weight:700;cursor:pointer}.adm-tool .ic{width:18px;height:18px;margin:0}.adm-tool[hidden]{display:none}.adm-tool:disabled{opacity:.35}.adm-tool.up .ic{transform:rotate(180deg)}.adm-tool.bad{color:#e0405a}
+.adm-home{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px}.adm-home[hidden],.adm-view[hidden]{display:none}.adm-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-height:132px;padding:14px;border:1px solid var(--line);border-radius:20px;background:var(--card);color:var(--ink);font:inherit;text-align:left;cursor:pointer}.adm-card:hover{border-color:var(--acc)}
+.adm-copy{flex:1;min-width:0;display:grid;gap:3px;align-content:start}.adm-copy b{font-size:.95rem;line-height:1.25;overflow-wrap:anywhere}.adm-copy small{color:var(--mut);font-size:.77rem;line-height:1.35;overflow-wrap:anywhere}.adm-count{position:absolute;top:14px;right:12px;padding:4px 9px;border:1px solid var(--line);border-radius:99px;font-size:.7rem;font-weight:700}
+.adm-view{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}.adm-view>*{min-width:0;margin-top:0}#profileBox{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}.adm-box,#f{padding:14px;border:1px solid var(--line);border-radius:18px;background:var(--card)}.adm-box h3{margin:0 0 12px;font-size:1rem}.adm-box>.sub:first-child{margin-top:0}#f>.r2:first-child label{margin-top:0}
+#adm input:not([type=checkbox]):not([type=range]),#adm select{min-height:46px}.adm-view .admin-post-list{max-height:none}.adm-view .admin-post-list>*{background:var(--card)}
+.pf-edit,.pf-pick{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.pf-edit .pf-face{width:84px;height:84px}.pf-pick{flex:1;min-width:0;gap:8px}.pf-pick>input:not(.pf-file){flex:1;min-width:0}.pf-pick .btn{margin:0;cursor:pointer}.pf-file{position:absolute;width:1px!important;height:1px;min-height:0!important;opacity:0;pointer-events:none}.pf-pick:focus-within label.btn{outline:3px solid var(--acc);outline-offset:2px}
+.adm-wide{display:flex;justify-content:center;width:100%;margin-top:14px}.adm-list{display:grid;gap:8px}.adm-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px;border:1px solid var(--line);border-radius:14px}.adm-acts{display:flex;gap:6px;margin-left:auto}.adm-row .adm-copy{flex:1 1 150px}
+.adm-apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(126px,1fr));gap:8px}.adm-app{display:flex;align-items:center;gap:8px;min-height:46px;padding:5px 8px;border:1px solid var(--line);border-radius:14px;background:none;color:var(--ink);font:inherit;font-size:.8rem;font-weight:700;text-align:left;cursor:pointer}.adm-app[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc)}
+.adm-pair{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.adm-pair .btn{flex:1 1 130px;justify-content:center;margin:0}.adm-pair .btn[hidden],.pf-pick .btn[hidden]{display:none}
+.adm-card:focus-visible,.adm-tool:focus-visible,.adm-app:focus-visible,.pf-links a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+</style>
+<style>
+nav .language-control{margin:0}html body nav .lang-mode{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;padding:0;border-radius:50%!important;font-size:0;cursor:pointer}html body nav .lang-mode svg{width:20px;height:20px;margin:0;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nx-ver{display:none}
+@media(max-width:999px){html body nav:not(.dock) .w{flex-wrap:nowrap!important}html body nav .w::after{display:none!important}html body nav .w>.logo{flex:1 1 auto;min-width:0;order:1}html body nav .w>.language-control{flex:none!important}}
+@media(max-width:700px){
+html:root:root:root body #neon #nx-lib .nx-romfolders{gap:6px;margin-bottom:10px}html:root:root:root body #neon #nx-lib .nx-romfolders button{flex-direction:row;justify-content:flex-start;gap:7px;min-width:0;min-height:46px;padding:6px 8px;border-radius:12px;font-size:.7rem;line-height:1.2;text-align:left}html:root:root:root body #neon #nx-lib .nx-romfolders .ic{flex:none;width:17px;height:17px;margin:0}html:root:root:root body #neon #nx-lib .nx-romfolders small{font-size:.64rem}.nx-long{display:none}
+html:root:root:root body #neon #nx-lib .nx-roms{display:grid!important;grid-auto-flow:column;grid-template-rows:repeat(2,auto);grid-template-columns:none;grid-auto-columns:calc((100% - 8px)/2);gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 0 8px}
+html:root:root:root body #neon #nx-lib .nx-roms>.nx-col{display:flex;min-width:0;width:auto;margin:0}html:root:root:root body #neon #nx-lib .nx-roms>.nx-col:nth-child(4n+1),html:root:root:root body #neon #nx-lib .nx-roms>.nx-col:nth-child(4n+2){scroll-snap-align:start}html:root:root:root body #neon #nx-lib .nx-roms>.nx-col:nth-child(4n+3),html:root:root:root body #neon #nx-lib .nx-roms>.nx-col:nth-child(4n){scroll-snap-align:none}
+html:root:root:root body #neon #nx-lib .nx-tile{display:none!important}
+html:root:root:root body #neon #nx-lib .nx-card{position:relative;flex:1;gap:4px;min-width:0;padding:7px;border-radius:16px}
+html:root:root:root body #neon #nx-lib .nx-thumb{height:84px;width:100%;margin:0 0 3px;border-radius:11px}html:root:root:root body #neon #nx-lib .nx-thumb .ic{width:28px;height:28px}
+html:root:root:root body #neon #nx-lib .nx-tag{position:absolute;top:12px;left:12px;z-index:1;margin:0;padding:3px 8px;font-size:.62rem;line-height:1.2;box-shadow:0 2px 8px #0007}html:root:root:root body #neon #nx-lib .nx-tag:not(.old){background:#0f7a3c;color:#fff}
+html:root:root:root body #neon #nx-lib .nx-card>b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-height:2.5em;margin:0;font-size:.8rem;line-height:1.25}
+html:root:root:root body #neon #nx-lib .nx-ver{display:flex;align-items:center;gap:4px;color:var(--ink);font-size:.68rem;font-weight:700}.nx-ver .ic{width:12px!important;height:12px!important;margin:0}
+html:root:root:root body #neon #nx-lib .nx-card>small{overflow:hidden;font-size:.64rem;line-height:1.3;white-space:nowrap;text-overflow:ellipsis}
+html:root:root:root body #neon #nx-lib .nx-dl{width:100%;min-height:36px;margin-top:auto;padding:6px;font-size:.76rem}html:root:root:root body #neon #nx-lib .nx-dl .ic{width:14px;height:14px}
+}
+</style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol><symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-1.2-1-1.4-1-2.4 0-1 .8-1.6 1.8-1.6H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7" r="1"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M2 5h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 5h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></symbol><symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></symbol><symbol id="i-signal" viewBox="0 0 24 24"><path d="M4 20v-3M9 20v-7M14 20V9M19 20V4"/></symbol><symbol id="i-terminal" viewBox="0 0 24 24"><path d="M4 17l6-5-6-5M12 19h8"/></symbol><symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M10 4a2 2 0 1 1 4 0v1h4a1 1 0 0 1 1 1v4h-1a2 2 0 1 0 0 4h1v4a1 1 0 0 1-1 1h-4v-1a2 2 0 1 0-4 0v1H6a1 1 0 0 1-1-1v-4h1a2 2 0 1 0 0-4H5V6a1 1 0 0 1 1-1h4z"/></symbol><symbol id="i-cloud-download" viewBox="0 0 24 24"><path d="M20 16.5A4.5 4.5 0 0 0 18 8h-1.3A7 7 0 1 0 4 14.9"/><path d="M12 12v9m-3.5-3.5L12 21l3.5-3.5"/></symbol><symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.2A6.5 6.5 0 0 1 21.5 20"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4l4 4 4-4M4 20h16"/></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"/><path d="M14 7l3 3"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol><symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5m6-6l-6 6 6 6"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol><symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol><symbol id="i-crown" viewBox="0 0 24 24"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol><symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M5 3h11l5 5v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M7 3v5h8V3M7 21v-7h10v7"/></symbol><symbol id="i-rocket" viewBox="0 0 24 24"><path d="M5 15c-1.5 1-2 4-2 6 2 0 5-.5 6-2"/><path d="M12 15l-3-3a22 22 0 0 1 3-6.5 12 12 0 0 1 9-3c.3 3.5-.5 7-3 9a22 22 0 0 1-6 3.5z"/><circle cx="15" cy="9" r="1.5"/></symbol><symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></symbol><symbol id="i-smartphone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol><symbol id="i-list-checks" viewBox="0 0 24 24"><path d="M10 6h11M10 12h11M10 18h11M3 6l1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></symbol><symbol id="i-file-text" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol><symbol id="i-file-archive" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M11 9h2M11 12h2"/><rect x="10" y="15" width="4" height="3.5" rx="1"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3L3 10l7 3 3 7z"/><path d="M10 13l11-10"/></symbol><symbol id="i-message-circle" viewBox="0 0 24 24"><path d="M4 20l1.5-4A8.5 8.5 0 1 1 8.5 19z"/></symbol><symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M3 10v4h4l7 4V6L7 10z"/><path d="M18 9a4 4 0 0 1 0 6"/></symbol><symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/></symbol><symbol id="i-wrench" viewBox="0 0 24 24"><path d="M15 4a5 5 0 0 0-4.4 7L3.5 18.1a2 2 0 0 0 2.8 2.8L13.4 13.8A5 5 0 0 0 20 9l-3 3-3-1-1-3z"/></symbol><symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></symbol><symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z"/></symbol><symbol id="i-sim" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><rect x="9" y="11" width="6" height="7" rx="1"/></symbol><symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></symbol><symbol id="i-hard-drive" viewBox="0 0 24 24"><rect x="3" y="12" width="18" height="8" rx="2"/><path d="M5.5 12l2-7h9l2 7M7 16h.01M11 16h.01"/></symbol><symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol><symbol id="i-rotate-ccw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol><symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-1.2-1-1.4-1-2.4 0-1 .8-1.6 1.8-1.6H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7" r="1"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M2 5h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 5h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></symbol><symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></symbol><symbol id="i-signal" viewBox="0 0 24 24"><path d="M4 20v-3M9 20v-7M14 20V9M19 20V4"/></symbol><symbol id="i-terminal" viewBox="0 0 24 24"><path d="M4 17l6-5-6-5M12 19h8"/></symbol><symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M10 4a2 2 0 1 1 4 0v1h4a1 1 0 0 1 1 1v4h-1a2 2 0 1 0 0 4h1v4a1 1 0 0 1-1 1h-4v-1a2 2 0 1 0-4 0v1H6a1 1 0 0 1-1-1v-4h1a2 2 0 1 0 0-4H5V6a1 1 0 0 1 1-1h4z"/></symbol><symbol id="i-cloud-download" viewBox="0 0 24 24"><path d="M20 16.5A4.5 4.5 0 0 0 18 8h-1.3A7 7 0 1 0 4 14.9"/><path d="M12 12v9m-3.5-3.5L12 21l3.5-3.5"/></symbol><symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.2A6.5 6.5 0 0 1 21.5 20"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4l4 4 4-4M4 20h16"/></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"/><path d="M14 7l3 3"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol><symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5m6-6l-6 6 6 6"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol><symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol><symbol id="i-crown" viewBox="0 0 24 24"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol><symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-thumbs-up" viewBox="0 0 24 24"><path d="M7 11v10H3V11zM7 11l4-8a3 3 0 0 1 3 3v3h5a2 2 0 0 1 2 2.3l-1.3 8a2 2 0 0 1-2 1.7H7"/></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 1 2-2h2l2-3h6l2 3h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="4"/></symbol><symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></symbol><symbol id="i-at-sign" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 5 2V12a9 9 0 1 0-4 7.5"/></symbol><symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M5 3h11l5 5v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M7 3v5h8V3M7 21v-7h10v7"/></symbol><symbol id="i-rocket" viewBox="0 0 24 24"><path d="M5 15c-1.5 1-2 4-2 6 2 0 5-.5 6-2"/><path d="M12 15l-3-3a22 22 0 0 1 3-6.5 12 12 0 0 1 9-3c.3 3.5-.5 7-3 9a22 22 0 0 1-6 3.5z"/><circle cx="15" cy="9" r="1.5"/></symbol><symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></symbol><symbol id="i-smartphone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol><symbol id="i-list-checks" viewBox="0 0 24 24"><path d="M10 6h11M10 12h11M10 18h11M3 6l1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></symbol><symbol id="i-file-text" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol><symbol id="i-file-archive" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M11 9h2M11 12h2"/><rect x="10" y="15" width="4" height="3.5" rx="1"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3L3 10l7 3 3 7z"/><path d="M10 13l11-10"/></symbol><symbol id="i-message-circle" viewBox="0 0 24 24"><path d="M4 20l1.5-4A8.5 8.5 0 1 1 8.5 19z"/></symbol><symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M3 10v4h4l7 4V6L7 10z"/><path d="M18 9a4 4 0 0 1 0 6"/></symbol><symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/></symbol><symbol id="i-wrench" viewBox="0 0 24 24"><path d="M15 4a5 5 0 0 0-4.4 7L3.5 18.1a2 2 0 0 0 2.8 2.8L13.4 13.8A5 5 0 0 0 20 9l-3 3-3-1-1-3z"/></symbol><symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></symbol><symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z"/></symbol><symbol id="i-sim" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><rect x="9" y="11" width="6" height="7" rx="1"/></symbol><symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></symbol><symbol id="i-hard-drive" viewBox="0 0 24 24"><rect x="3" y="12" width="18" height="8" rx="2"/><path d="M5.5 12l2-7h9l2 7M7 16h.01M11 16h.01"/></symbol><symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol><symbol id="i-rotate-ccw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol></defs></svg>
 <div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
 <nav><div class="w"><a class="logo" href="#home">LG V60 <b>by Dark</b></a>
 <div class="links" id="tl"></div>
 <a class="btn p" id="dl" target="_blank" rel="noopener noreferrer"><svg class="ic drive-logo" viewBox="0 0 24 20" aria-hidden="true"><path d="M8 2h5l8 14h-5z"/><path d="M8 2h5L5 16H0z"/><path d="M5 16l2.5-4.3h11L21 16z"/></svg><span data-i18n="nav.megaPack">Mega Pack</span></a>
-<label class="sr-only" for="language" data-i18n="language">Language</label><div class="language-control"><svg class="language-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><select class="language-switch" id="language" aria-label="Language">
-<option value="en">English</option><option value="ur-Latn">Roman Urdu</option><option value="ur">اردو</option><option value="hi">हिन्दी</option><option value="ar">العربية</option><option value="pa">ਪੰਜਾਬੀ</option>
-</select></div><div class="theme-tools" id="themeTools"><div class="pkt-clock" role="timer" aria-label="Pakistan Standard Time"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg><span class="pkt-label">PKT</span><time id="pktTime">--:--:--</time></div><button class="btn theme-picker" id="themePicker" type="button" aria-label="Choose a color theme" aria-haspopup="true" aria-expanded="false" aria-controls="themeMenu" title="Choose a color theme"><svg class="ic" aria-hidden="true"><use href="#i-palette"/></svg><span class="sr-only">Choose a color theme</span></button><button class="btn theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode / Light mode par jayein" aria-pressed="false" title="Toggle light mode">
+<div class="language-control"><button class="mode lang-mode" id="language" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg></button></div><div class="theme-tools" id="themeTools"><div class="pkt-clock" role="timer" aria-label="Pakistan Standard Time"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg><span class="pkt-label">PKT</span><time id="pktTime">--:--:--</time></div><button class="btn theme-picker" id="themePicker" type="button" aria-label="Choose a color theme" aria-haspopup="true" aria-expanded="false" aria-controls="themeMenu" title="Choose a color theme"><svg class="ic" aria-hidden="true"><use href="#i-palette"/></svg><span class="sr-only">Choose a color theme</span></button><button class="btn theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode / Light mode par jayein" aria-pressed="false" title="Toggle light mode">
 <svg class="theme-icon theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
 <svg class="theme-icon theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.7 8.7 0 1 0 20.5 15.5Z"/></svg>
 </button><div class="theme-menu" id="themeMenu" role="group" aria-label="Choose one of eleven color themes" hidden></div></div></div></nav>
@@ -362,7 +395,7 @@ html.pv-open{overflow:hidden}
 <div id="panel" hidden><header class="admin-topbar"><span class="admin-mark"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></span><div class="admin-brand"><span class="admin-kicker">LG V60 FILES · CONTENT CONTROL</span><h2>Admin Studio</h2><p>Manage your posts, folders, guides and site content.</p></div><span class="admin-local"><i></i>Drafts stay on this device</span></header>
 <h2 class="admin-form-title"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg><span data-i18n="admin.postHeading">Add / edit post</span></h2><p class="sub admin-intro" data-i18n="admin.postDescription">Use the dropdowns and tick boxes, then press Save and publish. Sab kuch dropdown aur tick boxes se, phir Save and publish dabayein.</p>
 <details class="admin-security"><summary><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>Change admin password / Admin password change</summary>
-<p class="security-note">Password changes are saved in this browser only. This static website has no server-side authentication; this lock is for casual editing access, not security for published content. Is static website mein password sirf isi browser ke liye save hota hai.</p>
+<p class="security-note">Naya password likh kar save karein, phir Save and publish dabayein. Us ke baad purana password kisi device par nahi chalega. Password yaad rakhein. Yeh lock sirf admin panel ko band rakhta hai; website ki asli hifazat aap ka GitHub token hai, woh kisi ko na dein.</p>
 <label for="adminCurrentPassword">Current password / Maujooda password</label><input id="adminCurrentPassword" type="password" autocomplete="current-password">
 <div class="r2"><div><label for="adminNewPassword">New password / Naya password</label><input id="adminNewPassword" type="password" autocomplete="new-password" minlength="12" placeholder="At least 12 characters"></div><div><label for="adminConfirmPassword">Confirm new password / Dobara likhein</label><input id="adminConfirmPassword" type="password" autocomplete="new-password" minlength="12"></div></div>
 <div class="acts"><button class="btn g" id="changeAdminPassword" type="button"><svg class="ic" aria-hidden="true"><use href="#i-check-circle"/></svg>Save new password / Naya password save karein</button></div>
@@ -419,6 +452,15 @@ html.pv-open{overflow:hidden}
 <label style="display:flex;gap:8px;align-items:center;font-weight:400"><input id="ghm" type="checkbox" style="width:auto"><span data-i18n="admin.rememberToken">Remember the token on this device only / Token sirf is device par yaad rakhein</span></label>
 <p class="sub" data-i18n="admin.tokenSafety">Never put the token in the code or share it. Token ko kabhi code mein na likhein aur kisi ko na dein.</p></details>
 <div class="acts"><button class="btn" id="pub" type="button"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg><span data-i18n="admin.publishFile">Publish file</span></button><button class="btn" id="cp" type="button">Copy publish data / Publish data copy karein</button><button class="btn d" id="rs" type="button" data-i18n="admin.resetDraft">Reset draft</button><button class="btn" data-x type="button" data-i18n="common.close">Close</button></div>
+<div id="profileBox"><form id="profileForm" class="adm-box" autocomplete="off"><h3>Profile / DP</h3>
+<div class="pf-edit"><span id="profilePreview" class="pf-face"></span><div class="pf-pick"><label class="btn g" for="profilePhoto"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg>DP upload karein</label><input id="profilePhoto" class="pf-file" type="file" accept="image/jpeg,image/png,image/webp"><button id="profilePhotoRemove" class="btn" type="button" hidden><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg>DP hatayein</button></div></div>
+<label for="profileName">Name / Naam</label><input id="profileName" required maxlength="40"><label for="profileBio">Short intro / Chhota taaruf</label><input id="profileBio" maxlength="140" placeholder="e.g. LG V60 ROMs and guides">
+<button class="btn g adm-wide" type="submit"><svg class="ic" aria-hidden="true"><use href="#i-save"/></svg>Save profile / Profile save karein</button></form>
+<div class="adm-box"><h3>Social links</h3><div id="socialList" class="adm-list"></div></div>
+<form id="socialForm" class="adm-box" autocomplete="off"><h3 id="socialHeading">Add link / Naya link jorein</h3><div id="socialApps" class="adm-apps" role="group" aria-label="Choose app"></div>
+<label for="socialUrl">Link</label><input id="socialUrl" inputmode="url" required maxlength="500" placeholder="https://…"><label for="socialName">Name / Naam (optional)</label><input id="socialName" maxlength="40">
+<label for="socialImage">Your own icon image / Apna icon (optional)</label><div class="pf-pick"><span id="socialImagePreview" class="so-dot"></span><input id="socialImage" type="file" accept="image/jpeg,image/png,image/webp"></div>
+<div class="adm-pair"><button class="btn g" id="socialSave" type="submit"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg><span>Add link / Link jorein</span></button><button class="btn" id="socialCancel" type="button" hidden>Cancel</button></div></form></div>
 <div id="saveBar" class="save-bar" data-state="live"><span id="saveState" role="status"></span><button class="btn" id="saveAll" type="button"><svg class="ic" aria-hidden="true"><use href="#i-save"/></svg>Save</button><button class="btn g" id="savePublish" type="button"><svg class="ic" aria-hidden="true"><use href="#i-rocket"/></svg>Save and publish</button></div>
 </div></div></div>
 
@@ -565,7 +607,8 @@ const UI_TEXT={
 };
 const HTML_LANG={"en":"en","ur-Latn":"ur-Latn","ur":"ur","hi":"hi","ar":"ar","pa":"pa-Guru"};
 let currentLanguage="en";
-try{const savedLanguage=localStorage.getItem(LANGUAGE_KEY);if(UI_TEXT[savedLanguage])currentLanguage=savedLanguage}catch(e){}
+const LANGUAGES={en:"English","ur-Latn":"Roman Urdu"};
+try{const savedLanguage=localStorage.getItem(LANGUAGE_KEY);if(LANGUAGES[savedLanguage])currentLanguage=savedLanguage;else if(savedLanguage)currentLanguage=savedLanguage==="ur"?"ur-Latn":"en"}catch(e){}
 function tr(key){return(UI_TEXT[currentLanguage]&&UI_TEXT[currentLanguage][key])||UI_TEXT.en[key]||key}
 
 $("dl").href=$("dl2").href=safe(LINKS.drive)||"#";
@@ -573,7 +616,11 @@ $("dl").href=$("dl2").href=safe(LINKS.drive)||"#";
 
 // ===== posts =====
 let zipf=null,posts=load(),unlocked=false,editId=null,shots=[],cat="All";
-function load(){try{const t=localStorage.getItem(DRAFT);if(t){const a=JSON.parse(t);if(Array.isArray(a))return a}}catch(e){}return JSON.parse(JSON.stringify(PUBLISHED))}
+const DRAFT_BASE="v60_draft_base_v1";
+// What was live when this device's draft was written. If the site has moved on since, only real edits are kept.
+function draftBase(){try{const b=JSON.parse(localStorage.getItem(DRAFT_BASE)||"null");return b&&Array.isArray(b.posts)&&b.content&&!((SITE_CONTENT&&SITE_CONTENT.rev||0)<(b.content.rev||0))?b:null}catch(e){return null}}
+function saveDraftBase(basePosts,baseContent){try{localStorage.removeItem(DRAFT_BASE);localStorage.setItem(DRAFT_BASE,JSON.stringify({posts:basePosts,content:baseContent}))}catch(e){}}
+function load(){try{const t=localStorage.getItem(DRAFT);if(t){const a=JSON.parse(t),b=draftBase();if(Array.isArray(a))return b?mergePublishedPosts(PUBLISHED,a,b.posts):a}}catch(e){}return JSON.parse(JSON.stringify(PUBLISHED))}
 function persist(){try{localStorage.setItem(DRAFT,JSON.stringify(posts));updateSaveBar();return true}catch(e){toast("Storage full. Publish the file now or use fewer screenshots. / Publish file abhi karein ya screenshots kam karein.");return false}}
 OPT.folder=["Thunder OS","Custom ROMs","Modules & Patches","Guides","Stock ROMs (KDZ)","Network Fix","ADB & Fastboot","Drive Mega Pack","Other files"];
 const BASE_FOLDER_ORDER=OPT.folder.slice();
@@ -751,7 +798,7 @@ function renderPostCommunityOptions(selected){
 function readPostCommunityIds(){return[...$("postCommunityOptions").querySelectorAll('input[type="checkbox"]:checked')].map(input=>input.value)}
 $("addPostLink").onclick=()=>addPostLinkRow({});
 renderPostLinkRows([]);
-function admOpen(){$("adm").classList.add("on");$("gate").hidden=unlocked;$("panel").hidden=!unlocked;if(unlocked)renderAdminPosts();else $("pw").focus()}
+function admOpen(){if(!$("adm").classList.contains("on"))adminView("home");$("adm").classList.add("on");$("gate").hidden=unlocked;$("panel").hidden=!unlocked;if(unlocked)renderAdminPosts();else $("pw").focus()}
 $("openAdm").onclick=admOpen;document.querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>$("adm").classList.remove("on"));
 function passwordHex(buffer){return Array.from(new Uint8Array(buffer),byte=>byte.toString(16).padStart(2,"0")).join("")}
 async function hashAdminPassword(password,saltHex){
@@ -760,21 +807,24 @@ async function hashAdminPassword(password,saltHex){
  const key=await window.crypto.subtle.importKey("raw",new TextEncoder().encode(password),"PBKDF2",false,["deriveBits"]);
  return passwordHex(await window.crypto.subtle.deriveBits({name:"PBKDF2",salt,iterations:ADMIN_PASS_ITERATIONS,hash:"SHA-256"},key,256))
 }
+function validLock(record){return record&&record.iterations===ADMIN_PASS_ITERATIONS&&/^[a-f0-9]{32}$/i.test(record.salt)&&/^[a-f0-9]{64}$/i.test(record.hash)?{iterations:record.iterations,salt:record.salt,hash:record.hash,at:Number(record.at)||0}:null}
+// The newest password wins: the one published with the site, or one just changed on this device.
+function currentLock(){
+ let local=null;try{local=validLock(JSON.parse(localStorage.getItem(ADMIN_PASS_KEY)||"null"))}catch(e){}
+ const published=PUBLISHED_CONTENT.adminLock;return local&&(!published||local.at>published.at)?local:published
+}
 async function verifyAdminPassword(password){
- const stored=localStorage.getItem(ADMIN_PASS_KEY);
- if(!stored)return password===ADMIN_PASS;
- let record;
- try{record=JSON.parse(stored)}catch(e){throw new Error("Saved password data is invalid; clear this browser's saved admin password to restore the initial password.")}
- if(!record||record.iterations!==ADMIN_PASS_ITERATIONS||typeof record.salt!=="string"||!/^[a-f0-9]{32}$/i.test(record.salt)||typeof record.hash!=="string"||!/^[a-f0-9]{64}$/i.test(record.hash))throw new Error("Saved password data is invalid; clear this browser's saved admin password to restore the initial password.");
+ const record=currentLock();if(!record)return password===ADMIN_PASS;
  const actual=await hashAdminPassword(password,record.salt),expected=record.hash.toLowerCase();
  let difference=0;for(let i=0;i<actual.length;i++)difference|=actual.charCodeAt(i)^expected.charCodeAt(i);
  return difference===0
 }
 async function saveAdminPassword(password){
  if(!window.crypto||!window.crypto.getRandomValues)throw new Error("Secure password storage requires HTTPS and Web Crypto.");
- const bytes=window.crypto.getRandomValues(new Uint8Array(16)),salt=Array.from(bytes,byte=>byte.toString(16).padStart(2,"0")).join("");
- const record={iterations:ADMIN_PASS_ITERATIONS,salt,hash:await hashAdminPassword(password,salt)};
- localStorage.setItem(ADMIN_PASS_KEY,JSON.stringify(record))
+ const salt=passwordHex(window.crypto.getRandomValues(new Uint8Array(16)));
+ const record={iterations:ADMIN_PASS_ITERATIONS,salt,hash:await hashAdminPassword(password,salt),at:Date.now()};
+ localStorage.setItem(ADMIN_PASS_KEY,JSON.stringify(record));siteContent={...siteContent,adminLock:record};
+ if(!persistContent())throw new Error("Browser storage is full.")
 }
 async function login(){
  const button=$("login");button.disabled=true;
@@ -785,14 +835,14 @@ async function login(){
 $("login").onclick=login;$("pw").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();login()}};
 $("changeAdminPassword").onclick=async()=>{
  const button=$("changeAdminPassword"),current=$("adminCurrentPassword").value,next=$("adminNewPassword").value,confirm=$("adminConfirmPassword").value;
- if(next.length<12){toast("Use a new password with at least 12 characters.");return}
- if(next!==confirm){toast("The new passwords do not match.");return}
+ if(next.length<12){toast("Naya password kam az kam 12 harfon ka rakhein.");return}
+ if(next!==confirm){toast("Dono naye password aik jaise nahi hain.");return}
  button.disabled=true;
  try{
-  if(!await verifyAdminPassword(current)){toast("Current password is incorrect.");return}
+  if(!await verifyAdminPassword(current)){toast("Maujooda password ghalat hai.");return}
   await saveAdminPassword(next);
   $("adminCurrentPassword").value="";$("adminNewPassword").value="";$("adminConfirmPassword").value="";
-  toast("Admin password changed in this browser.")
+  toast("Password badal gaya. Har device par lagane ke liye Save and publish dabayein.")
  }catch(error){console.error("Admin password change failed",error);toast(error.message||"Could not save the new password.")}
  finally{button.disabled=false}
 };
@@ -804,7 +854,7 @@ $("zf").onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f)return;if
 $("sf").onchange=async e=>{for(const f of e.target.files){if(!/^(image\/(jpeg|png|webp)|)$/.test(f.type)&&!/\.(jpe?g|png|webp)$/i.test(f.name)){toast("Use a JPG, JPEG, PNG or WebP screenshot. / JPG, JPEG, PNG ya WebP tasveer use karein.");continue}try{shots.push(await compress(f))}catch(x){toast("Could not load the image: "+(x.message||"unsupported format"))}}e.target.value="";prev()};
 function reset(){$("f").reset();shots=[];zipf=null;zprev();autoFold();editId=null;prev();renderPostLinkRows([]);renderPostCommunityOptions([]);document.querySelectorAll("#bugs input").forEach(i=>i.checked=false);$("romx").hidden=true;$("sv").textContent=tr("admin.addPost");$("ce").hidden=true}
 $("ce").onclick=reset;
-function edit(id){if(!unlocked)return;const p=posts.find(z=>z.id===id);if(!p)return;editId=id;admOpen();
+function edit(id){if(!unlocked)return;const p=posts.find(z=>z.id===id);if(!p)return;editId=id;admOpen();adminView("post");
  $("cat").value=p.cat||"Other";$("fd").value=folderOf(p);const known=OPT.rom.includes(p.rom);$("rom").value=known?p.rom:"Other (custom)";$("romx").hidden=known;$("romx").value=known?"":(p.rom||"");
  $("title").value=p.title||"";$("and").value=p.android||"Not applicable";$("st").value=p.status||"";$("bld").value=p.build||"Not applicable";$("cr").value=p.credit||"";$("ds").value=p.desc||"";
  $("host").value=p.host||"";$("sz").value=p.size||"";renderPostLinkRows(postButtonLinks(p));renderPostCommunityOptions(Array.isArray(p.communityIds)?p.communityIds:p.communities||[]);$("chg").value=p.chg||"";$("stp").value=(p.steps||[]).join("\n");$("bug").value=p.bugs||"";
@@ -818,7 +868,7 @@ $("f").onsubmit=e=>{e.preventDefault();
   date:existing.date||new Date().toISOString().slice(0,10)};
  const previous=posts;
  posts=editId?posts.map(z=>z.id===editId?p:z):[p,...posts];
- if(persist()){toast("Saved. Press Save and publish to make it live. / Save ho gaya. Live karne ke liye Save and publish dabayein.");reset();render()}
+ if(persist()){toast("Saved. Press Save and publish to make it live. / Save ho gaya. Live karne ke liye Save and publish dabayein.");reset();render();adminView("posts")}
  else{posts=previous;render()}
 };
 
@@ -951,7 +1001,7 @@ async function githubBlob(root,token,content,encoding){
  const result=await response.json();if(!result.sha)throw new Error("GitHub did not return an image object");return result.sha
 }
 async function createScreenshotCommit(c,token,src,baseSha,baseTreeSha){
- const remote=publishedDataFromSource(src),mergedContent=mergePublishValue(remote.content,siteContent,PUBLISHED_CONTENT),mergedPosts=mergePublishedPosts(remote.posts,posts,PUBLISHED),prepared=await prepareScreenshotPosts(mergedPosts,c.repo,c.branch,(n,total)=>{if(total)toast("Preparing screenshots "+n+"/"+total+"…")}),preparedFolderImages=await prepareFolderImages(mergedContent,c.repo,c.branch),oldPaths=new Set();
+ const remote=publishedDataFromSource(src),mergedContent=mergePublishValue(remote.content,siteContent,PUBLISHED_CONTENT),mergedPosts=mergePublishedPosts(remote.posts,posts,PUBLISHED),prepared=await prepareScreenshotPosts(mergedPosts,c.repo,c.branch,(n,total)=>{if(total)toast("Preparing screenshots "+n+"/"+total+"…")}),preparedFolderImages=await prepareFolderImages({...mergedContent,adminLock:currentLock()||mergedContent.adminLock||null,rev:Date.now()},c.repo,c.branch),oldPaths=new Set();
  remote.posts.forEach(post=>(post.shots||[]).forEach(shot=>{const path=screenshotRepoPath(shot,c.repo,c.branch);if(path)oldPaths.add(path)}));
  const root="https://api.github.com/repos/"+c.repo.split("/").map(encodeURIComponent).join("/"),ref=encodeURIComponent(baseSha),directoryCache=new Map();
  for(const asset of prepared.assets.values()){
@@ -1014,9 +1064,9 @@ $("ghgo").onclick=async()=>{
   const sourceResponse=await githubJson(root,"/git/blobs/"+encodeURIComponent(fileMeta.sha),tok,{headers:{Accept:"application/vnd.github.raw+json"}}),src=await sourceResponse.text();
   if(src.indexOf(MS)<0||src.indexOf(ME)<=src.indexOf(MS))throw new Error("MARK");
   const result=await createScreenshotCommit(c,tok,src,baseSha,baseTreeSha);
-  posts=result.posts;siteContent=result.content;const activePost=editId&&posts.find(post=>post.id===editId);if(activePost){shots=(activePost.shots||[]).slice();prev()}
+  posts=result.posts;siteContent=normalizeContent(result.content,BASE_CONTENT);const activePost=editId&&posts.find(post=>post.id===editId);if(activePost){shots=(activePost.shots||[]).slice();prev()}
   let draftSaved=true;try{localStorage.setItem(DRAFT,JSON.stringify(posts));localStorage.setItem(CONTENT_DRAFT,JSON.stringify(siteContent))}catch(e){draftSaved=false}
-  render();syncCommunities();markPublished();toast(draftSaved?"Published "+result.uploadedScreenshots+" new screenshot(s) and "+result.uploadedFolderImages+" folder image(s) in one GitHub commit.":"Published successfully, but the local draft could not be updated.")
+  render();syncCommunities();syncProfile();renderProfileAdmin();markPublished();saveDraftBase(posts,siteContent);toast(draftSaved?"Published "+result.uploadedScreenshots+" new screenshot(s) and "+result.uploadedFolderImages+" folder image(s) in one GitHub commit.":"Published successfully, but the local draft could not be updated.")
  }catch(e){const status=e.status;
   let message;
   if(e.message==="MARK")message="Posts marker not found in the GitHub website file. Upload the latest index.html once manually first. / GitHub wali file mein posts ka marker nahi mila. Pehle latest index.html ek dafa khud upload karein.";
@@ -1030,7 +1080,7 @@ $("ghgo").onclick=async()=>{
   toast(message)
   console.error("Admin Studio GitHub publish failed",status||e.message)
  }finally{btn.disabled=false}};
-$("rs").onclick=function(){if(!this.dataset.s){this.dataset.s=1;this.textContent=tr("common.confirm");return}try{localStorage.removeItem(DRAFT);localStorage.removeItem(CONTENT_DRAFT)}catch(e){}posts=JSON.parse(JSON.stringify(PUBLISHED));siteContent=PUBLISHED_CONTENT;contentReady=!!(SITE_CONTENT&&typeof SITE_CONTENT==="object");syncFolderCatalog();if(contentReady)renderGuideContent();else document.querySelector('.fc[data-f="Guides"]').innerHTML=DEFAULT_GUIDE_MARKUP;renderDriveFolders();renderCustomFolderAdmin();renderImageAdmin();renderCommunityAdmin();renderPostCommunityOptions([]);resetCommunityForm();renderGuideAdmin();renderCommandAdmin();resetGuideForm();resetCommandForm();render();cmdRender();syncCommunities();unsavedForms.clear();updateSaveBar();toast(tr("admin.resetDraft"));this.dataset.s="";this.textContent=tr("admin.resetDraft")};
+$("rs").onclick=function(){if(!this.dataset.s){this.dataset.s=1;this.textContent=tr("common.confirm");return}try{localStorage.removeItem(DRAFT);localStorage.removeItem(CONTENT_DRAFT)}catch(e){}posts=JSON.parse(JSON.stringify(PUBLISHED));siteContent={...PUBLISHED_CONTENT,adminLock:currentLock()};contentReady=!!(SITE_CONTENT&&typeof SITE_CONTENT==="object");syncFolderCatalog();if(contentReady)renderGuideContent();else document.querySelector('.fc[data-f="Guides"]').innerHTML=DEFAULT_GUIDE_MARKUP;renderDriveFolders();renderCustomFolderAdmin();renderImageAdmin();renderCommunityAdmin();renderPostCommunityOptions([]);resetCommunityForm();renderGuideAdmin();renderCommandAdmin();resetGuideForm();resetCommandForm();render();cmdRender();syncCommunities();syncProfile();fillProfileForm();resetSocialForm();renderProfileAdmin();unsavedForms.clear();updateSaveBar();toast(tr("admin.resetDraft"));this.dataset.s="";this.textContent=tr("admin.resetDraft")};
 const CMDS=[["1. Device detection & reboot", "cmd", ["adb devices", "fastboot devices", "adb reboot", "adb reboot recovery", "adb reboot bootloader", "adb reboot fastboot", "adb -d sideload rom.zip"], ""], ["2. EDL: experimental ADB commands", "cmd", ["adb reboot edl", "adb shell reboot edl", "adb shell su -c \"reboot edl\"", "adb shell su -c \"setprop sys.powerctl reboot,edl\""], "Experimental examples, not confirmed working LG V60 commands. Earlier reported errors (unknown command, Unable to open fastboot HAL) mean those attempts did not activate EDL."], ["3. EDL: experimental Fastboot commands", "cmd", ["fastboot oem edl", "fastboot reboot-edl", "fastboot reboot edl", "fastboot oem reboot-edl"], "Experimental examples, not confirmed working LG V60 commands. Earlier reported errors (unknown command, Unable to open fastboot HAL) mean those attempts did not activate EDL."], ["4. Check for Qualcomm 9008 in Windows", "cmd", ["pnputil /enum-devices /connected", "t:Expected Device Manager name when detected: Qualcomm HS-USB QDLoader 9008"], "Qualcomm 9008 detection is evidence of EDL mode. ADB disconnecting alone does not prove EDL."], ["5. Recovery flash", "cmd", ["fastboot flash recovery_a recovery.img", "fastboot flash recovery_b recovery.img"], ""], ["6. Super partition", "cmd", ["fastboot wipe-super super_empty.img"], ""], ["7. LineageOS / ROM sideload", "cmd", ["adb -d sideload lineage-23.2-20260705-nightly-timelm-signed.zip"], ""], ["8. GApps sideload", "cmd", ["adb -d sideload NikGapps-stock-arm64-16-20260222-signed.zip"], ""], ["9. Dual-SIM package sideload", "cmd", ["adb -d sideload dualsim-LGV60.zip"], ""], ["10. FastbootD & vendor flash", "cmd", ["# Recovery: Advanced → Enter Fastboot", "fastboot flash vendor_a vendor.img", "fastboot flash vendor_b vendor.img"], ""], ["11. Kiyomi kernel sideload", "cmd", ["adb -d sideload kiyo_timelm_ReSukiSU-SuSFS_20260708_062335_anykernel3.zip"], ""], ["12. VBMeta commands", "cmd", ["fastboot --disable-verity --disable-verification flash vbmeta_a vbmeta.img", "fastboot --disable-verity --disable-verification flash vbmeta_b vbmeta.img"], ""], ["13. System flash & userdata erase", "cmd", ["fastboot reboot fastboot", "fastboot flash system_a yourromname.img", "fastboot erase userdata"], "Erasing userdata deletes all your data. Back up first."], ["14. Dual-SIM DSDS flash commands", "cmd", ["fastboot flash boot boot.img", "fastboot flash OP OP.img", "fastboot flash vbmeta vbmeta.img", "fastboot flash vbmeta_system vbmeta_system.img"], ""], ["15. Engineering menu", "cmd", ["*#546368#*600#", "t:Path: SVC Menu → Factory Reset (R&D Only)"], ""], ["16. Partition backup reference", "list", ["abl_a", "abl_b", "ftm", "op_a", "op_b", "modem_a", "modem_b", "sid_a", "sid_b", "t:LUN 5:", "ALIGN_TO_128K_2", "modemst1", "modemst2", "fsg", "fsc", "mdm1m9kefs1", "mdm1m9kefs2", "mdm1m9kefs3", "last_parti"], ""], ["17. Partition erase reference", "list", ["ftm", "op_a", "op_b", "modem_a", "modem_b", "sid_a", "sid_b"], "Do not erase LUN 5 partitions."], ["18. ABL ENG file reference", "list", ["File: ABL_ENG_V60.bin", "t:Target partitions:", "abl_a", "abl_b"], ""]];
 function extractGuides(){
  const root=document.querySelector('.fc[data-f="Guides"]'),items=[];let current=null;
@@ -1042,8 +1092,9 @@ function extractGuides(){
  return items
 }
 function cloneCommands(list){return Array.isArray(list)?list.filter(x=>Array.isArray(x)&&Array.isArray(x[2])).map(x=>[String(x[0]||""),x[1]==="list"?"list":"cmd",x[2].map(String),String(x[3]||"")]):[]}
+const SOCIAL_APPS=[["whatsapp","WhatsApp","message-circle","#15803d"],["telegram","Telegram","send","#0369a1"],["youtube","YouTube","video","#dc2626"],["facebook","Facebook","thumbs-up","#1d5fd1"],["instagram","Instagram","camera","#be185d"],["tiktok","TikTok","music","#27272a"],["discord","Discord","users","#4f5bd5"],["x","X (Twitter)","at-sign","#334155"],["github","GitHub","code","#3f3f46"],["website","Website","globe","#7c3aed"]];
 function normalizeContent(value,fallback){
- const result={folderImages:Object.assign({},fallback.folderImages),folderImageSettings:Object.assign({},fallback.folderImageSettings),customFolders:fallback.customFolders,guides:fallback.guides,commands:fallback.commands,communities:fallback.communities||[]};
+ const result={folderImages:Object.assign({},fallback.folderImages),folderImageSettings:Object.assign({},fallback.folderImageSettings),customFolders:fallback.customFolders,guides:fallback.guides,commands:fallback.commands,communities:fallback.communities||[],profile:fallback.profile,adminLock:fallback.adminLock||null,rev:fallback.rev||0};
  if(!value||typeof value!=="object")return result;
  if(value.folderImages&&typeof value.folderImages==="object"&&!Array.isArray(value.folderImages))result.folderImages=Object.assign({},value.folderImages);
  if(value.folderImageSettings&&typeof value.folderImageSettings==="object"&&!Array.isArray(value.folderImageSettings)){
@@ -1055,6 +1106,11 @@ function normalizeContent(value,fallback){
  }
  if(Array.isArray(value.guides))result.guides=value.guides.filter(x=>x&&typeof x==="object").map(x=>({title:String(x.title||""),id:String(x.id||""),html:String(x.html||"")}));
  if(Array.isArray(value.commands))result.commands=cloneCommands(value.commands);
+ if(value.adminLock)result.adminLock=validLock(value.adminLock)||result.adminLock;if(Number(value.rev)>0)result.rev=Number(value.rev);
+ if(value.profile&&typeof value.profile==="object"){
+  const x=value.profile,image=v=>typeof v==="string"&&/^data:image\/(?:jpe?g|png|webp);base64,[A-Za-z0-9+/=]+$/.test(v)?v:"";
+  result.profile={name:String(x.name===undefined?fallback.profile.name:x.name).trim().slice(0,40),bio:String(x.bio||"").trim().slice(0,140),photo:image(x.photo),socials:(Array.isArray(x.socials)?x.socials:[]).filter(s=>s&&typeof s==="object"&&safe(s.url)).map((s,n)=>({id:String(s.id||"social-"+n),app:SOCIAL_APPS.some(a=>a[0]===s.app)?s.app:"website",name:String(s.name||"").trim().slice(0,40),url:safe(s.url),image:image(s.image)}))}
+ }
  if(Array.isArray(value.communities)){
   const seen=new Set();
   result.communities=value.communities.filter(x=>x&&typeof x==="object").map((x,index)=>{
@@ -1067,15 +1123,20 @@ function normalizeContent(value,fallback){
  return result
 }
 const DEFAULT_GUIDE_MARKUP=document.querySelector('.fc[data-f="Guides"]').innerHTML;
-const BASE_CONTENT={folderImages:{},folderImageSettings:{},customFolders:[],guides:extractGuides(),commands:cloneCommands(CMDS),communities:[]};
+const BASE_CONTENT={folderImages:{},folderImageSettings:{},customFolders:[],guides:extractGuides(),commands:cloneCommands(CMDS),communities:[],profile:{name:"Dark",bio:"",photo:"",socials:[]}};
 const PUBLISHED_CONTENT=normalizeContent(SITE_CONTENT,BASE_CONTENT);
 let contentReady=false;
 function readContent(){
  let value=PUBLISHED_CONTENT;contentReady=!!(SITE_CONTENT&&typeof SITE_CONTENT==="object");
- try{const saved=localStorage.getItem(CONTENT_DRAFT);if(saved){value=JSON.parse(saved);contentReady=true}}catch(e){}
- return normalizeContent(value,BASE_CONTENT)
+ try{const saved=localStorage.getItem(CONTENT_DRAFT);if(saved){value=JSON.parse(saved);contentReady=true;
+  if(!value.profile)value.profile=PUBLISHED_CONTENT.profile;const base=draftBase();
+  if(base)value=mergePublishValue(PUBLISHED_CONTENT,normalizeContent(value,BASE_CONTENT),normalizeContent(base.content,BASE_CONTENT));
+  else if(!((SITE_CONTENT&&SITE_CONTENT.rev||0)<(value.rev||0)))value.rev=PUBLISHED_CONTENT.rev}}catch(e){}
+ const content=normalizeContent(value,BASE_CONTENT);content.adminLock=currentLock();return content
 }
-let siteContent=readContent(),guideEditIndex=-1,commandEditIndex=-1,communityEditId=null;
+let siteContent=readContent();
+if(!((SITE_CONTENT&&SITE_CONTENT.rev||0)<siteContent.rev)){try{if(localStorage.getItem(DRAFT))localStorage.setItem(DRAFT,JSON.stringify(posts));if(localStorage.getItem(CONTENT_DRAFT))localStorage.setItem(CONTENT_DRAFT,JSON.stringify(siteContent))}catch(e){}saveDraftBase(PUBLISHED,PUBLISHED_CONTENT)}
+let guideEditIndex=-1,commandEditIndex=-1,communityEditId=null;
 function syncFolderCatalog(){
  const customFolders=siteContent.customFolders.map(x=>x.name),portIndex=customFolders.findIndex(name=>name.toLowerCase()==="port rom"),folderOrder=BASE_FOLDER_ORDER.slice();
  if(portIndex>=0)folderOrder.splice(folderOrder.indexOf("Custom ROMs")+1,0,customFolders.splice(portIndex,1)[0]);
@@ -1097,7 +1158,7 @@ function applyFolderImageSettings(image,name,settings){
  image.style.objectPosition=current.x+"% "+current.y+"%"
 }
 function persistContent(){
- try{localStorage.setItem(CONTENT_DRAFT,JSON.stringify(siteContent));contentReady=true;syncCommunities();updateSaveBar();return true}
+ try{localStorage.setItem(CONTENT_DRAFT,JSON.stringify(siteContent));contentReady=true;syncCommunities();syncProfile();updateSaveBar();return true}
  catch(e){toast("Browser storage is full. Publish existing drafts, then try the image again. / Browser storage bhar gayi hai; pehle drafts publish karein.");return false}
 }
 function sanitizedGuideHtml(html){
@@ -1337,7 +1398,7 @@ function syncCommunities(){
  const join=document.querySelector(".nx-join a");if(join&&whatsapp)join.href=safe(whatsapp.url)
 }
 // ===== save bar =====
-const SAVE_FORMS=["f","customFolderForm","communityForm","guideForm","commandForm"],unsavedForms=new Set();
+const SAVE_FORMS=["f","profileForm","socialForm","customFolderForm","communityForm","guideForm","commandForm"],unsavedForms=new Set();
 const draftSnapshot=()=>JSON.stringify([posts,siteContent]);
 let publishedSnapshot=JSON.stringify([PUBLISHED,PUBLISHED_CONTENT]);
 function updateSaveBar(){
@@ -1355,7 +1416,7 @@ SAVE_FORMS.forEach(id=>{
 function saveAll(){
  for(const id of SAVE_FORMS){
   if(!unsavedForms.has(id))continue;
-  const form=$(id),holder=form.closest("details");if(holder)holder.open=true;
+  const form=$(id),section=form.closest(".adm-view");if(section&&!form.checkValidity())adminView(section.dataset.view);
   if(!form.reportValidity())return false;
   form.requestSubmit();
   if(unsavedForms.has(id))return false
@@ -1367,11 +1428,91 @@ $("saveAll").onclick=()=>{if(saveAll())toast("Saved on this device. Press Save a
 $("savePublish").onclick=async()=>{
  if(!saveAll())return;
  if(!$("ghr").value.trim()||!$("ght").value.trim()){
-  const field=$("ghr").value.trim()?$("ght"):$("ghr");field.closest("details").open=true;field.focus();field.scrollIntoView({behavior:"smooth",block:"center"});
+  const field=$("ghr").value.trim()?$("ght"):$("ghr");adminView("publish");field.closest("details").open=true;field.focus();field.scrollIntoView({behavior:"smooth",block:"center"});
   toast("Saved. Add the GitHub repository and token to publish. / Save ho gaya. Publish ke liye GitHub repository aur token likhein.");return
  }
  const button=$("savePublish");button.disabled=true;try{await $("ghgo").onclick()}finally{button.disabled=false}
 };
+// ===== admin profile and social links =====
+let profilePhoto="",socialApp="whatsapp",socialImage="",socialEdit=null;
+function squareImage(file,size){
+ return new Promise((ok,no)=>{const url=URL.createObjectURL(file),i=new Image();
+  i.onerror=()=>{URL.revokeObjectURL(url);no(new Error("Image could not be opened"))};
+  i.onload=()=>{const c=document.createElement("canvas"),side=Math.min(i.naturalWidth,i.naturalHeight);c.width=c.height=size;c.getContext("2d").drawImage(i,(i.naturalWidth-side)/2,(i.naturalHeight-side)/2,side,side,0,0,size,size);URL.revokeObjectURL(url);let data=c.toDataURL("image/webp",.86);if(!data.startsWith("data:image/webp"))data=c.toDataURL("image/png");ok(data)};
+  i.src=url})
+}
+function fillFace(host,photo){if(!host)return;host.replaceChildren();if(photo){const i=el("img");i.src=photo;i.alt="";host.append(i)}else host.append(ico("user"))}
+function socialDot(item){const app=SOCIAL_APPS.find(a=>a[0]===item.app)||SOCIAL_APPS[9],dot=el("span","so-dot");dot.style.setProperty("--c",app[3]);if(item.image){const i=el("img");i.src=item.image;i.alt="";dot.append(i)}else dot.append(ico(app[2]));return dot}
+function socialLabel(item){return item.name||(SOCIAL_APPS.find(a=>a[0]===item.app)||SOCIAL_APPS[9])[1]}
+function syncProfile(){
+ const p=siteContent.profile,strip=$("profileStrip"),face=$("popFace");if(face){face.hidden=!p.photo;fillFace(face,p.photo)}if(!strip)return;
+ strip.replaceChildren();strip.hidden=!(p.photo||p.bio||p.socials.length);if(strip.hidden)return;
+ const top=el("div","pf-top"),pic=el("span","pf-face"),copy=el("div","pf-copy");fillFace(pic,p.photo);copy.append(el("b","",p.name),el("small","",p.bio||"Admin"));top.append(pic,copy);strip.append(top);
+ if(p.socials.length){const row=el("div","pf-links");p.socials.forEach(item=>{const a=el("a");a.href=safe(item.url);a.target="_blank";a.rel="noopener noreferrer";a.append(socialDot(item),el("span","",socialLabel(item)));row.append(a)});strip.append(row)}
+}
+function saveProfile(change){const previous=siteContent;siteContent={...siteContent,profile:{...siteContent.profile,...change}};if(persistContent())return true;siteContent=previous;return false}
+function showPhoto(){fillFace($("profilePreview"),profilePhoto);$("profilePhotoRemove").hidden=!profilePhoto}
+function fillProfileForm(){const p=siteContent.profile;profilePhoto=p.photo;$("profileForm").reset();$("profileName").value=p.name;$("profileBio").value=p.bio;showPhoto()}
+$("profilePhoto").onchange=async e=>{const file=e.target.files[0];if(!file)return;try{profilePhoto=await squareImage(file,256);showPhoto();unsavedForms.add("profileForm");updateSaveBar()}catch(x){toast("Could not open this image. / Yeh tasveer nahi khuli.")}e.target.value=""};
+$("profilePhotoRemove").onclick=()=>{profilePhoto="";showPhoto();unsavedForms.add("profileForm");updateSaveBar()};
+$("profileForm").onsubmit=e=>{e.preventDefault();if(saveProfile({name:$("profileName").value.trim()||"Admin",bio:$("profileBio").value.trim(),photo:profilePhoto})){fillProfileForm();toast("Profile save ho gayi. Ab Save and publish dabayein.")}};
+function drawSocialApps(){
+ const root=$("socialApps");root.replaceChildren();SOCIAL_APPS.forEach(([id,label])=>{const b=el("button","adm-app");b.type="button";b.setAttribute("aria-pressed",String(id===socialApp));b.append(socialDot({app:id}),el("span","",label));b.onclick=()=>{socialApp=id;if(socialEdit){unsavedForms.add("socialForm");updateSaveBar()}drawSocialApps();root.querySelector('[aria-pressed="true"]').focus({preventScroll:true})};root.append(b)});
+ $("socialImagePreview").replaceWith(Object.assign(socialDot({app:socialApp,image:socialImage}),{id:"socialImagePreview"}))
+}
+function resetSocialForm(){$("socialForm").reset();socialEdit=null;socialImage="";$("socialHeading").textContent="Add link / Naya link jorein";$("socialSave").lastElementChild.textContent="Add link / Link jorein";$("socialCancel").hidden=true;drawSocialApps()}
+$("socialCancel").onclick=resetSocialForm;
+$("socialImage").onchange=async e=>{const file=e.target.files[0];if(!file)return;try{socialImage=await squareImage(file,96);drawSocialApps();unsavedForms.add("socialForm");updateSaveBar()}catch(x){toast("Could not open this image. / Yeh tasveer nahi khuli.")}};
+$("socialForm").onsubmit=e=>{
+ e.preventDefault();let url=$("socialUrl").value.trim();if(url&&!/^[a-z][a-z0-9+.-]*:/i.test(url))url="https://"+url;url=/^https?:\/\/[^/\s]+\.[^/\s]+/i.test(url)?safe(url):null;
+ if(!url){adminView("profile");$("socialUrl").focus();toast("Enter a correct link, e.g. https://youtube.com/@name / Sahi link likhein.");return}
+ const list=siteContent.profile.socials.slice(),index=list.findIndex(x=>x.id===socialEdit),item={id:index<0?"social-"+Date.now().toString(36):socialEdit,app:socialApp,name:$("socialName").value.trim(),url,image:socialImage};
+ if(index<0)list.push(item);else list[index]=item;
+ if(saveProfile({socials:list})){resetSocialForm();renderProfileAdmin();toast("Link save ho gaya. Ab Save and publish dabayein.")}
+};
+function renderProfileAdmin(){
+ const root=$("socialList"),list=siteContent.profile.socials;root.replaceChildren();if(!list.length)root.append(el("p","sub","No links yet. Add one below. / Abhi koi link nahi, neeche se jorein."));
+ list.forEach((item,index)=>{
+  const row=el("div","adm-row"),copy=el("div","adm-copy"),acts=el("div","adm-acts"),label=socialLabel(item);copy.append(el("b","",label),el("small","",item.url));
+  const tool=(icon,name,run,off)=>{const b=el("button","adm-tool");b.type="button";b.setAttribute("aria-label",name+": "+label);b.disabled=!!off;b.append(ico(icon));b.onclick=()=>run(b);acts.append(b);return b};
+  const move=to=>{const next=list.slice();[next[index],next[to]]=[next[to],next[index]];if(saveProfile({socials:next}))renderProfileAdmin()};
+  tool("chevron-down","Move up",()=>move(index-1),index===0).classList.add("up");tool("chevron-down","Move down",()=>move(index+1),index===list.length-1);
+  tool("pencil","Edit",()=>{socialEdit=item.id;socialApp=item.app;socialImage=item.image;$("socialUrl").value=item.url;$("socialName").value=item.name;$("socialHeading").textContent="Edit link / Link badlein";$("socialSave").lastElementChild.textContent="Save link / Link save karein";$("socialCancel").hidden=false;drawSocialApps();$("socialForm").scrollIntoView({behavior:"smooth",block:"center"})});
+  tool("trash","Delete",b=>{if(!b.dataset.sure){b.dataset.sure="1";b.replaceChildren(document.createTextNode("Sure?"));return}if(saveProfile({socials:list.filter(x=>x.id!==item.id)})){if(socialEdit===item.id)resetSocialForm();renderProfileAdmin()}}).classList.add("bad");
+  row.append(socialDot(item),copy,acts);root.append(row)
+ })
+}
+// ===== admin panel: one card per job =====
+const ADMIN_CARDS=[
+ ["post","plus","Add post","Naya post likhein",()=>""],
+ ["posts","list-checks","All posts","Edit ya delete karein",()=>posts.length+" posts"],
+ ["profile","user","Admin profile","DP aur social links",()=>siteContent.profile.socials.length+" links"],
+ ["community","users","Communities","WhatsApp, Telegram, Discord",()=>siteContent.communities.length+" groups"],
+ ["folders","folder","Folders","Naye folder banayein",()=>siteContent.customFolders.length+" custom"],
+ ["covers","image","Folder images","Folder ki tasveerein",()=>""],
+ ["guides","book","Guides","Guides likhein",()=>siteContent.guides.length+" guides"],
+ ["commands","terminal","Commands","ADB aur Fastboot",()=>siteContent.commands.length+" groups"],
+ ["publish","rocket","Publish settings","GitHub aur backup file",()=>""],
+ ["password","lock","Password","Admin password badlein",()=>""]
+];
+(function buildAdmin(){
+ const panel=$("panel"),bar=$("saveBar"),fold=id=>$(id).closest("details"),ghDetails=fold("ghr"),pubHeading=$("ghgo").parentElement.previousElementSibling.previousElementSibling;
+ const parts={post:[panel.querySelector(".admin-intro"),$("f")],posts:[$("adminPostsHeading").nextElementSibling,$("adminPosts")],profile:[$("profileBox")],community:[fold("communityList")],folders:[fold("customFolderList")],covers:[fold("adminImages")],guides:[fold("guideList")],commands:[fold("commandList")],publish:[pubHeading.nextElementSibling,$("ghgo").parentElement,ghDetails,$("pub").parentElement],password:[panel.querySelector(".admin-security")]};
+ const head=el("header","adm-head"),back=el("button","adm-tool"),mark=el("span","cmd-mark"),title=el("h2"),shut=el("button","adm-tool"),home=el("div","adm-home");
+ back.id="admBack";back.type=shut.type="button";back.setAttribute("aria-label","Back");back.append(ico("arrow-left"));back.onclick=()=>adminView("home");shut.setAttribute("aria-label",tr("common.close"));shut.append(ico("x"));shut.onclick=()=>$("adm").classList.remove("on");title.id="admTitle";mark.id="admMark";head.append(back,mark,title,shut);home.id="admHome";
+ panel.querySelector(".admin-topbar").remove();panel.querySelector(".admin-form-title").remove();$("adminPostsHeading").remove();pubHeading.remove();panel.prepend(head,home);
+ ADMIN_CARDS.forEach(([key])=>{const view=el("section","adm-view");view.dataset.view=key;view.hidden=true;parts[key].forEach(node=>{if(node.tagName==="DETAILS"&&node!==ghDetails){const box=el("div","adm-box");node.querySelector(":scope>summary").remove();box.append(...node.childNodes);node.remove();view.append(box)}else view.append(node)});bar.before(view)});
+ $("pub").parentElement.querySelector("[data-x]").remove();
+ const find=el("input","adm-find"),list=$("adminPosts"),filter=()=>{const q=find.value.trim().toLowerCase();[...list.children].forEach(row=>{row.style.display=!q||row.textContent.toLowerCase().includes(q)?"":"none"})};
+ find.type="search";find.placeholder="Search posts / Post dhoondein";find.setAttribute("aria-label","Search posts");find.oninput=filter;list.before(find);new MutationObserver(filter).observe(list,{childList:true})
+})();
+function adminView(key){
+ const card=ADMIN_CARDS.find(c=>c[0]===key),home=$("admHome");
+ document.querySelectorAll(".adm-view").forEach(v=>{v.hidden=v.dataset.view!==key});home.hidden=!!card;$("admBack").hidden=!card;$("admMark").replaceChildren(ico(card?card[1]:"settings"));$("admTitle").textContent=card?(key==="post"&&editId?"Edit post":card[2]):"Admin panel";
+ if(!card){home.replaceChildren();ADMIN_CARDS.forEach(([id,icon,name,note,count])=>{const b=el("button","adm-card"),m=el("span","cmd-mark"),c=el("span","adm-copy"),n=count();b.type="button";m.append(ico(icon));c.append(el("b","",name),el("small","",note));b.append(m,c);if(n)b.append(el("span","adm-count",n));b.onclick=()=>{if(id==="post"&&editId)reset();adminView(id)};home.append(b)})}
+ $("adm").scrollTop=0
+}
+fillProfileForm();resetSocialForm();renderProfileAdmin();adminView("home");
 syncCommunities();updateSaveBar();
 renderDriveFolders();renderCustomFolderAdmin();renderImageAdmin();renderCommunityIcons();renderCommunityAdmin();renderPostCommunityOptions([]);renderGuideAdmin();renderCommandAdmin();renderGuideContent();
 const CMD_FILTERS=[["all","All","layers"],["adb","ADB","smartphone"],["fastboot","Fastboot","bolt"],["edl","EDL","cpu"],["reference","Reference","table"]];
@@ -1499,12 +1640,12 @@ function updatePakistanClock(){
 }
 updatePakistanClock();setInterval(updatePakistanClock,1000);
 function applyLanguage(code){
- currentLanguage=UI_TEXT[code]?code:"en";
+ currentLanguage=LANGUAGES[code]?code:"en";
  const isRtl=currentLanguage==="ur"||currentLanguage==="ar";
  document.documentElement.lang=HTML_LANG[currentLanguage]||"en";
  document.documentElement.dir=isRtl?"rtl":"ltr";
  try{localStorage.setItem(LANGUAGE_KEY,currentLanguage)}catch(e){}
- const selector=$("language");selector.value=currentLanguage;selector.setAttribute("aria-label",tr("language"));
+ const selector=$("language"),other=currentLanguage==="en"?"ur-Latn":"en";selector.title="Language: "+LANGUAGES[currentLanguage];selector.setAttribute("aria-label","Language: "+LANGUAGES[currentLanguage]+". Switch to "+LANGUAGES[other]);translateHome();
  document.querySelectorAll("[data-i18n]").forEach(n=>{n.textContent=tr(n.dataset.i18n)});
  document.querySelectorAll("[data-i18n-placeholder]").forEach(n=>{n.placeholder=tr(n.dataset.i18nPlaceholder)});
  document.querySelectorAll("[data-i18n-aria-label]").forEach(n=>{n.setAttribute("aria-label",tr(n.dataset.i18nAriaLabel))});
@@ -1515,7 +1656,17 @@ function applyLanguage(code){
  if(editId)$("sv").textContent=tr("admin.saveChanges");
  buildNav($("tl"));buildNav($("dk"));tabs();render();cmdRender();ntRender();
 }
-$("language").onchange=()=>applyLanguage($("language").value);
+// Home page wording: English is the source, Roman Urdu is looked up here.
+const HOME_ROMAN={"ROMs, updates, tools and community builds in one place.":"ROMs, updates, tools aur community builds, sab aik jagah.","Explore ROM Library":"ROM Library dekhein","Browse Guides":"Guides dekhein","Latest ROMs and Updates":"Nayi ROMs aur updates","Organised Downloads":"Tarteeb se downloads","Active Community":"Active community","Get Support":"Madad hasil karein","Latest":"Nayi","Older":"Purani","Official":"Official","Download":"Download","Open":"Kholein","Open folder":"Folder kholein","V600 official KDZ files":"V600 ki official KDZ files","Folders":"Folders","Modules, patches and more":"Modules, patches aur bohat kuch","More Folders":"Mazeed folders","Questions and updates for LG V60 users":"LG V60 users ke sawal aur updates","Quick Links":"Zaroori links","Installation Guide":"Install karne ki guide","Fix Network / IMEI":"Network / IMEI theek karein","ADB and Fastboot":"ADB aur Fastboot","Download Tools":"Tools download karein","Stock Firmware":"Stock firmware","Join Our Community":"Hamari community join karein","Discuss, share and get help from other LG V60 users.":"Doosre LG V60 users se baat karein aur madad lein.","Join Now":"Join karein","Latest Updates":"Nayi updates","Join WhatsApp":"WhatsApp join karein","Join the group":"Group join karein","Join the channel":"Channel join karein","Watch the Videos":"Videos dekhein","Join the V60 server":"V60 server join karein","Guides, firmware, network fix and ADB":"Guides, firmware, network fix aur ADB","Search ROMs, tools, guides...":"ROMs, tools, guides talash karein..."};
+const HOME_PATTERNS=[[/^(\d+) posts, open folder$/,"$1 posts, folder kholein"],[/^, open folder$/,", folder kholein"],[/^(\d+) items\. Swipe to see more$/,"$1 cheezein. Mazeed ke liye swipe karein"],[/^(\d+) folders$/,"$1 folders"]],homeText=new WeakMap();
+function romanText(text){if(HOME_ROMAN[text])return HOME_ROMAN[text];const rule=HOME_PATTERNS.find(([test])=>test.test(text));return rule?text.replace(rule[0],rule[1]):text}
+function translateHome(){
+ [$("neon"),$("communityPop")].filter(Boolean).forEach(root=>{const walk=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);while(walk.nextNode()){
+  const node=walk.currentNode,now=node.nodeValue;let known=homeText.get(node);if(!known||now!==known.shown)known={source:now};
+  const shown=currentLanguage==="ur-Latn"?known.source.replace(known.source.trim(),romanText(known.source.trim())):known.source;known.shown=shown;homeText.set(node,known);if(now!==shown)node.nodeValue=shown}});
+ const find=document.querySelector("main>.find");if(find)find.placeholder=currentLanguage==="ur-Latn"?HOME_ROMAN["Search ROMs, tools, guides..."]:"Search ROMs, tools, guides..."
+}
+$("language").onclick=()=>{applyLanguage(currentLanguage==="en"?"ur-Latn":"en");toast(currentLanguage==="en"?"Language: English":"Zaban: Roman Urdu")};
 applyLanguage(currentLanguage);
 </script>
 <script>if(!window.__orig){
@@ -1665,12 +1816,14 @@ function build(){
   const card=el("div","nx-card"),th=color(el("div","nx-thumb"),c);th.append(ico(icon));
   {const tries=[p?(p.shots||[])[0]:(siteContent.folderImages||{})["Stock ROMs (KDZ)"],document.querySelector("#ph img, img#ph, #ph")?.src].filter(Boolean);
    if(tries.length){const im=el("img");im.alt="";im.loading="lazy";let n=0;im.onerror=()=>{if(++n<tries.length)im.src=tries[n];else{im.remove();th.classList.remove("pic")}};im.src=tries[0];th.classList.add("pic");th.append(im)}}
+  if(p&&/^screenshots\//.test((p.shots||[])[0]||"")&&location.hostname.indexOf("lgv60.dev")<0){const im=th.querySelector("img");if(im){const next=im.onerror;im.onerror=()=>{im.onerror=next;im.src="https://www.lgv60.dev/"+p.shots[0]}}}
   const latest=p&&!seen.has(name);seen.add(name);
   card.append(th,el("span","nx-tag"+(p&&!latest?" old":""),!p?"Official":latest?"Latest":"Older"),el("b","",p?clean(p.title):"Stock Firmware (KDZ)"),el("small","",p?[when(p.date),p.size].filter(Boolean).join("  |  ")||"LG V60 (timelm)":"V600 official KDZ files"),btn("nx-dl",p?"download":"folder",p?"Download":"Open",act));
+  if(p&&p.android&&p.android!=="Not applicable"){const v=el("span","nx-ver");v.append(ico("smartphone"),el("span","",p.android));card.children[2].after(v)}
   col.append(tile,card);roms.append(col)});
  const nav2=el("div","nx-arrows");[["Previous ROMs",-1],["Next ROMs",1]].forEach(([t,n])=>{const x=btn(n>0?"nx-arrow next":"nx-arrow","arrow-left",null,()=>roms.scrollBy({left:n*roms.clientWidth*.9,behavior:"smooth"}));x.setAttribute("aria-label",t);nav2.append(x)});
  lib.firstChild.append(nav2);
- lib.firstChild.querySelector("small").textContent=list.length+" items. Scroll to see all ROMs";
+ lib.firstChild.querySelector("small").textContent=list.length+" items. Swipe to see more";
  lib.append(roms);left.append(lib);
  const fbox=el("div","nx-box nx-talk");fbox.id="nx-folders";fbox.append(head("folder","Folders","Modules, patches and more"));
  const grid=el("div","nx-links"),inner=el("div","nx-links nx-inner");inner.hidden=true;
@@ -1809,7 +1962,7 @@ function folders(){
  const lib=box.querySelector("#nx-lib");if(!lib||lib.querySelector(".nx-romfolders"))return;
  const row=el("div","nx-romfolders");
  [["bolt","Thunder OS","Thunder OS"],["layers","Custom ROMs","Custom ROMs"],["rocket","Port ROMs","PORT ROM"]].forEach(([i,t,f])=>{
-  const x=el("button"),d=el("span");x.type="button";d.append(t,el("small","",posts.filter(p=>folderOf(p)===f).length+" posts, open folder"));x.append(ico(i),d);x.onclick=()=>openFolder(f);row.append(x)});
+  const x=el("button"),d=el("span");x.type="button";const n=el("small","",posts.filter(p=>folderOf(p)===f).length+" posts");n.append(el("span","nx-long",", open folder"));d.append(t,n);x.append(ico(i),d);x.onclick=()=>openFolder(f);row.append(x)});
  lib.firstChild.after(row);
 }
 new MutationObserver(folders).observe(box,{childList:true});folders();
@@ -1818,13 +1971,16 @@ pop.id="communityPop";pop.setAttribute("aria-label","Join our community");
 tab.type="button";tab.setAttribute("aria-label","Open communities");tab.setAttribute("aria-controls","communityPop");tab.append(ico("users"),el("span","","Community"));
 function setPop(open,byUser){
  pop.classList.toggle("on",open);tab.classList.toggle("on",!open);tab.setAttribute("aria-expanded",String(open));
- if(byUser){try{if(open)localStorage.removeItem(POP_KEY);else localStorage.setItem(POP_KEY,"1")}catch(e){}(open?x:tab).focus({preventScroll:true})}
+ if(byUser){try{sessionStorage.setItem(POP_KEY,open?"":"1")}catch(e){}(open?x:tab).focus({preventScroll:true})}
 }
 const x=el("button","v60-x"),popHead=el("div","v60-pop-head");x.type="button";x.setAttribute("aria-label","Close");x.append(ico("x"));x.onclick=()=>setPop(false,true);tab.onclick=()=>setPop(true,true);
-popHead.append(el("h3","","Join Our Community"),x);
+const popFace=el("span","pf-face");popFace.id="popFace";popHead.append(popFace,el("h3","","Join Our Community"),x);
 const popLinks=el("div","v60-pop-links");fillCommunities(popLinks,"pop");popLinks.onclick=e=>{if(e.target.closest("a"))setPop(false,true)};
 pop.append(popHead,popLinks);document.body.append(pop,tab);
-let popClosed=false;try{popClosed=localStorage.getItem(POP_KEY)==="1"}catch(e){}
+const strip=el("section","pf-strip");strip.id="profileStrip";queueMicrotask(translateHome);strip.setAttribute("aria-label","Admin profile");
+new MutationObserver(translateHome).observe(box,{childList:true,subtree:true});
+const placeStrip=()=>{if(box.firstElementChild!==strip)box.prepend(strip)};placeStrip();new MutationObserver(placeStrip).observe(box,{childList:true});syncProfile();
+let popClosed=false;try{popClosed=sessionStorage.getItem(POP_KEY)==="1"}catch(e){}
 const show=()=>document.querySelector(".ov.on")?setTimeout(show,2000):tab.classList.contains("on")||setPop(true);
 if(popClosed)setPop(false);else setTimeout(show,2500);
 addEventListener("keydown",e=>{if(e.key==="Escape"&&pop.classList.contains("on")&&!document.querySelector(".ov.on"))setPop(false,true)});
