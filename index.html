@@ -1454,6 +1454,8 @@ function build(){
   const col=el("div","nx-col"),act=()=>p?open(p):openFolder("Stock ROMs (KDZ)");
   const tile=color(btn("nx-tile",null,null,act),c),i=el("i"),d=el("div");i.append(ico(icon));d.append(el("b","",name),el("small","",!p?"Official ROMs":p.android&&p.android!=="Not applicable"?p.android:kind==="p"?"Port ROM":"Custom ROM"));tile.append(i,d);
   const card=el("div","nx-card"),th=color(el("div","nx-thumb"),c);th.append(ico(icon));
+  {const tries=[p?(p.shots||[])[0]:(siteContent.folderImages||{})["Stock ROMs (KDZ)"],document.querySelector("#ph img, img#ph, #ph")?.src].filter(Boolean);
+   if(tries.length){const im=el("img");im.alt="";im.loading="lazy";let n=0;im.onerror=()=>{if(++n<tries.length)im.src=tries[n];else{im.remove();th.classList.remove("pic")}};im.src=tries[0];th.classList.add("pic");th.append(im)}}
   const latest=p&&!seen.has(name);seen.add(name);
   card.append(th,el("span","nx-tag"+(p&&!latest?" old":""),!p?"Official":latest?"Latest":"Older"),el("b","",p?clean(p.title):"Stock Firmware (KDZ)"),el("small","",p?[when(p.date),p.size].filter(Boolean).join("  |  ")||"LG V60 (timelm)":"V600 official KDZ files"),btn("nx-dl",p?"download":"folder",p?"Download":"Open",act));
   col.append(tile,card);roms.append(col)});
@@ -1572,6 +1574,9 @@ html:root:root:root body #neon .nx-hero h1 b{display:inline-block;background-ima
 html:root:root:root[data-mode=light] body :is(.tag.stable,.ok span){background:#bbf7d0!important;color:#14532d!important;-webkit-text-fill-color:#14532d!important}
 html:root:root:root[data-mode=light] body .tag.beta{background:#fde68a!important;color:#713f12!important;-webkit-text-fill-color:#713f12!important}
 html:root:root:root[data-mode=light] body :is(.tag.test,.known-bug-list span){background:#fecaca!important;color:#7f1d1d!important;-webkit-text-fill-color:#7f1d1d!important}
+#neon .nx-thumb.pic{position:relative;height:130px;overflow:hidden}
+#neon .nx-thumb.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#neon .nx-thumb.pic>.ic{display:none}
 #neon .nx-romfolders{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
 #neon .nx-romfolders button{display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 8px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;font-size:.8rem;text-align:left}
 #neon .nx-romfolders button:hover,#neon .nx-romfolders button:focus-visible{border-color:var(--acc)}
