@@ -142,9 +142,60 @@ html:root[data-mode=dark] select.design-pick option{background:#1d2130;color:#ff
 .save-bar{flex-wrap:wrap;gap:6px 8px;padding:8px 10px}.save-bar .btn{flex:0 0 auto;justify-content:center;white-space:nowrap;min-width:0;margin:0;padding:9px 12px;font-size:.82rem}.save-bar #savePublish{flex:1 1 0}.save-bar .btn:disabled{opacity:.6}
 @media(min-width:640px){.save-bar span{flex:1 1 auto}.save-bar .btn{flex:0 0 auto}}
 </style>
+<style>
+html.pv-open{overflow:hidden}
+#view{padding:12px;overflow:hidden}#view.on{display:grid;place-items:center}
+#view #vb{display:flex;flex-direction:column;width:100%;max-width:720px;max-height:calc(100dvh - 24px);margin:0;padding:0;overflow:hidden;border-radius:26px}
+.pv-head{display:flex;gap:12px;align-items:flex-start;padding:16px 16px 14px 20px;border-bottom:1px solid var(--line)}
+.pv-title{flex:1;min-width:0}#vb .pv-title h2{margin:0;font-size:1.25rem;line-height:1.25;overflow-wrap:anywhere;text-align:left}#vb .pv-title p{margin:6px 0 0;font-size:.86rem}
+.pv-x{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}.pv-x .ic{width:20px;height:20px;margin:0}
+.pv-x:focus-visible,.pv-shots button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.pv-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:14px;padding:16px 20px 20px}.pv-body>*{flex:none;min-width:0}
+.pv-facts{display:flex;flex-wrap:wrap;gap:8px}.pv-fact{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border:1px solid var(--line);border-radius:99px;font-size:.82rem;font-weight:600}.pv-fact .ic{width:15px;height:15px;margin:0}.pv-facts .tag{display:inline-flex;align-items:center;margin:0}
+.pv-shots{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -20px;padding:2px 20px 6px;scrollbar-width:thin}.pv-shots button{flex:none;padding:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:none;cursor:zoom-in;scroll-snap-align:center}.pv-shots img{display:block;height:250px;width:auto;min-width:110px;max-width:70vw;object-fit:cover}
+.pv-links{display:flex;flex-wrap:wrap;gap:10px}#vb .pv-links .btn{flex:1 1 130px;display:flex;align-items:center;justify-content:center;min-width:0;min-height:46px;margin:0;text-align:center;overflow-wrap:anywhere}#vb .pv-links .pv-main{flex-basis:100%;min-height:52px;font-size:1.02rem}
+.pv-box{padding:14px 16px;border:1px solid var(--line);border-radius:18px;background:var(--card)}#vb .pv-box h4{display:flex;align-items:center;margin:0 0 10px}.pv-box p{margin:0;overflow-wrap:anywhere}.pv-box ol,.pv-list{margin:0;padding-left:20px}.pv-box li{margin:5px 0;overflow-wrap:anywhere}.pv-box .known-bug-list+p{margin-top:10px}
+.pv-bugs{border-color:#f59e0b99;background:#f59e0b1c}
+#vb .pv-foot{margin:0;text-align:left;display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px;border-top:1px solid var(--line)}#vb .pv-foot .btn{margin:0;justify-content:center;min-width:0;overflow-wrap:anywhere}#vb .pv-close{flex:1 1 120px;display:flex;align-items:center;min-height:46px}
+</style>
+<style>
+.cmd-search{position:relative}.cmd-search .ic{position:absolute;left:16px;top:50%;width:18px;height:18px;margin:-9px 0 0;color:var(--mut);pointer-events:none}.cmd-search input{width:100%;min-height:48px;padding:10px 16px 10px 44px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+.cmd-filters{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:12px 0 14px;padding:2px}.cmd-filters::-webkit-scrollbar{display:none}
+.cmd-chip{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--ink);font:inherit;font-size:.84rem;font-weight:700;cursor:pointer}.cmd-chip .ic{width:16px;height:16px;margin:0}.cmd-chip[aria-pressed=true]{background:#6d3ff0;border-color:#6d3ff0;color:#fff}
+#cmds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:10px;align-items:start}
+:is(#cmds,.sec) .cmd-card{min-width:0;margin:0;padding:0;border:1px solid var(--line);border-radius:18px;background:var(--card);overflow:hidden}:is(#cmds,.sec) .cmd-card[open]{border-color:var(--acc)}
+:is(#cmds,.sec) summary{display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 14px;list-style:none;cursor:pointer}:is(#cmds,.sec) summary::-webkit-details-marker{display:none}:is(#cmds,.sec) summary::before,:is(#cmds,.sec) summary::after{content:none}
+.cmd-mark{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:linear-gradient(140deg,#8b5cf6,#4f46e5);color:#fff}.cmd-mark .ic{width:20px;height:20px;margin:0}
+.cmd-copy{flex:1;min-width:0;display:grid;gap:4px}.cmd-copy b{font-size:.95rem;line-height:1.25;overflow-wrap:anywhere}.cmd-meta{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;color:var(--mut);font-size:.76rem;font-weight:600}
+.cmd-flag{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:99px;background:#b45309;color:#fff;font-size:.7rem}.cmd-flag.bad{background:#c81e3a}.cmd-flag .ic{width:12px;height:12px;margin:0}
+.cmd-arrow{flex:none;width:20px!important;height:20px!important;margin:0!important;color:var(--mut);transition:transform .2s}.cmd-card[open] .cmd-arrow{transform:rotate(180deg)}
+.cmd-body{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:2px 14px 14px}.cmd-body.cmd-list{display:flex;flex-wrap:wrap}.cmd-list>.cmd-note,.cmd-list>.cmd-hint{flex:1 1 100%}
+.cmd-row{display:flex;align-items:stretch;border:1px solid #ffffff1f;border-radius:12px;background:#0b0914;overflow:hidden}.cmd-row.bad{border-color:#f0526b}
+#cmds code{min-width:0;padding:11px 12px;border-radius:0;background:#0b0914;color:#9fe9ff;font-size:.82rem;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}#cmds .cmd-row code{flex:1}#cmds .cmd-row.bad code{color:#ffb3bf}#cmds .cmd-list code{padding:7px 11px;border-radius:10px}
+.cmd-btn{flex:none;display:grid;place-items:center;width:46px;min-height:44px;padding:0;border:0;border-left:1px solid #ffffff1f;background:#1b1630;color:#fff;cursor:pointer}.cmd-btn:hover{background:#33285a}.cmd-btn .ic{width:18px;height:18px;margin:0}
+.cmd-note{display:flex;gap:10px;padding:10px 12px;border:1px solid #f59e0b99;border-radius:12px;background:#f59e0b1c;font-size:.84rem;line-height:1.45}.cmd-note .ic{flex:none;width:18px;height:18px;margin:1px 0 0}.cmd-hint{margin:0;color:var(--mut);font-size:.84rem;overflow-wrap:anywhere}
+.cmd-chip:focus-visible,.cmd-btn:focus-visible,:is(#cmds,.sec) summary:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
+@media(max-width:600px){.bx.cg{padding:14px}}@media(prefers-reduced-motion:reduce){.cmd-arrow{transition:none}}
+</style>
+<style>
+.sec .bx{padding:20px}.sec h4{display:flex;align-items:center;gap:9px;margin:24px 0 12px!important;font-size:1rem;line-height:1.3}.sec h4 .ic{flex:none;width:19px;height:19px;margin:0;color:var(--acc)}.sec .bx>h4:first-child,.guide-body h4:first-child{margin-top:0!important}
+.sec .warn,.cg .warn{position:relative;padding:14px 14px 14px 46px;line-height:1.55}.sec .warn>.ic,.cg .warn>.ic{position:absolute;left:14px;top:15px;width:20px;height:20px;margin:0}
+.sec ol{list-style:none;counter-reset:step;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:0;padding:0}.sec ol>li{counter-increment:step;position:relative;min-height:52px;margin:0;padding:13px 14px 13px 54px;border:1px solid var(--line);border-radius:14px;background:var(--card);line-height:1.5;overflow-wrap:anywhere}
+.sec ol>li::before{content:counter(step);position:absolute;left:12px;top:11px;display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:linear-gradient(140deg,#8b5cf6,#4f46e5);color:#fff;font-size:.84rem;font-weight:800}
+.sec ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:8px;margin:0;padding:0}.sec ul>li{display:flex;align-items:center;gap:10px;margin:0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card)}.sec ul>li>.ic{flex:none;width:18px;height:18px;margin:0;color:#22a05a}
+.sec .cmd-row{margin:8px 0;clear:both}.sec .cmd-row code{flex:1;min-width:0;padding:11px 12px;border-radius:0;background:#0b0914;color:#9fe9ff;font-size:.8rem;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+.sec-grid,.nt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px;margin:12px 0}.sec-card,.nt-card{min-width:0;padding:14px;border:1px solid var(--line);border-radius:18px;background:var(--card)}.nt-head{display:flex;align-items:center;gap:12px;min-width:0}.nt-head b{min-width:0;overflow-wrap:anywhere}.nt-card .cmd-row{margin:12px 0 0}
+.sec-part{margin-top:10px;font-size:.9rem;line-height:1.5;overflow-wrap:anywhere}.sec-label{display:block;margin-bottom:2px;color:var(--mut);font-size:.74rem;font-weight:700}
+.sec .sec-count{margin:12px 2px 0}.sec .sec-more{display:flex;justify-content:center;width:100%;min-height:46px;margin:0}.sec .sec-more[hidden]{display:none}
+.sec .cmd-search .ic{z-index:1}.guide-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}.guide-extra{align-items:start}@media(min-width:900px){.guide-extra{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sec .guide-more{display:flex;align-items:center;gap:9px;margin:26px 0 12px;font-size:1.05rem}.guide-more .ic{width:20px;height:20px;margin:0;color:var(--acc)}
+.guide-body{padding:4px 14px 16px}.guide-body .bx{max-width:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.guide-body>.sub{margin:0 0 14px}.guide-body>ol+.sub{margin:12px 0 0}.guide-card{scroll-margin-top:110px}
+.sec ol+.sub{margin-top:14px}.sec p>.btn{margin:0 6px 10px 0}.sec p.sub a{color:var(--acc)!important}.kdz-lead{margin:0 0 14px}.sec .kdz-open .btn{display:flex;justify-content:center;min-height:52px;margin:0;text-align:center}.sec .kdz-models{flex-wrap:wrap;margin:0}
+@media(max-width:600px){.sec .bx{padding:14px}}
+</style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol><symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-1.2-1-1.4-1-2.4 0-1 .8-1.6 1.8-1.6H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7" r="1"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M2 5h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 5h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></symbol><symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></symbol><symbol id="i-signal" viewBox="0 0 24 24"><path d="M4 20v-3M9 20v-7M14 20V9M19 20V4"/></symbol><symbol id="i-terminal" viewBox="0 0 24 24"><path d="M4 17l6-5-6-5M12 19h8"/></symbol><symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M10 4a2 2 0 1 1 4 0v1h4a1 1 0 0 1 1 1v4h-1a2 2 0 1 0 0 4h1v4a1 1 0 0 1-1 1h-4v-1a2 2 0 1 0-4 0v1H6a1 1 0 0 1-1-1v-4h1a2 2 0 1 0 0-4H5V6a1 1 0 0 1 1-1h4z"/></symbol><symbol id="i-cloud-download" viewBox="0 0 24 24"><path d="M20 16.5A4.5 4.5 0 0 0 18 8h-1.3A7 7 0 1 0 4 14.9"/><path d="M12 12v9m-3.5-3.5L12 21l3.5-3.5"/></symbol><symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.2A6.5 6.5 0 0 1 21.5 20"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4l4 4 4-4M4 20h16"/></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"/><path d="M14 7l3 3"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol><symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5m6-6l-6 6 6 6"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol><symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol><symbol id="i-crown" viewBox="0 0 24 24"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M5 3h11l5 5v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M7 3v5h8V3M7 21v-7h10v7"/></symbol><symbol id="i-rocket" viewBox="0 0 24 24"><path d="M5 15c-1.5 1-2 4-2 6 2 0 5-.5 6-2"/><path d="M12 15l-3-3a22 22 0 0 1 3-6.5 12 12 0 0 1 9-3c.3 3.5-.5 7-3 9a22 22 0 0 1-6 3.5z"/><circle cx="15" cy="9" r="1.5"/></symbol><symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></symbol><symbol id="i-smartphone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol><symbol id="i-list-checks" viewBox="0 0 24 24"><path d="M10 6h11M10 12h11M10 18h11M3 6l1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></symbol><symbol id="i-file-text" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol><symbol id="i-file-archive" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M11 9h2M11 12h2"/><rect x="10" y="15" width="4" height="3.5" rx="1"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3L3 10l7 3 3 7z"/><path d="M10 13l11-10"/></symbol><symbol id="i-message-circle" viewBox="0 0 24 24"><path d="M4 20l1.5-4A8.5 8.5 0 1 1 8.5 19z"/></symbol><symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M3 10v4h4l7 4V6L7 10z"/><path d="M18 9a4 4 0 0 1 0 6"/></symbol><symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/></symbol><symbol id="i-wrench" viewBox="0 0 24 24"><path d="M15 4a5 5 0 0 0-4.4 7L3.5 18.1a2 2 0 0 0 2.8 2.8L13.4 13.8A5 5 0 0 0 20 9l-3 3-3-1-1-3z"/></symbol><symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></symbol><symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z"/></symbol><symbol id="i-sim" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><rect x="9" y="11" width="6" height="7" rx="1"/></symbol><symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></symbol><symbol id="i-hard-drive" viewBox="0 0 24 24"><rect x="3" y="12" width="18" height="8" rx="2"/><path d="M5.5 12l2-7h9l2 7M7 16h.01M11 16h.01"/></symbol><symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol><symbol id="i-rotate-ccw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol><symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-1.2-1-1.4-1-2.4 0-1 .8-1.6 1.8-1.6H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7" r="1"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M2 5h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 5h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></symbol><symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></symbol><symbol id="i-signal" viewBox="0 0 24 24"><path d="M4 20v-3M9 20v-7M14 20V9M19 20V4"/></symbol><symbol id="i-terminal" viewBox="0 0 24 24"><path d="M4 17l6-5-6-5M12 19h8"/></symbol><symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M10 4a2 2 0 1 1 4 0v1h4a1 1 0 0 1 1 1v4h-1a2 2 0 1 0 0 4h1v4a1 1 0 0 1-1 1h-4v-1a2 2 0 1 0-4 0v1H6a1 1 0 0 1-1-1v-4h1a2 2 0 1 0 0-4H5V6a1 1 0 0 1 1-1h4z"/></symbol><symbol id="i-cloud-download" viewBox="0 0 24 24"><path d="M20 16.5A4.5 4.5 0 0 0 18 8h-1.3A7 7 0 1 0 4 14.9"/><path d="M12 12v9m-3.5-3.5L12 21l3.5-3.5"/></symbol><symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.2A6.5 6.5 0 0 1 21.5 20"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4l4 4 4-4M4 20h16"/></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"/><path d="M14 7l3 3"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol><symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5m6-6l-6 6 6 6"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol><symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol><symbol id="i-crown" viewBox="0 0 24 24"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol><symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M5 3h11l5 5v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M7 3v5h8V3M7 21v-7h10v7"/></symbol><symbol id="i-rocket" viewBox="0 0 24 24"><path d="M5 15c-1.5 1-2 4-2 6 2 0 5-.5 6-2"/><path d="M12 15l-3-3a22 22 0 0 1 3-6.5 12 12 0 0 1 9-3c.3 3.5-.5 7-3 9a22 22 0 0 1-6 3.5z"/><circle cx="15" cy="9" r="1.5"/></symbol><symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></symbol><symbol id="i-smartphone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol><symbol id="i-list-checks" viewBox="0 0 24 24"><path d="M10 6h11M10 12h11M10 18h11M3 6l1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></symbol><symbol id="i-file-text" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol><symbol id="i-file-archive" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M11 9h2M11 12h2"/><rect x="10" y="15" width="4" height="3.5" rx="1"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3L3 10l7 3 3 7z"/><path d="M10 13l11-10"/></symbol><symbol id="i-message-circle" viewBox="0 0 24 24"><path d="M4 20l1.5-4A8.5 8.5 0 1 1 8.5 19z"/></symbol><symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M3 10v4h4l7 4V6L7 10z"/><path d="M18 9a4 4 0 0 1 0 6"/></symbol><symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/></symbol><symbol id="i-wrench" viewBox="0 0 24 24"><path d="M15 4a5 5 0 0 0-4.4 7L3.5 18.1a2 2 0 0 0 2.8 2.8L13.4 13.8A5 5 0 0 0 20 9l-3 3-3-1-1-3z"/></symbol><symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></symbol><symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z"/></symbol><symbol id="i-sim" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><rect x="9" y="11" width="6" height="7" rx="1"/></symbol><symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></symbol><symbol id="i-hard-drive" viewBox="0 0 24 24"><rect x="3" y="12" width="18" height="8" rx="2"/><path d="M5.5 12l2-7h9l2 7M7 16h.01M11 16h.01"/></symbol><symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol><symbol id="i-rotate-ccw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol></defs></svg>
 <div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
 <nav><div class="w"><a class="logo" href="#home">LG V60 <b>by Dark</b></a>
 <div class="links" id="tl"></div>
@@ -251,10 +302,10 @@ html:root[data-mode=dark] select.design-pick option{background:#1d2130;color:#ff
 </div>
 <div class="fc" data-f="Stock ROMs (KDZ)" hidden><h2 class="t" id="kdz"><svg class="ic heading-glyph" aria-hidden="true"><use href="#i-hard-drive"/></svg><span>Stock firmware (KDZ) hub</span></h2><p class="sub">LG V60 ThinQ 5G (LMV600TM / EA / VM / AM) • Tool: LGUP (Partition DL / Upgrade) • Android 10, 11, 12, 13</p>
 <div class="bx" style="margin:0 0 16px;max-width:none">
-<p>Official stock KDZ database for all regions and Android versions (141+ V60 builds, plus Velvet, Wing, G8, V50, V40, G7, V30, G6).</p>
-<p><a class="btn p" href="https://docs.google.com/spreadsheets/d/10G72--uM5viwszJt8eY0q5PUjC53yzS2jvncdiJPaEk/edit?usp=drivesdk" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-table"/></svg>Open KDZ master spreadsheet</a></p>
+<p class="kdz-lead">Official stock KDZ database for all regions and Android versions (141+ V60 builds, plus Velvet, Wing, G8, V50, V40, G7, V30, G6).</p>
+<p class="kdz-open"><a class="btn g" href="https://docs.google.com/spreadsheets/d/10G72--uM5viwszJt8eY0q5PUjC53yzS2jvncdiJPaEk/edit?usp=drivesdk" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-table"/></svg>Open KDZ master spreadsheet</a></p>
 <p class="sub">Tip: at the bottom of the sheet select the V60 tab, then press Ctrl + F and search your model (V600TM, V600EA, V600VM, V600AM). Tip: Sheet mein neeche V60 tab select karein aur Ctrl + F se apna model (V600TM, V600EA, V600VM, V600AM) search karein.</p>
-
+<h4>V60 models: tap to copy / Copy ke liye tap karein</h4><div id="kdzModels" class="cmd-filters kdz-models"></div>
 <h4>Other models in the spreadsheet</h4>
 <div class="tw"><table><tr><th>Tab</th><th>Models</th><th>Builds</th></tr>
 <tr><td><svg class="ic" aria-hidden="true"><use href="#i-smartphone"/></svg>V60</td><td>LMV600TM, LMV600EA, LMV600VM, LMV600AM</td><td>141</td></tr>
@@ -275,10 +326,10 @@ html:root[data-mode=dark] select.design-pick option{background:#1d2130;color:#ff
 <li>Find your carrier/region in the table below, copy its exact NT-Code string, paste-write it (Ctrl + B) at offset 14000, save, and flash the modified ftm partition back. (Table se apna NT-Code copy karke offset 14000 par paste-write karein, save karein aur ftm wapis flash karein.)</li></ol>
 <p class="sub">Example: if you crossflashed to OPEN KR, paste-write <code>"1","FFF,FFF,FFFFFFFFFFFFFFFF,60"</code> at offset 14000.</p>
 <h4>NT-Code reference table (all regions &amp; carriers)</h4>
-<input id="nq" type="search" placeholder="Search carrier or region… (e.g. KR, Brazil, T-Mobile)" aria-label="Search NT-Codes" style="width:100%;padding:10px 14px;border-radius:99px;border:1px solid var(--line);background:#0b1020;color:var(--ink);font:inherit;margin-bottom:10px">
-<div class="tw"><table><thead><tr><th>Carrier</th><th>Region</th><th>NT-Code string (offset 14000)</th><th></th></tr></thead><tbody id="ntb"></tbody></table></div>
+<div class="cmd-search"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input id="nq" type="search" placeholder="Search carrier or region… (e.g. KR, Brazil, T-Mobile)" aria-label="Search NT-Codes"></div>
+<p id="ntCount" class="sub sec-count" role="status"></p><div id="ntb" class="nt-grid"></div><button id="ntMore" class="btn sec-more" type="button"></button>
 <h4><svg class="ic" aria-hidden="true"><use href="#i-wrench"/></svg>Fixing the serial number</h4>
-<p><a class="btn" href="https://shorturl.at/sHIR6" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-video"/></svg>Serial number fix video</a> <a class="btn" href="https://shorturl.at/uxEH6" target="_blank" rel="noopener noreferrer">YouTube channel</a></p>
+<p><a class="btn" href="https://shorturl.at/sHIR6" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-video"/></svg>Serial number fix video</a> <a class="btn" href="https://shorturl.at/uxEH6" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-video"/></svg>YouTube channel</a></p>
 <p class="sub">Credits: lucasdessy &amp; Surgemanxx. Original XDA guide: <a href="https://xdaforums.com/t/v600am-guide-how-to-crossflash-your-at-t-v60.4535765/" target="_blank" rel="noopener noreferrer" style="color:var(--gold)">V600AM Guide: How to Crossflash Your AT&amp;T V60 (XDA Forums)</a></p></div>
 
 </div>
@@ -291,7 +342,8 @@ html:root[data-mode=dark] select.design-pick option{background:#1d2130;color:#ff
 <div class="bx cg" style="margin:0 0 16px;max-width:none">
 <div class="warn" style="margin:0 0 14px"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg><b>Partition safety.</b> This is a reference list, not a validated flashing recipe. Partition names, slot targets, image compatibility and syntax depend on your exact model, firmware, bootloader and Fastboot implementation. Wrong writes or erases to ABL, modem, FTM, SID, OP or userdata can cause boot failure, network loss or permanent data loss. Back up critical partitions before any partition operation.<br>Yeh sirf reference list hai, tested flashing recipe nahi. Koi bhi partition operation se pehle backup zaroor lein.</div>
 <div class="warn" style="margin:0 0 14px"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><b>EDL note.</b> The EDL commands in sections 2 and 3 are experimental examples, not confirmed working LG V60 commands. Qualcomm 9008 detection is evidence of EDL mode; ADB disconnecting alone does not prove EDL.</div>
-<input id="cq" type="search" placeholder="Search commands… (e.g. sideload, vbmeta, edl)" aria-label="Search commands" style="width:100%;padding:10px 14px;border-radius:99px;border:1px solid var(--line);background:#0b1020;color:var(--ink);font:inherit;margin-bottom:10px">
+<div class="cmd-search"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input id="cq" type="search" placeholder="Search commands… (e.g. sideload, vbmeta, edl)" aria-label="Search commands"></div>
+<div id="cmdFilters" class="cmd-filters" role="group" aria-label="Filter commands"></div>
 <div id="cmds"></div></div>
 
 </div>
@@ -300,7 +352,7 @@ html:root[data-mode=dark] select.design-pick option{background:#1d2130;color:#ff
 
 <footer><div class="w">Unofficial community site. Flashing can erase your data and may void your warranty.<br>#LGV60 #LGV60ThinQ #CustomROM #Root #TechByDark<br><button class="ab admin-launch" id="openAdm" type="button"><svg class="ic" aria-hidden="true"><use href="#i-settings"/></svg><span>Admin Panel</span></button></div></footer>
 
-<div class="ov" id="view"><div class="bx" id="vb"></div></div>
+<div class="ov" id="view"><div class="bx" id="vb" role="dialog" aria-modal="true" aria-labelledby="viewTitle"></div></div>
 <div class="lb" id="lb"><img id="lbi" alt=""></div><div class="toast" id="toast" role="status"></div>
 <nav class="dock" id="dock" aria-label="Sections"><div class="dk" id="dk"><span class="ind" id="ind"><i></i></span></div></nav>
 
@@ -609,31 +661,40 @@ function deletePost(id){
  if(editId===id)reset();
  close_();render();toast("Deleted (draft)");return true
 }
+let viewReturn=null;
 function open(p){
- const v=$("vb");v.replaceChildren();v.append(el("h2","",p.title));
- const namedLinks=postButtonLinks(p);
- if(namedLinks.length){const links=el("div","post-resource-links");namedLinks.forEach(x=>{const link=withI(x.icon,x.t,"a","btn resource-link");link.href=safe(x.u);link.target="_blank";link.rel="noopener noreferrer";link.dataset.category=x.category;links.append(link)});v.append(links)}
- const communities=communitiesForPost(p);
- if(communities.length){const links=el("div","post-community-links");communities.forEach(item=>{const link=withI(POST_LINK_ICONS.includes(item.icon)?item.icon:"users",item.buttonText||item.name,"a","btn resource-link community-link");link.href=safe(item.url);link.target="_blank";link.rel="noopener noreferrer";link.dataset.category="community";if(item.description)link.title=item.description;links.append(link)});v.append(links)}
- v.append(el("p","sub",[p.rom,p.android,p.size,p.date].filter(x=>x&&x!=="Not applicable").join("  •  ")));
- if(p.credit)v.append(withI("users","Maintainer / Credit: "+p.credit,"p","post-maintainer"));
- if(p.chg)v.append(withI("file-text",tr("common.changelog"),"h4"),el("p","pre",p.chg.split("|").map(x=>"• "+x.trim()).join("\n")));
- if(p.credits)v.append(el("p","sub","Credits: "+p.credits));
- if(!p.chg&&p.desc)v.append(el("p","pre",p.desc));
- if(p.work&&p.work.length){v.append(withI("check-circle",tr("common.working"),"h4"));const d=el("div","ok");p.work.forEach(w=>d.append(el("span","",w)));v.append(d)}
+ const v=$("vb"),head=el("header","pv-head"),body=el("div","pv-body"),heading=el("div","pv-title"),title=el("h2","",p.title);
+ v.replaceChildren();title.id="viewTitle";heading.append(title);
+ if(p.credit)heading.append(withI("users","By "+p.credit,"p","post-maintainer"));
+ const x=el("button","pv-x");x.type="button";x.setAttribute("aria-label",tr("common.close"));x.append(ico("x"));x.onclick=close_;head.append(heading,x);v.append(head,body);
+ const box=(icon,label,...nodes)=>{const s=el("section","pv-box");if(label)s.append(withI(icon,label,"h4"));s.append(...nodes);body.append(s);return s};
+ const facts=el("div","pv-facts");
+ if(p.status)facts.append(el("span","tag "+p.status,tr("status."+({stable:"stable",beta:"beta",test:"testing"}[p.status]||"none"))));
+ [["layers",p.rom],["smartphone",p.android],["box",p.build],["hard-drive",p.size],["calendar",p.date]].forEach(([i,value])=>{if(value&&value!=="Not applicable")facts.append(withI(i,value,"span","pv-fact"))});
+ if(facts.children.length)body.append(facts);
+ const sh=(p.shots||[]).filter(okImg);
+ if(sh.length){const d=el("div","pv-shots");sh.forEach((u,n)=>{const b=el("button"),i=el("img");b.type="button";b.setAttribute("aria-label","Screenshot "+(n+1));i.src=u;i.alt="";i.decoding="async";b.onclick=()=>{$("lbi").src=u;$("lb").classList.add("on")};b.append(i);d.append(b)});body.append(d)}
+ const namedLinks=postButtonLinks(p),main=namedLinks.find(l=>l.category==="download")||namedLinks[0];
+ if(namedLinks.length){const links=el("div","pv-links");[main,...namedLinks.filter(l=>l!==main)].forEach(l=>{const link=withI(l.icon,l.t,"a",l===main?"btn g pv-main":"btn");link.href=safe(l.u);link.target="_blank";link.rel="noopener noreferrer";link.dataset.category=l.category;links.append(link)});body.append(links)}
+ if(p.chg)box("file-text",tr("common.changelog"),(()=>{const u=el("ul","pv-list");p.chg.split("|").map(s=>s.trim()).filter(Boolean).forEach(s=>u.append(el("li","",s)));return u})());
+ else if(p.desc)box("info","",el("p","pre",p.desc));
+ if(p.work&&p.work.length){const d=el("div","ok");p.work.forEach(w=>d.append(el("span","",w)));box("check-circle",tr("common.working"),d)}
  const bugOptions=Array.isArray(p.bugsOptions)?p.bugsOptions:[];
- if(bugOptions.length||p.bugs){v.append(withI("alert",tr("common.knownBugs"),"h4"));if(bugOptions.length){const d=el("div","known-bug-list");bugOptions.forEach(bug=>d.append(el("span","",bug)));v.append(d)}if(p.bugs)v.append(el("div","bg",p.bugs))}
- const sh=(p.shots||[]).filter(okImg);if(sh.length){const d=el("div","sh");sh.forEach(u=>{const i=el("img");i.src=u;i.alt="Screenshot";i.decoding="async";i.onclick=()=>{$("lbi").src=u;$("lb").classList.add("on")};d.append(i)});v.append(d)}
- if(p.steps&&p.steps.length){v.append(withI("list-checks",tr("common.installGuide"),"h4"));const o=el("ol");p.steps.forEach(s=>o.append(el("li","",s)));v.append(o)}
- const a=el("div","acts");
+ if(bugOptions.length||p.bugs){const nodes=[];if(bugOptions.length){const d=el("div","known-bug-list");bugOptions.forEach(bug=>d.append(el("span","",bug)));nodes.push(d)}if(p.bugs)nodes.push(el("p","pre",p.bugs));box("alert",tr("common.knownBugs"),...nodes).classList.add("pv-bugs")}
+ if(p.steps&&p.steps.length){const o=el("ol");p.steps.forEach(s=>o.append(el("li","",s)));box("list-checks",tr("common.installGuide"),o)}
+ const communities=communitiesForPost(p);
+ if(communities.length){const links=el("div","pv-links");communities.forEach(item=>{const link=withI(POST_LINK_ICONS.includes(item.icon)?item.icon:"users",item.buttonText||item.name,"a","btn community-link");link.href=safe(item.url);link.target="_blank";link.rel="noopener noreferrer";link.dataset.category="community";if(item.description)link.title=item.description;links.append(link)});box("users",tr("section.community"),links)}
+ if(p.credits)body.append(el("p","sub","Credits: "+p.credits));
+ const a=el("footer","pv-foot");
  if(p.zip&&/^data:[\w\/+.\-]*;base64,/.test(p.zip.data||"")){const z=withI("file-archive",p.zip.name+" ("+(p.zip.size<1048576?Math.round(p.zip.size/1024)+" KB":(p.zip.size/1048576).toFixed(1)+" MB")+")","button","btn p");z.type="button";z.onclick=()=>{try{const bin=atob(p.zip.data.split(",")[1]),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);const url=URL.createObjectURL(new Blob([u],{type:"application/octet-stream"}));const a2=document.createElement("a");a2.href=url;a2.download=p.zip.name.replace(/[\\/:*?"<>|]/g,"_");document.body.append(a2);a2.click();a2.remove();setTimeout(()=>URL.revokeObjectURL(url),4000)}catch(x){toast("Download failed / Download nahi hua")}};a.append(z)}
  if(unlocked){const x=withI("trash",tr("common.delete"),"button","btn s d");x.type="button";x.onclick=()=>{if(x.dataset.s){deletePost(p.id)}else{x.dataset.s=1;x.textContent=tr("common.confirm")}};a.append(x)}
- const c=el("button","btn",tr("common.close"));c.type="button";c.onclick=close_;a.append(c);v.append(a);$("view").classList.add("on")
+ const c=withI("x",tr("common.close"),"button","btn pv-close");c.type="button";c.onclick=close_;a.append(c);v.append(a);
+ if(!$("view").classList.contains("on"))viewReturn=document.activeElement;$("view").classList.add("on");document.documentElement.classList.add("pv-open");x.focus({preventScroll:true})
 }
-function close_(){$("view").classList.remove("on")}
+function close_(){if(!$("view").classList.contains("on"))return;$("view").classList.remove("on");document.documentElement.classList.remove("pv-open");if(viewReturn&&viewReturn.isConnected)viewReturn.focus({preventScroll:true});viewReturn=null}
 $("view").onclick=e=>{if(e.target.id==="view")close_()};$("lb").onclick=()=>$("lb").classList.remove("on");
 document.onkeydown=e=>{
- if(e.key==="Escape"){$("lb").classList.remove("on");close_();$("adm").classList.remove("on")}
+ if(e.key==="Escape"){if($("lb").classList.contains("on")){$("lb").classList.remove("on");return}close_();$("adm").classList.remove("on")}
 };
 
 // ===== admin =====
@@ -1058,13 +1119,55 @@ function sanitizedGuideHtml(html){
 }
 function renderGuideContent(){
  if(!contentReady)return;
- const root=document.querySelector('.fc[data-f="Guides"]');root.replaceChildren();
- siteContent.guides.forEach(item=>{
-  const title=el("h2","t"),glyph=ico(guideGlyph(item.title,item.id));
-  glyph.classList.add("heading-glyph");title.append(glyph,el("span","",item.title));
-  if(/^[\w-]+$/.test(item.id))title.id=item.id;
-  root.append(title,sanitizedGuideHtml(item.html))
- })
+ const root=document.querySelector('.fc[data-f="Guides"]'),grid=el("div","guide-grid"),extra=el("div","guide-grid guide-extra"),heading=el("h2","t"),glyph=ico("book"),more=[];
+ glyph.classList.add("heading-glyph");heading.append(glyph,el("span","",tr("nav.guides")));let moreTitle="";
+ siteContent.guides.forEach((item,index)=>{
+  const holder=el("div");holder.append(sanitizedGuideHtml(item.html));
+  holder.querySelectorAll(".gd").forEach(group=>{
+   const list=[...group.querySelectorAll(":scope>details")];if(!list.length)return;
+   const label=group.querySelector(":scope>h4");if(label){moreTitle=moreTitle||label.textContent.trim();label.remove()}
+   list.forEach(d=>{const s=d.querySelector(":scope>summary"),name=s?s.textContent.trim():"Guide";if(s)s.remove();more.push([name,[...d.childNodes]]);d.remove()});
+   if(!group.textContent.trim())group.remove()
+  });
+  const card=guideCard(item.title,guideGlyph(item.title,item.id),index===0,...holder.childNodes);if(/^[\w-]+$/.test(item.id))card.id=item.id;grid.append(card)
+ });
+ more.forEach(([name,nodes])=>extra.append(guideCard(name,/kernel/i.test(name)?"cpu":/root/i.test(name)?"shield":/gapps/i.test(name)?"box":/edl|qfil/i.test(name)?"flame":/recovery/i.test(name)?"rotate-ccw":"book",false,...nodes)));
+ root.replaceChildren(heading,grid);
+ if(more.length){const h=el("h3","guide-more",moreTitle||"More guides");h.prepend(ico("list-checks"));root.append(h,extra)}
+ polishSection(root)
+}
+function copyRow(text,label){
+ const row=el("div","cmd-row"),c=el("button","cmd-btn");row.append(el("code","",text));c.type="button";c.setAttribute("aria-label",tr("common.copy")+": "+(label||text));c.append(ico("copy"));
+ c.onclick=async()=>{try{await navigator.clipboard.writeText(text);c.replaceChildren(ico("check-circle"));setTimeout(()=>c.replaceChildren(ico("copy")),1500);toast(tr("common.copied")+(label?": "+label:""))}catch(e){toast(tr("common.copyFailed"))}};
+ row.append(c);return row
+}
+function sectionGlyph(text){
+ const key=text.toLowerCase();
+ return([[/serial/,"wrench"],[/requirement/,"list-checks"],[/dual sim|dsds/,"sim"],[/backup/,"save"],[/erase/,"trash"],[/thunder/,"bolt"],[/hyperos|flyme|\brom\b.*step/,"layers"],[/docomo|at&t/,"globe"],[/crossflash/,"rotate-ccw"],[/sideload|adb/,"terminal"],[/engineering|\babl/,"cpu"],[/install|step/,"list-checks"],[/table|reference/,"table"],[/hxd|hex|fix/,"pencil"],[/model|stock|aosp|v60|velvet|wing/,"smartphone"]].find(([test])=>test.test(key))||[0,"info"])[1]
+}
+// Turns plain guide markup (tables, commands, headings, warnings) into cards. Text is never changed.
+function polishSection(root){
+ root.classList.add("sec");
+ root.querySelectorAll(".tw table").forEach(table=>{
+  const rows=[...table.rows],labels=rows.length?[...rows[0].cells].map(c=>c.textContent.trim()):[];
+  if(rows.length<2||![...rows[0].cells].every(c=>c.tagName==="TH")||rows.some(x=>x.cells.length!==labels.length))return;
+  const grid=el("div","sec-grid");
+  rows.slice(1).forEach(row=>{const card=el("div","sec-card"),head=el("div","nt-head"),mark=el("span","cmd-mark"),cells=[...row.cells],name=el("b"),old=cells[0].querySelector("svg");
+   if(old)old.remove();name.append(...cells[0].childNodes);mark.append(old||ico(sectionGlyph(name.textContent)));head.append(mark,name);card.append(head);
+   cells.slice(1).forEach((cell,n)=>{const part=el("div","sec-part"),value=el("div");value.append(...cell.childNodes);part.append(el("span","sec-label",labels[n+1]),value);card.append(part)});grid.append(card)});
+  table.closest(".tw").replaceWith(grid)
+ });
+ root.querySelectorAll("li code,p code").forEach(code=>{const text=code.textContent;if(!/^(?:adb |fastboot |"1",")/.test(text))return;
+  [code.previousSibling,code.nextSibling].forEach(node=>{if(node&&node.nodeName==="BR")node.remove()});code.replaceWith(copyRow(text))});
+ root.querySelectorAll("h4").forEach(h=>{if(!h.querySelector("svg"))h.prepend(ico(sectionGlyph(h.textContent)))});
+ root.querySelectorAll(".warn").forEach(w=>{if(!w.querySelector("svg"))w.prepend(ico("alert"))});
+ root.querySelectorAll("ul>li").forEach(li=>{if(!li.querySelector(":scope>svg"))li.prepend(ico("check-circle"))})
+}
+function guideCard(title,icon,open,...content){
+ const card=el("details","cmd-card guide-card"),s=el("summary"),mark=el("span","cmd-mark"),copy=el("span","cmd-copy"),body=el("div","guide-body"),arrow=ico("chevron-down");
+ body.append(...content);const steps=body.querySelectorAll("ol>li").length;arrow.classList.add("cmd-arrow");mark.append(ico(icon));copy.append(el("b","",title));
+ if(steps)copy.append(el("span","cmd-meta",steps+(steps===1?" step":" steps")));
+ s.append(mark,copy,arrow);card.append(s,body);card.open=open;return card
 }
 function guideGlyph(title,id){
  const key=(String(id||"")+" "+String(title||"")).toLowerCase();
@@ -1271,22 +1374,52 @@ $("savePublish").onclick=async()=>{
 };
 syncCommunities();updateSaveBar();
 renderDriveFolders();renderCustomFolderAdmin();renderImageAdmin();renderCommunityIcons();renderCommunityAdmin();renderPostCommunityOptions([]);renderGuideAdmin();renderCommandAdmin();renderGuideContent();
-function cmdRender(){const q=($("cq").value||"").toLowerCase(),b=$("cmds");b.replaceChildren();
- siteContent.commands.filter(([t,k,l,n])=>!q||(t+" "+l.join(" ")+" "+n).toLowerCase().includes(q)).forEach(([t,k,l,n])=>{
-  const d=el("details");d.open=!!q;d.append(el("summary","",t));
-  if(n)d.append(el("p","bg",n));
-  const w=el("div");l.forEach(x=>{
-   if(x.startsWith("t:")){w.append(el("p","sub",x.slice(2)));return}
-   if(x.startsWith("# ")){w.append(el("p","sub",x.slice(2)));return}
-   if(k==="list"){const r=el("div");r.append(el("code","",x));r.style.margin="4px 0";w.append(r);return}
-   const r=el("div","cmd");r.append(el("code","",x));const c=withI("copy",tr("common.copy"),"button","btn s");c.type="button";c.onclick=async()=>{try{await navigator.clipboard.writeText(x);toast(tr("common.copied"))}catch(e){toast(tr("common.copyFailed"))}};r.append(c);w.append(r)});
+const CMD_FILTERS=[["all","All","layers"],["adb","ADB","smartphone"],["fastboot","Fastboot","bolt"],["edl","EDL","cpu"],["reference","Reference","table"]];
+let cmdFilter="all";const cmdOpen=new Set();
+function cmdGlyph(title){
+ const key=title.toLowerCase();
+ return([[/backup/,"save"],[/erase|wipe/,"trash"],[/sim\b|dsds/,"sim"],[/9008|detect.*windows/,"search"],[/\bedl\b/,"cpu"],[/reboot|detection/,"rotate-ccw"],[/recovery/,"shield"],[/gapps/,"box"],[/kernel/,"settings"],[/super|partition/,"hard-drive"],[/vbmeta/,"lock"],[/fastboot/,"bolt"],[/sideload|rom\b/,"download"],[/engineering|menu/,"wrench"],[/file/,"file-text"]].find(([test])=>test.test(key))||[0,"terminal"])[1]
+}
+function cmdKinds(title,kind,lines){
+ const kinds=new Set();if(kind==="list")kinds.add("reference");
+ else lines.forEach(line=>{if(/^adb\b/.test(line))kinds.add("adb");if(/^fastboot\b/.test(line))kinds.add("fastboot")});
+ if(/\bedl\b|9008/i.test(title))kinds.add("edl");
+ return kinds
+}
+const cmdErases=line=>/\berase\b|wipe-super|factory reset|format (?:data|userdata)/i.test(line);
+function cmdRender(){
+ const q=($("cq").value||"").trim().toLowerCase(),b=$("cmds"),chips=$("cmdFilters");b.replaceChildren();chips.replaceChildren();
+ CMD_FILTERS.forEach(([key,label,icon])=>{const chip=withI(icon,label,"button","cmd-chip");chip.type="button";chip.setAttribute("aria-pressed",String(cmdFilter===key));chip.onclick=()=>{cmdFilter=key;cmdRender();const now=chips.querySelector('[aria-pressed="true"]');now.focus({preventScroll:true});chips.scrollLeft=now.offsetLeft-chips.offsetLeft-60};chips.append(chip)});
+ siteContent.commands.filter(([t,k,l,n])=>(cmdFilter==="all"||cmdKinds(t,k,l).has(cmdFilter))&&(!q||(t+" "+l.join(" ")+" "+n).toLowerCase().includes(q))).forEach(([t,k,l,n])=>{
+  const d=el("details","cmd-card"),s=el("summary"),mark=el("span","cmd-mark"),copy=el("span","cmd-copy"),meta=el("span","cmd-meta"),parts=/^(\d+)\.\s*(.+)$/.exec(t),items=l.filter(x=>!x.startsWith("t:")&&!x.startsWith("# ")).length;
+  mark.append(ico(cmdGlyph(t)));meta.append(el("span","",(parts?"No. "+parts[1]+" · ":"")+items+(k==="list"?" item":" command")+(items===1?"":"s")));
+  if(cmdErases(t)||l.some(cmdErases))meta.append(withI("alert","Erases data","span","cmd-flag bad"));
+  if(/experimental/i.test(t))meta.append(withI("info","Experimental","span","cmd-flag"));
+  copy.append(el("b","",parts?parts[2]:t),meta);const arrow=ico("chevron-down");arrow.classList.add("cmd-arrow");s.append(mark,copy,arrow);d.append(s);
+  d.open=!!q||cmdOpen.has(t);s.onclick=()=>{if(d.open)cmdOpen.delete(t);else cmdOpen.add(t)};
+  const w=el("div","cmd-body"+(k==="list"?" cmd-list":""));if(n){const note=el("div","cmd-note");note.append(ico("alert"),el("span","",n));w.append(note)}
+  l.forEach(x=>{
+   if(x.startsWith("t:")||x.startsWith("# ")){w.append(el("p","cmd-hint",x.slice(2)));return}
+   if(k==="list"){w.append(el("code","",x));return}
+   const row=el("div","cmd-row"+(cmdErases(x)?" bad":"")),c=el("button","cmd-btn");row.append(el("code","",x));c.type="button";c.setAttribute("aria-label",tr("common.copy")+": "+x);c.append(ico("copy"));
+   c.onclick=async()=>{try{await navigator.clipboard.writeText(x);c.replaceChildren(ico("check-circle"));setTimeout(()=>c.replaceChildren(ico("copy")),1500);toast(tr("common.copied"))}catch(e){toast(tr("common.copyFailed"))}};row.append(c);w.append(row)});
   d.append(w);b.append(d)});
- if(!b.children.length)b.append(el("p","sub",tr("results.notFound")))}
+ if(!b.children.length)b.append(el("p","sub",tr("results.notFound")))
+}
 $("cq").oninput=cmdRender;cmdRender();
 const NT=[["OPEN KR", "South Korea (Open)", "\"1\",\"FFF,FFF,FFFFFFFFFFFFFFFF,60\""], ["SKT KR", "South Korea (SK Telecom)", "\"1\",\"FFF,FFF,FFFFFFFFFFFFFFFF,61\""], ["KT KR", "South Korea (KT)", "\"1\",\"FFF,FFF,FFFFFFFFFFFFFFFF,62\""], ["LGU KR", "South Korea (LG U+)", "\"1\",\"FFF,FFF,FFFFFFFFFFFFFFFF,63\""], ["ATT US", "USA (AT&T)", "\"1\",\"310,160,6D38FFFFFFFFFFFFFF\""], ["TMO US", "USA (T-Mobile)", "\"1\",\"310,260,FFFFFFFFFFFFFFFF,FF\""], ["USC US", "USA (US Cellular)", "\"1\",\"FFF,FFF,FFFFFFFFFFFFFFFF,81\""], ["OPEN CA", "Canada (Open)", "\"1\",\"FFF,FFF,FFFFFFFFFFFFFFFF,82\""], ["AMZ US", "USA (Amazon Prime)", "\"1\",\"FFF,FFF,FFFFFFFFFFFFFFFF,83\""], ["OPEN EU", "Europe (Open / EA40G)", "\"1\",\"FFF,FFF,FFFFFFFFFFFFFFFF,11\""], ["OPEN CIS", "CIS Region (Open)", "\"1\",\"FFF,FFF,FFFFFFFFFFFFFFFF,12\""], ["OPEN RU", "Russia (Open)", "\"1\",\"FFF,FFF,FFFFFFFFFFFFFFFF,13\""], ["OPEN SCA", "South & Central America", "\"1\",\"FFF,FFF,FFFFFFFFFFFFFFFF,31\""], ["OPEN ESA", "East & South Asia", "\"1\",\"FFF,FFF,FFFFFFFFFFFFFFFF,51\""], ["OPEN HK", "Hong Kong (Open)", "\"1\",\"FFF,FFF,FFFFFFFFFFFFFFFF,54\""], ["OPEN TW", "Taiwan (Open)", "\"1\",\"FFF,FFF,FFFFFFFFFFFFFFFF,55\""], ["OPEN SG", "Singapore (Open)", "\"1\",\"FFF,FFF,FFFFFFFFFFFFFFFF,56\""], ["OPEN AU", "Australia (Open)", "\"1\",\"FFF,FFF,FFFFFFFFFFFFFFFF,57\""], ["OPEN AME", "Africa & Middle East", "\"1\",\"FFF,FFF,FFFFFFFFFFFFFFFF,71\""], ["OPEN CN", "China (Open)", "\"1\",\"FFF,FFF,FFFFFFFFFFFFFFFF,91\""], ["TMO COM", "Europe (T-Mobile / Telekom)", "\"1\",\"262,01F,FFFFFFFFFFFFFFFF,FF\""], ["ORG COM", "Europe (Orange)", "\"1\",\"208,01F,FFFFFFFFFFFFFFFFFF\""], ["H3G COM", "Europe (Three / 3)", "\"1\",\"222,99F,FFFFFFFFFFFFFFFF,FF\""], ["TMN PT", "Portugal (TMN / MEO)", "\"1\",\"268,06F,FFFFFFFFFFFFFFFF,01\""], ["PLS PL", "Poland (Plus)", "\"1\",\"260,01F,FFFFFFFFFFFFFFFF,FF\""], ["P4P PL", "Poland (Play)", "\"1\",\"260,06F,FFFFFFFFFFFFFFFF,FF\""], ["O2 GB", "United Kingdom (O2)", "\"1\",\"234,10F,FFFFFFFFFFFFFFFF,FF\""], ["VIV BR", "Brazil (Vivo)", "\"1\",\"724,06F,FFFFFFFFFFFFFFFF,FF\""], ["CLR BR", "Brazil (Claro)", "\"1\",\"724,05F,FFFFFFFFFFFFFFFF,FF\""], ["TIM BR", "Brazil (TIM)", "\"1\",\"724,02F,FFFFFFFFFFFFFFFF,FF\""], ["BOI BR", "Brazil (Oi)", "\"1\",\"724,16F,FFFFFFFFFFFFFFFF,FF\""], ["TCL MX", "Mexico (Telcel)", "\"1\",\"334,020,FFFFFFFFFFFFFFFF,FF\""], ["VZW / VZM US", "USA (Verizon)", "\"1\",\"311,480,FFFFFFFFFFFFFFFF,FF\""], ["CKT US", "USA (Cricket Wireless)", "\"1\",\"310,150,FFFFFFFFFFFFFFFF,10\""]];
-function ntRender(){const q=($("nq").value||"").toLowerCase(),b=$("ntb");b.replaceChildren();
- NT.filter(r=>!q||r.join(" ").toLowerCase().includes(q)).forEach(([c,g,z])=>{const row=el("tr");row.append(el("td","",c),el("td","",g));const td=el("td");td.append(el("code","",z));const cb=el("td");const bt=withI("copy",tr("common.copy"),"button","btn s");bt.type="button";bt.onclick=async()=>{try{await navigator.clipboard.writeText(z);toast(tr("common.copied")+": "+c)}catch(e){toast(tr("common.copyFailed"))}};cb.append(bt);row.append(td,cb);b.append(row)})}
+let ntAll=false;
+function ntRender(){
+ const q=($("nq").value||"").trim().toLowerCase(),b=$("ntb"),list=NT.filter(r=>!q||r.join(" ").toLowerCase().includes(q)),shown=q||ntAll?list:list.slice(0,8);b.replaceChildren();
+ shown.forEach(([c,g,z])=>{const card=el("div","nt-card"),head=el("div","nt-head"),mark=el("span","cmd-mark"),copy=el("span","cmd-copy");mark.append(ico("signal"));copy.append(el("b","",c),el("span","cmd-meta",g));head.append(mark,copy);card.append(head,copyRow(z,c));b.append(card)});
+ $("ntCount").textContent=shown.length+" of "+NT.length+" NT-Codes";
+ const more=$("ntMore");more.hidden=!!q;more.textContent=ntAll?"Show fewer / Kam dikhayein":"Show all "+NT.length+" codes / Sab codes dekhein";more.onclick=()=>{ntAll=!ntAll;ntRender();if(!ntAll)$("nq").scrollIntoView({block:"center"})};
+ if(!list.length)b.append(el("p","sub",tr("results.notFound")))
+}
 $("nq").oninput=ntRender;ntRender();
+["V600TM","V600EA","V600VM","V600AM"].forEach(model=>{const b=withI("copy",model,"button","cmd-chip");b.type="button";b.setAttribute("aria-label",tr("common.copy")+": "+model);b.onclick=async()=>{try{await navigator.clipboard.writeText(model);toast(tr("common.copied")+": "+model)}catch(e){toast(tr("common.copyFailed"))}};$("kdzModels").append(b)});
+["Network Fix","Stock ROMs (KDZ)"].forEach(name=>polishSection(document.querySelector('.fc[data-f="'+name+'"]')));
+
 const NAV=[["home","nav.home","home"],["community","nav.community","users"],["","nav.folders","folder"],["Thunder OS","nav.thunder","bolt"],["Custom ROMs","nav.custom","palette"],["Modules & Patches","nav.modules","puzzle"],["Guides","nav.guides","book"],["Stock ROMs (KDZ)","nav.stock","cpu"],["Network Fix","nav.network","signal"],["ADB & Fastboot","nav.commands","terminal"],["Drive Mega Pack","nav.drive","cloud-download"]];
 function navGo(k){
  if(k==="home"){fold=null;communityVisible=true;window._q="";tabs();render();window.scrollTo({top:0,behavior:"smooth"});return}
@@ -1659,15 +1792,17 @@ html:root:root:root[data-mode=light] body :is(.tag.test,.known-bug-list span){ba
 #neon .nx-romfolders .ic{width:18px;height:18px;color:var(--acc)}
 #neon .nx-romfolders small{display:block;font-weight:600;font-size:.68rem}
 @media(max-width:560px){#neon .nx-romfolders button{flex-direction:column;gap:4px;text-align:center;font-size:.72rem}}
-.v60-pop{position:fixed;z-index:35;right:14px;bottom:18px;width:min(300px,calc(100vw - 28px));padding:16px;border-radius:20px;background:var(--panel);color:var(--ink);border:1px solid var(--line);box-shadow:0 18px 44px #0008;transform:translateX(calc(100% + 30px));visibility:hidden;transition:transform .5s cubic-bezier(.2,.9,.3,1.1),visibility .5s}
+.v60-pop{position:fixed;z-index:35;right:10px;bottom:18px;width:196px;max-height:calc(100dvh - 190px);overflow-y:auto;overscroll-behavior:contain;padding:10px;border-radius:18px;background:var(--panel);color:var(--ink);border:1px solid var(--line);box-shadow:0 14px 34px #0007;transform:translateX(calc(100% + 24px));visibility:hidden;transition:transform .35s cubic-bezier(.2,.9,.3,1),visibility .35s}
 .v60-pop.on{transform:none;visibility:visible}
-.v60-pop h3{margin:0 40px 4px 0;font-size:1.05rem;text-align:left;color:var(--ink)}
-.v60-pop p{margin:0 0 12px;font-size:.8rem;color:var(--mut);text-align:left}
-.v60-pop a{display:flex;align-items:center;gap:10px;margin-top:8px;padding:10px 12px;border-radius:12px;background:var(--c);color:#fff;font-weight:800;font-size:.84rem;text-decoration:none}
-.v60-pop .ic{width:18px;height:18px;margin:0}
-.v60-pop .v60-x{position:absolute;top:10px;right:10px;display:grid;place-items:center;width:34px;height:34px;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-@media(max-width:999px){.v60-pop{bottom:104px}}
-@media(prefers-reduced-motion:reduce){html:root:root:root body #neon .nx-hero h1,html:root:root:root body #neon .nx-hero h1 b{animation:none}.v60-pop{transition:none}}`;
+.v60-pop-head{display:flex;align-items:center;gap:8px;margin-bottom:4px;padding-left:6px}.v60-pop h3{flex:1;margin:0;font-size:.9rem;line-height:1.2;text-align:left;color:var(--ink)}
+.v60-pop a{display:flex;align-items:center;gap:10px;min-height:42px;padding:4px 6px;border-radius:12px;color:var(--ink);font-weight:700;font-size:.8rem;text-decoration:none}.v60-pop a:hover{background:var(--card)}
+.v60-pop a .ic{box-sizing:border-box;flex:none;width:30px;height:30px;margin:0;padding:7px;border-radius:50%;background:var(--c);color:#fff}.v60-pop a span{min-width:0;overflow-wrap:anywhere}
+.v60-pop .v60-x{flex:none;display:grid;place-items:center;width:36px;height:36px;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}.v60-pop .v60-x .ic{width:16px;height:16px;margin:0}
+.v60-tab{position:fixed;z-index:35;right:0;bottom:30px;display:flex;flex-direction:column;align-items:center;gap:7px;width:40px;padding:12px 0;border:1px solid var(--line);border-right:0;border-radius:16px 0 0 16px;background:var(--panel);color:var(--ink);box-shadow:-6px 8px 22px #0005;font:700 .74rem/1 inherit;font-family:inherit;cursor:pointer;transform:translateX(110%);visibility:hidden;transition:transform .3s,visibility .3s}
+.v60-tab.on{transform:none;visibility:visible}.v60-tab .ic{width:20px;height:20px;margin:0;color:var(--acc)}.v60-tab span{writing-mode:vertical-rl;transform:rotate(180deg)}
+.v60-tab:focus-visible,.v60-pop a:focus-visible,.v60-pop .v60-x:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
+@media(max-width:999px){.v60-pop{bottom:108px}.v60-tab{bottom:120px;width:29px;border-radius:12px 0 0 12px}.v60-tab .ic{width:17px;height:17px}}
+@media(prefers-reduced-motion:reduce){html:root:root:root body #neon .nx-hero h1,html:root:root:root body #neon .nx-hero h1 b{animation:none}.v60-pop,.v60-tab{transition:none}}`;
 document.head.append(css);
 const box=$("neon");
 function folders(){
@@ -1678,14 +1813,21 @@ function folders(){
  lib.firstChild.after(row);
 }
 new MutationObserver(folders).observe(box,{childList:true});folders();
-const pop=el("aside","v60-pop");pop.setAttribute("aria-label","Join our community");
-const x=el("button","v60-x");x.type="button";x.setAttribute("aria-label","Close");x.append(ico("x"));x.onclick=()=>pop.classList.remove("on");
-pop.append(x,el("h3","","Join Our Community"),el("p","","Updates aur madad ke liye join karein."));
-const popLinks=el("div","v60-pop-links");fillCommunities(popLinks,"pop");popLinks.onclick=e=>{if(e.target.closest("a"))pop.classList.remove("on")};pop.append(popLinks);
-document.body.append(pop);
-const show=()=>document.querySelector(".ov.on")?setTimeout(show,2000):pop.classList.add("on");
-setTimeout(show,2500);
-addEventListener("keydown",e=>{if(e.key==="Escape")pop.classList.remove("on")});
+const POP_KEY="v60_community_closed",pop=el("aside","v60-pop"),tab=el("button","v60-tab");
+pop.id="communityPop";pop.setAttribute("aria-label","Join our community");
+tab.type="button";tab.setAttribute("aria-label","Open communities");tab.setAttribute("aria-controls","communityPop");tab.append(ico("users"),el("span","","Community"));
+function setPop(open,byUser){
+ pop.classList.toggle("on",open);tab.classList.toggle("on",!open);tab.setAttribute("aria-expanded",String(open));
+ if(byUser){try{if(open)localStorage.removeItem(POP_KEY);else localStorage.setItem(POP_KEY,"1")}catch(e){}(open?x:tab).focus({preventScroll:true})}
+}
+const x=el("button","v60-x"),popHead=el("div","v60-pop-head");x.type="button";x.setAttribute("aria-label","Close");x.append(ico("x"));x.onclick=()=>setPop(false,true);tab.onclick=()=>setPop(true,true);
+popHead.append(el("h3","","Join Our Community"),x);
+const popLinks=el("div","v60-pop-links");fillCommunities(popLinks,"pop");popLinks.onclick=e=>{if(e.target.closest("a"))setPop(false,true)};
+pop.append(popHead,popLinks);document.body.append(pop,tab);
+let popClosed=false;try{popClosed=localStorage.getItem(POP_KEY)==="1"}catch(e){}
+const show=()=>document.querySelector(".ov.on")?setTimeout(show,2000):tab.classList.contains("on")||setPop(true);
+if(popClosed)setPop(false);else setTimeout(show,2500);
+addEventListener("keydown",e=>{if(e.key==="Escape"&&pop.classList.contains("on")&&!document.querySelector(".ov.on"))setPop(false,true)});
 })();
 </script>
 <script>requestAnimationFrame(()=>document.documentElement.classList.remove("v60-wait","v60-night"));</script>
