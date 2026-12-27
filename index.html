@@ -1988,7 +1988,8 @@ if(popClosed)setPop(false);else setTimeout(show,2500);
 addEventListener("keydown",e=>{if(e.key==="Escape"&&pop.classList.contains("on")&&!document.querySelector(".ov.on"))setPop(false,true)});
 })();
 </script>
-<!-- V60 Dark app: download card on the home page -->
+<!-- V60APP_START 7 -->
+<!-- Added by the V60 Dark app: download card, people online, privacy link. The app replaces everything between these two marks. -->
 <script>(()=>{
 const css=document.createElement("style");css.textContent=`
 html:root:root:root body #nx-app{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px 14px;margin:0 0 14px;padding:12px 14px;border:1px solid var(--line);border-radius:22px;background:var(--panel);color:var(--ink);text-align:left}
@@ -2007,16 +2008,20 @@ html:root:root:root body #nx-app a{display:inline-flex;align-items:center;justif
 #nx-app .sl,#nx-app .sr{transform-origin:54px 70.5px}#nx-app .app-logo.open .sl{animation:app-left .75s cubic-bezier(.3,1.35,.5,1) both}#nx-app .app-logo.open .sr{animation:app-right .75s cubic-bezier(.3,1.35,.5,1) both}@keyframes app-left{from{transform:rotate(24.44deg)}}@keyframes app-right{from{transform:rotate(-24.44deg)}}
 .app-fly{position:fixed;z-index:95;display:block;width:60px;height:60px;border-radius:17px;pointer-events:none;box-shadow:0 14px 34px #000a}
 #nx-app li{animation:app-step .4s cubic-bezier(.2,.9,.3,1) backwards}#nx-app li:nth-child(2){animation-delay:.12s}#nx-app li:nth-child(3){animation-delay:.24s}@keyframes app-step{from{transform:translateY(12px);opacity:0}}
+/* People online, next to the owner's name. */
+.pf-name{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}#nx-on{display:inline-flex;align-items:center;gap:7px;padding:3px 10px 3px 9px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--ink);font-size:.76rem;font-weight:700;line-height:1.5;white-space:nowrap}#nx-on[hidden]{display:none}
+#nx-on i{position:relative;width:8px;height:8px;border-radius:50%;background:#22b866}#nx-on i::after{content:"";position:absolute;inset:0;border-radius:50%;background:inherit;animation:on-wave 2s ease-out infinite}@keyframes on-wave{to{transform:scale(3);opacity:0}}
+footer .privacy-link{display:inline-block;margin:10px 0;padding:6px 10px;color:inherit;text-decoration:underline;text-underline-offset:3px}
 /* The owner's name: square letters drawn by the page, so every computer and phone shows them sharp. */
 .pf-copy b.tiles{display:flex;flex-wrap:wrap;gap:4px;font-size:1rem;line-height:1}.pf-copy b.tiles i{display:grid;place-items:center;min-width:25px;height:25px;border-radius:7px;background:var(--ink);color:var(--panel);font:800 .95rem/1 Sora,Manrope,system-ui,sans-serif}.pf-copy b.tiles em{align-self:center;font-style:normal;padding:0 3px}
 #neon .pf-copy:has(.tiles){gap:7px}#neon .pf-copy small .ic{width:17px;height:17px;margin:0 6px 0 0;vertical-align:-.22em;color:#f5b52e;fill:#f5b52e40}:root[data-mode=light] #neon .pf-copy small .ic{color:#a86a00}
 #nx-app ol{grid-column:1/-1;margin:2px 0 4px;padding:12px 0 0 20px;border-top:1px solid var(--line);font-size:.88rem;line-height:1.55}#nx-app ol[hidden]{display:none}#nx-app li+li{margin-top:4px}
 @media(max-width:560px){html:root:root:root body #nx-app{grid-template-columns:auto minmax(0,1fr)}html:root:root:root body #nx-app a{grid-column:1/-1}}
-@media(prefers-reduced-motion:reduce){#nx-app *,#nx-app a,#nx-app a::before,#nx-app a::after{animation:none!important}}`;
+@media(prefers-reduced-motion:reduce){#nx-app *,#nx-app a,#nx-app a::before,#nx-app a::after,#nx-on i::after{animation:none!important}}`;
 document.head.append(css);
 /* The app's admin panel keeps the newest APK in app/. Before the first time, the APK next to this page is used. */
-const APP={name:"V60 Dark",version:"5.0",size:432249,file:"V60-Dark.apk"};
-Object.assign(HOME_ROMAN,{"V60 Dark app":"V60 Dark app","All ROMs, guides and tools":"Sab ROMs, guides aur tools","Download app":"App download karein","Download started":"Download shuru ho gayi","Send the file to your Android phone and open it there.":"File apne Android phone me bhejein aur wahan kholein.","Open the file when the download is complete.":"Download poori ho jaye to file kholein.","If Android asks, allow installing from this source.":"Android poochhe to is source se install ki ijazat dein.","Tap Install or Update.":"Install ya Update dabayein.","The app file is not on the website yet. Please try again later.":"App ki file abhi website par nahi hai. Thori der baad koshish karein."});
+const APP={name:"V60 Dark",version:"5.1",size:452996,file:"V60-Dark.apk"};
+Object.assign(HOME_ROMAN,{"Privacy policy":"Privacy policy","V60 Dark app":"V60 Dark app","All ROMs, guides and tools":"Sab ROMs, guides aur tools","Download app":"App download karein","Download started":"Download shuru ho gayi","Send the file to your Android phone and open it there.":"File apne Android phone me bhejein aur wahan kholein.","Open the file when the download is complete.":"Download poori ho jaye to file kholein.","If Android asks, allow installing from this source.":"Android poochhe to is source se install ki ijazat dein.","Tap Install or Update.":"Install ya Update dabayein.","The app file is not on the website yet. Please try again later.":"App ki file abhi website par nahi hai. Thori der baad koshish karein."});
 const LOGO='<svg class="app-logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="16 16 76 76"><defs><radialGradient id="va-bg" cx=".5" cy=".42" r=".75"><stop stop-color="#16365c"/><stop offset=".55" stop-color="#0a1c34"/><stop offset="1" stop-color="#040b16"/></radialGradient><linearGradient id="va-l" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4f8ff"/><stop offset=".5" stop-color="#9db7d6"/><stop offset="1" stop-color="#4e6c91"/></linearGradient><linearGradient id="va-r" x1="1" y1="0" x2="0" y2="1"><stop stop-color="#ffd9a8"/><stop offset=".45" stop-color="#ff8f6b"/><stop offset="1" stop-color="#d8437f"/></linearGradient><linearGradient id="va-m" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe9d2"/><stop offset=".5" stop-color="#e2a47c"/><stop offset="1" stop-color="#8f5a3b"/></linearGradient><linearGradient id="va-ring" x1="1" y1="0" x2="0" y2="1"><stop stop-color="#ffe2bd"/><stop offset=".35" stop-color="#f3a07b" stop-opacity=".85"/><stop offset=".7" stop-color="#f3a07b" stop-opacity=".08"/><stop offset="1" stop-color="#f3a07b" stop-opacity="0"/></linearGradient><filter id="va-gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.6"/></filter></defs><rect width="108" height="108" fill="url(#va-bg)"/><circle cx="54" cy="52" r="29" fill="none" stroke="url(#va-ring)" stroke-width="5" filter="url(#va-gl)" opacity=".9"/><circle cx="54" cy="52" r="29" fill="#050d1a" stroke="url(#va-ring)" stroke-width="1.700"/><g class="sl"><g transform="translate(39 38) rotate(65.56)"><rect x="-5.75" y="-5.75" width="47.75" height="11.5" rx="4.83" fill="url(#va-l)"/></g></g><g class="sr"><g transform="translate(69 38) rotate(114.44)"><rect x="-5.75" y="-5.75" width="47.75" height="11.5" rx="4.83" fill="url(#va-r)"/></g></g><circle cx="54" cy="70.500" r="7.400" fill="url(#va-m)"/><circle cx="54" cy="70.500" r="2.700" fill="#1c0f0a"/></svg>';
 const card=el("section");card.id="nx-app";card.setAttribute("aria-label","V60 Dark app");card.innerHTML=LOGO;
 const copy=el("div","app-copy"),meta=el("small"),link=el("a"),steps=el("ol"),label=el("span","","Download app"),calm=()=>matchMedia("(prefers-reduced-motion:reduce)").matches;steps.hidden=true;steps.setAttribute("role","status");
@@ -2045,10 +2050,24 @@ fetch("app/version.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).catch((
 });
 /* The home page is rebuilt when a post or the design changes, so the card goes back to its place. */
 const box=$("neon"),place=()=>{const hero=box&&box.querySelector("#nx-top");if(hero){if(card.nextElementSibling!==hero)hero.before(card)}else if(!box&&!card.isConnected)document.querySelector("main").prepend(card)};
+/* A free counter adds one per phone or computer for every ten minutes. It gets no name, account or place. */
+const COUNT="https://abacus.jasoncameron.dev/",SLOT=600000,mine={};
+const count=async(kind,key)=>{const r=await fetch(COUNT+kind+"/lgv60.dev/"+key,{cache:"no-store"});if(r.status===404)return 0;if(!r.ok)throw new Error("count");return(await r.json()).value||0};
+const once=async(name,value,key)=>{let seen=mine[name];try{seen=seen||localStorage.getItem(name)}catch(e){}if(seen===value)return count("get",key);const n=await count("hit",key);mine[name]=value;try{localStorage.setItem(name,value)}catch(e){}return n};
+const online=el("span");online.id="nx-on";online.hidden=true;online.setAttribute("role","status");online.append(el("i"),el("span"));
+async function people(){
+ if(document.hidden)return;const slot=Math.floor(Date.now()/SLOT),day=new Date(Date.now()+18000000).toISOString().slice(0,10);
+ try{const[now,before]=await Promise.all([once("v60_on",String(slot),"on-"+slot),count("get","on-"+(slot-1))]);online.lastChild.textContent=Math.max(now,before,1)+" online";online.hidden=false;await once("v60_day",day,"web-"+day)}catch(e){online.hidden=true}
+}
+people();setInterval(people,120000);document.addEventListener("visibilitychange",people);
+{const w=document.querySelector("footer .w"),a=el("a","privacy-link","Privacy policy");a.href="privacy.html";if(w){w.insertBefore(a,w.querySelector("button"));a.after(el("br"))}}
+/* When Google shows an ad fixed to the bottom of the screen, the dock moves above it. */
+{const dock=$("dock"),lift=()=>{const a=document.querySelector('ins.adsbygoogle[data-anchor-status="displayed"]'),r=a&&a.getBoundingClientRect(),h=r&&r.height&&r.top>innerHeight/2?innerHeight-r.top:0;if(dock)dock.style.translate=h>0?"0 -"+Math.round(h)+"px":""};
+new MutationObserver(lift).observe(document.body,{subtree:true,attributes:true,attributeFilter:["data-anchor-status"]});addEventListener("resize",lift)}
 /* Square and round letters such as those in the profile name come from emoji fonts and look blurred on Windows. */
 const plain=c=>{const n=c.codePointAt(0),i=[0x1F130,0x1F150,0x1F170].map(x=>n-x).find(x=>x>=0&&x<26);return i===undefined?"":String.fromCharCode(65+i)};
 function tidy(){
- const strip=$("profileStrip"),b=strip&&strip.querySelector(".pf-copy b"),small=strip&&strip.querySelector(".pf-copy small");if(!b||b.classList.contains("tiles"))return;
+ const strip=$("profileStrip"),b=strip&&strip.querySelector(".pf-copy b"),small=strip&&strip.querySelector(".pf-copy small");if(!b||b.dataset.tidy)return;b.dataset.tidy="1";{const row=el("div","pf-name");b.before(row);row.append(b,online)}
  const chars=Array.from(b.textContent.replace(/\uFE0F/g,""));
  if(chars.some(plain)){b.setAttribute("aria-label",chars.map(c=>plain(c)||c).join(""));b.setAttribute("role","text");b.classList.add("tiles");b.replaceChildren(...chars.filter(c=>c.trim()).map(c=>{const x=plain(c);return el(x?"i":"em","",x||c)}))}
  if(small&&/^\s*\u{1F451}/u.test(small.textContent)){small.textContent=small.textContent.replace(/^\s*\u{1F451}\uFE0F?\s*/u,"");small.prepend(ico("crown"))}
@@ -2056,6 +2075,7 @@ function tidy(){
 tidy();if($("profileStrip"))new MutationObserver(tidy).observe($("profileStrip"),{childList:true});
 place();if(box)new MutationObserver(place).observe(box,{childList:true});translateHome();if(!calm())setTimeout(openLogo,500);
 })();</script>
+<!-- V60APP_END -->
 <script>requestAnimationFrame(()=>document.documentElement.classList.remove("v60-wait","v60-night"));</script>
 </body>
 </html>
