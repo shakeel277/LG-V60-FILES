@@ -23,9 +23,10 @@ ul.ticks{display:grid;gap:9px;margin:0 0 12px;padding:0;list-style:none}ul.ticks
 .shots{display:grid;grid-auto-flow:column;grid-auto-columns:min(44vw,220px);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.shots img{display:block;width:100%;height:auto;border-radius:16px;scroll-snap-align:start;background:var(--deep)}
 .more{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}.more a{display:grid;gap:8px;padding:10px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);font-weight:700;text-decoration:none}.more img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;border-radius:12px;background:var(--deep)}.more small{color:var(--mut);font-weight:600}
 .box .fn{margin-top:10px}.wk{display:flex;align-items:center;gap:16px;margin-top:8px}.wk h1{margin:0}.wk>div{min-width:0}.wk>span,.wk>img{display:grid;place-items:center;width:76px;height:76px;flex:none;border-radius:22px;background:var(--g);color:#fff;object-fit:cover}.wk>span .ic{width:36px;height:36px}
-.votes{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.votes button{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:8px 12px;border:1px solid var(--line);border-radius:16px;background:var(--deep);font-weight:800}.votes button[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}.votes button:disabled{opacity:.6;cursor:default}.votes+p{margin-top:12px;color:var(--mut)}
+.votes{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.votes button{white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:8px 12px;border:1px solid var(--line);border-radius:16px;background:var(--deep);font-weight:800}.votes button[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}.votes button:disabled{opacity:.6;cursor:default}.votes+p{margin-top:12px;color:var(--mut)}
 footer{margin-top:44px;padding-top:22px;padding-bottom:calc(40px + env(safe-area-inset-bottom));border-top:1px solid var(--line);color:var(--mut);font-size:.92rem}a{color:var(--acc);text-underline-offset:3px}:is(a,button):focus-visible{outline:3px solid var(--acc);outline-offset:3px}
-.msg{padding:60px 0;text-align:center;color:var(--mut)}.links a:active,.more a:active{transform:translateY(1px)}
+.old details{border-top:1px solid var(--line)}.old details:first-of-type{border-top:0}.old summary{display:flex;flex-wrap:wrap;gap:4px 12px;min-height:50px;align-items:center;cursor:pointer;font-weight:700}.old summary small{color:var(--mut);font-weight:500}.old .links{margin:4px 0 14px}.old ul{margin:0 0 10px}
+.msg{padding:60px 0;text-align:center;color:var(--mut)}.toast{position:fixed;z-index:9;left:50%;bottom:26px;translate:-50% 0;max-width:calc(100vw - 32px);padding:12px 20px;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:700}.links a:active,.more a:active{transform:translateY(1px)}
 </style>
 <script>try{if(localStorage.getItem("v60_mode2")==="light")document.documentElement.dataset.mode="light"}catch(e){}</script>
 </head>
@@ -42,6 +43,8 @@ const h=(tag,o,...kids)=>{const e=document.createElement(tag);for(const k in o||
 const ico=n=>{const s=document.createElementNS(NS,"svg"),u=document.createElementNS(NS,"use");s.setAttribute("class","ic");s.setAttribute("aria-hidden","true");u.setAttribute("href","#i-"+($("i-"+n)?n:"external"));s.append(u);return s};
 const web=u=>{try{const x=new URL(String(u));return/^https?:$/.test(x.protocol)?x.href:""}catch(e){return""}};
 const PICTO=/(?![©®™])[\p{Extended_Pictographic}\p{Regional_Indicator}\uFE0F\u200D\u20E3]/gu;
+// Steps are numbered by the page. Numbers and symbols typed into them by hand are left out.
+const stepsOf=l=>{const s=(l||[]).map(x=>String(x).replace(PICTO,"").replace(/\s{2,}/g," ").trim()).filter(Boolean),own=/^\d+[.)]\s+/;return s.filter(x=>own.test(x)).length>1?s.map(x=>x.replace(own,"")):s};
 const clean=t=>String(t||"").replace(PICTO,"").replace(/^\s*\|\s*/,"").trim()||String(t||"");
 const img=u=>typeof u==="string"&&(/^(screenshots|folder-images)\/[\w./-]+$/.test(u)||/^data:image\/(jpe?g|png|webp);base64,/.test(u)||/^https:\/\//.test(u));
 const day=d=>{const x=new Date(d+"T00:00:00");return isNaN(x)?d:x.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})};
@@ -80,10 +83,10 @@ function drawWork(w,all,name){
   h("div",{class:"wk"},img(w.image)?h("img",{src:w.image,alt:""}):h("span",{},ico($("i-"+w.icon)?w.icon:ICON[w.type]||"box")),h("div",{},h("h1",{},title),h("p",{class:"by"},name))),
   h("ul",{class:"facts"},state&&h("li",{class:state[1]},state[0]),[["box",kind],["shield",{yes:"Root needed",no:"No root needed",any:"Root or no root"}[w.root]],["smartphone",w.works],["hard-drive",f&&size(f.size)],["calendar",w.date&&day(w.date)]].filter(x=>x[1]).map(([i,x])=>h("li",{},ico(i),x))),
   (f||l.length>0)&&box("download","Download "+title,h("div",{class:"links"},f&&h("a",{class:"main","data-get":"1",href:f.path,download:f.name},ico("download"),"Download ("+size(f.size)+")"),l.map((x,n)=>h("a",{class:!f&&!n&&"main","data-get":!f&&!n||["download","mirror"].includes(x.category)?"1":null,href:web(x.u),target:"_blank",rel:"noopener noreferrer"},ico(x.icon||"external"),clean(x.t)))),f&&h("p",{class:"by fn"},f.name)),
-  votes(w.id),
+  votes(w.id),talk(w.id,title),
   w.desc&&box("info","About this file",prose(w.desc)),
   (w.with||[]).length>0&&box("check-circle","Works with",h("ul",{class:"facts"},w.with.map(x=>h("li",{},ico("check"),x)))),
-  (w.steps||[]).length>0&&box("list-checks","How to install",h("ol",{},w.steps.map(x=>h("li",{},x)))),
+  (w.steps||[]).length>0&&box("list-checks","How to install",h("ol",{},stepsOf(w.steps).map(x=>h("li",{},x)))),
   shots.length>0&&h("section",{},h("h2",{},ico("image"),"Screenshots"),h("div",{class:"shots",tabindex:"0",role:"group","aria-label":"Screenshots"},shots.map((s,n)=>h("img",{src:s,alt:"Screenshot "+(n+1)+" of "+title,loading:"lazy"})))),
   all.length>1&&h("section",{},h("h2",{},ico("puzzle"),"More from "+name),h("div",{class:"more"},all.filter(x=>x!==w).slice(0,6).map(x=>h("a",{href:"post.html?id="+encodeURIComponent(x.id)},clean(x.title),h("small",{},[KIND[x.type]||"File",x.ver].filter(Boolean).join(" "))))))
  ].filter(Boolean))
@@ -95,24 +98,27 @@ function draw(posts,id,content){
  const title=clean(p.title),l=links(p),first=l.find(x=>x.category==="download")||l[0],shots=(p.shots||[]).filter(img),chg=(p.chg||"").split("|").map(s=>s.trim()).filter(Boolean),bugs=p.bugsOptions||[];
  document.title=title+" for LG V60 | LG V60 by Dark";document.querySelector("meta[name=description]").content=(title+" for the LG V60 ThinQ 5G. "+clean(p.desc).replace(/\s+/g," ")).slice(0,155);
  main.replaceChildren(...[
-  shots[0]&&h("img",{class:"cover",src:shots[0],alt:"Picture of "+title}),h("h1",{},title),p.credit&&h("p",{class:"by"},"By "+clean(p.credit)),
+  shots[0]&&h("img",{class:"cover",src:shots[0],alt:"Picture of "+title}),h("h1",{},title),(p.credit||p.by)&&h("p",{class:"by"},[p.credit&&"By "+clean(p.credit),p.by&&"Shared by "+clean(p.by)].filter(Boolean).join(". ")),
   h("ul",{class:"facts"},p.status&&h("li",{class:p.status},{stable:"Stable",beta:"Beta",test:"Testing"}[p.status]||p.status),[["layers",p.rom],["smartphone",p.android],["box",p.build],["hard-drive",p.size],["calendar",p.date&&day(p.date)]].filter(x=>real(x[1])).map(([i,x])=>h("li",{},ico(i),x))),
   p.desc&&box("info","About this file",prose(p.desc)),
   chg.length>0&&box("file-text","Changelog",h("ul",{class:"ticks"},chg.map(x=>h("li",{},ico("check"),h("span",{},x))))),
   ((p.work||[]).length>0||bugs.length>0||p.bugs)&&box("check-circle","What works",(p.work||[]).length>0&&h("ul",{class:"facts"},p.work.map(x=>h("li",{},ico("check"),x))),(bugs.length>0||p.bugs)&&h("h3",{},"Known bugs"),bugs.length>0&&h("ul",{class:"ticks"},bugs.map(x=>h("li",{class:"no"},ico("x"),h("span",{},x)))),p.bugs&&prose(p.bugs)),
-  (p.steps||[]).length>0&&box("list-checks","How to install",h("ol",{},p.steps.map(x=>h("li",{},x)))),
+  (p.steps||[]).length>0&&box("list-checks","How to install",h("ol",{},stepsOf(p.steps).map(x=>h("li",{},x)))),
   shots.length>1&&h("section",{},h("h2",{},ico("image"),"Screenshots"),h("div",{class:"shots",tabindex:"0",role:"group","aria-label":"Screenshots"},shots.slice(1).map((s,n)=>h("img",{src:s,alt:"Screenshot "+(n+1)+" of "+title,loading:"lazy"})))),
   l.length>0&&box("download","Download "+title,h("p",{},"The links open the service where the file is kept."),h("div",{class:"links"},[first,...l.filter(x=>x!==first)].map(x=>h("a",{class:x===first&&"main","data-get":x===first||["download","mirror"].includes(x.category)?"1":null,href:web(x.u),target:"_blank",rel:"noopener noreferrer"},ico(x.icon||"external"),clean(x.t))))),
-  votes(p.id),
+  olds(p),votes(p.id),talk(p.id,title),
   p.credits&&h("p",{class:"by"},"Credits: "+clean(p.credits)),more(posts,p)
  ].filter(Boolean))
 }
+const olds=p=>{const l=(Array.isArray(p.old)?p.old:[]).filter(o=>o&&o.v);return l.length?h("section",{class:"box old"},h("h2",{},ico("rotate-ccw"),"Older versions"),l.map(o=>h("details",{},h("summary",{},o.v,o.date&&h("small",{},day(o.date))),o.chg&&h("ul",{class:"ticks"},String(o.chg).split("\n").filter(Boolean).map(x=>h("li",{},ico("check"),h("span",{},x)))),h("div",{class:"links"},(o.links||[]).filter(x=>x&&x.t&&web(x.u)).map(x=>h("a",{href:web(x.u),target:"_blank",rel:"noopener noreferrer"},ico(x.icon||"external"),clean(x.t))))))):null};
+/* Reviews. The file that draws them is loaded only when the owner has switched them on. */
+let hub=null;const talk=(id,title)=>{if(!hub||hub.on===false||!hub.url)return null;const s=h("section",{class:"box"}),j=document.createElement("script");j.src="app/hub.js?v=12";j.onload=()=>{Hub.web();Hub.setup(hub,{toast:t=>{const x=h("div",{class:"toast",role:"status"},t);document.body.append(x);setTimeout(()=>x.remove(),3800)},app:"Website"});if(Hub.on())s.append(Hub.comments(id,title));else s.remove()};j.onerror=()=>s.remove();document.head.append(j);return s};
 function more(posts,p){
  const l=posts.filter(x=>x!==p&&(!p||x.folder===p.folder||x.cat===p.cat)).sort((a,b)=>String(b.date||"").localeCompare(String(a.date||""))).slice(0,6);
  return l.length?h("section",{},h("h2",{},ico("layers"),p?"More like this":"Newest files"),h("div",{class:"more"},l.map(x=>h("a",{href:"post.html?id="+encodeURIComponent(x.id)},img((x.shots||[])[0])&&h("img",{src:x.shots[0],alt:"",loading:"lazy"}),clean(x.title),h("small",{},[real(x.android)&&x.android,x.date&&day(x.date)].filter(Boolean).join(", ")))))):null
 }
 fetch("./",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(s=>{
- const m=/\/\*POSTS_START\*\/const PUBLISHED=([\s\S]*?);var SITE_CONTENT=([\s\S]*?);\/\*POSTS_END\*\//.exec(s);draw(JSON.parse(m[1]),new URLSearchParams(location.search).get("id"),JSON.parse(m[2]))
+ const m=/\/\*POSTS_START\*\/const PUBLISHED=([\s\S]*?);var SITE_CONTENT=([\s\S]*?);\/\*POSTS_END\*\//.exec(s);const c=JSON.parse(m[2]),l=JSON.parse(m[1]);hub=c.hub||null;(c.later||[]).forEach(p=>{if(p&&Date.parse(p.at)<=Date.now()&&!l.some(x=>x.id===p.id))l.unshift(p)});draw(l,new URLSearchParams(location.search).get("id"),c)
 }).catch(()=>$("post").replaceChildren(h("p",{class:"msg"},"The page could not load. Check your connection and try again. "),h("p",{class:"msg"},h("a",{href:"./"},"Go to all ROMs"))));
 </script>
 </body>

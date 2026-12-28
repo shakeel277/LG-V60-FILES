@@ -1988,7 +1988,7 @@ if(popClosed)setPop(false);else setTimeout(show,2500);
 addEventListener("keydown",e=>{if(e.key==="Escape"&&pop.classList.contains("on")&&!document.querySelector(".ov.on"))setPop(false,true)});
 })();
 </script>
-<!-- V60APP_START 10 -->
+<!-- V60APP_START 12 -->
 <!-- Added by the V60 Dark app: download card, people online, privacy link. The app replaces everything between these two marks. -->
 <script>(()=>{
 const css=document.createElement("style");css.textContent=`
@@ -2035,6 +2035,8 @@ html:root:root:root:root[data-motion=off] *,html:root:root:root:root[data-motion
 .pf-name{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}#nx-on{display:inline-flex;align-items:center;gap:7px;padding:3px 10px 3px 9px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--ink);font-size:.76rem;font-weight:700;line-height:1.5;white-space:nowrap}#nx-on[hidden]{display:none}
 #nx-on i{position:relative;width:8px;height:8px;border-radius:50%;background:#22b866}#nx-on i::after{content:"";position:absolute;inset:0;border-radius:50%;background:inherit;animation:on-wave 2s ease-out infinite}@keyframes on-wave{to{transform:scale(3);opacity:0}}
 footer .privacy-link{display:inline-block;margin:10px 0;padding:6px 10px;color:inherit;text-decoration:underline;text-underline-offset:3px}
+/* Pictures and links on the stock firmware page. */
+html:root .sec .kdz-shots{margin:0 0 14px;padding:2px 0 6px}html:root .sec .kdz-open{margin:0 0 10px}.sec .kdz-sub{margin:0 0 12px;color:var(--mut)}.sec .bx>ul{margin:0 0 14px}
 /* The owner's name: square letters drawn by the page, so every computer and phone shows them sharp. */
 .pf-copy b.tiles{display:flex;flex-wrap:wrap;gap:4px;font-size:1rem;line-height:1}.pf-copy b.tiles i{display:grid;place-items:center;min-width:25px;height:25px;border-radius:7px;background:var(--ink);color:var(--panel);font:800 .95rem/1 Sora,Manrope,system-ui,sans-serif}.pf-copy b.tiles em{align-self:center;font-style:normal;padding:0 3px}
 #neon .pf-copy:has(.tiles){gap:7px}#neon .pf-copy small .ic{width:17px;height:17px;margin:0 6px 0 0;vertical-align:-.22em;color:#f5b52e;fill:#f5b52e40}:root[data-mode=light] #neon .pf-copy small .ic{color:#a86a00}
@@ -2050,7 +2052,7 @@ html:root:root:root body #neon :is(#nx-work,#nx-talk) i>.ic{color:#fff!important
 @media(prefers-reduced-motion:reduce){#nx-app *,#nx-app a.app-main,#nx-app a.app-main::before,#nx-app a.app-main::after,#nx-on i::after{animation:none!important}}`;
 document.head.append(css);
 /* The app's admin panel keeps the newest APK in app/. Before the first time, the APK next to this page is used. */
-const APP={name:"V60 Dark",version:"5.4",size:514834,file:"V60-Dark.apk"};
+const APP={name:"V60 Dark",version:"6.0",size:762826,file:"V60-Dark.apk"};
 Object.assign(HOME_ROMAN,{"Privacy policy":"Privacy policy","V60 Dark app":"V60 Dark app","All ROMs, guides and tools":"Sab ROMs, guides aur tools","Download app":"App download karein","Download started":"Download shuru ho gayi","Send the file to your Android phone and open it there.":"File apne Android phone me bhejein aur wahan kholein.","Open the file when the download is complete.":"Download poori ho jaye to file kholein.","If Android asks, allow installing from this source.":"Android poochhe to is source se install ki ijazat dein.","Tap Install or Update.":"Install ya Update dabayein.","Dark's work":"Dark ka kaam","Modules, apps and files made by Dark":"Dark ke banaye hue modules, apps aur files","Show all":"Sab dekhein","New ROMs":"Nayi ROMs","Swipe, or let them play":"Swipe karein, ya khud chalne dein","View ROM":"ROM dekhein","The app file is not on the website yet. Please try again later.":"App ki file abhi website par nahi hai. Thori der baad koshish karein."});
 /* Animations on or off, for the whole page. It starts with what the phone or computer itself asks for. */
 const root=document.documentElement,kept=()=>{try{return localStorage.getItem("v60_motion")}catch(e){return null}};
@@ -2087,6 +2089,35 @@ if(!MAIN)fetch("app/version.json",{cache:"no-store"}).then(r=>r.ok?r.json():null
  if(v&&v.id==="dev.lgv60.admin"&&Number.isInteger(v.code)&&typeof v.name==="string"){APP.version=v.name;APP.size=v.size;APP.file="app/V60-Dark.apk?v="+v.code;show();translateHome();appPop(v);return}
  try{const r=await fetch(APP.file,{method:"HEAD",cache:"no-store"});missing=r.status===404}catch(e){}
 });
+/* ===== the owner's own order, set in the app: ROMs on the home page and the folders. New ones that have no place yet come first. ===== */
+const HOME=((SET.postOrder||{})["*home"]||[]).filter(x=>typeof x==="string"),spot=new Map(HOME.map((id,n)=>[id,n]));
+const homeOrder=(a,b)=>{const i=spot.get(a.id),j=spot.get(b.id);return i===undefined?j===undefined?String(b.date||"").localeCompare(String(a.date||"")):-1:j===undefined?1:i-j};
+function orderRail(){
+ const rail=box&&box.querySelector(".nx-roms");if(!rail||!HOME.length||rail.dataset.ordered)return;rail.dataset.ordered="1";const name=t=>tidyTitle(t).replace(/\s+/g," "),of=new Map(posts.map(p=>[name(p.title),p])),cols=[...rail.children].map(c=>{const b=c.querySelector(".nx-card>b");return[c,b&&of.get(name(b.textContent))]}),stock=cols.filter(x=>!x[1]),roms=cols.filter(x=>x[1]).sort((a,b)=>homeOrder(a[1],b[1]));
+ rail.append(...[...roms.slice(0,3),...stock,...roms.slice(3)].map(x=>x[0]))
+}
+/* ===== the stock firmware page, as the owner wrote it in the app ===== */
+const KDZ="Stock ROMs (KDZ)",kdz=SET.kdz&&typeof SET.kdz==="object"&&SET.kdz.title?SET.kdz:null,OLD_KDZ=kdz?fname(KDZ):"";
+function paras(text,cls){
+ const out=[];let ul=null;String(text||"").split("\n").map(t=>t.trim()).filter(Boolean).forEach(t=>{const m=/^[*•-]\s+(.*)$/.exec(t);if(!m){ul=null;out.push(el("p",cls,t));return}if(!ul){ul=el("ul");out.push(ul)}ul.append(el("li","",m[1]))});return out
+}
+function stockPage(){
+ const s=document.querySelector('.fc[data-f="'+KDZ+'"]'),bx=s&&s.querySelector(".bx");if(!kdz||!bx)return;
+ delete FOLDER_TEXT[KDZ];FNAME[KDZ]=kdz.title;FDESC[KDZ]=kdz.short||kdz.sub||"";
+ const h=s.querySelector("h2 span"),sub=s.querySelector(":scope>p.sub"),parts=[...paras(kdz.sub,"kdz-sub"),...paras(kdz.text,"kdz-lead")];if(h)h.textContent=kdz.title;if(sub)sub.remove();
+ goodLinks(kdz.links).forEach((l,n)=>{const p=el("p","kdz-open"),a=el("a",n?"btn":"btn g");a.href=safe(l.u);a.target="_blank";a.rel="noopener noreferrer";a.append(ico(GLYPH(l.icon)),document.createTextNode(l.t));p.append(a);parts.push(p)});
+ const shots=(kdz.shots||[]).filter(okImg);if(shots.length){const d=el("div","pv-shots kdz-shots");shots.forEach((u,n)=>{const b=el("button"),i=el("img");b.type="button";b.setAttribute("aria-label","Picture "+(n+1));i.src=u;i.alt="";i.loading="lazy";i.decoding="async";b.onclick=()=>{$("lbi").src=u;$("lb").classList.add("on")};b.append(i);d.append(b)});parts.push(d)}
+ parts.push(...paras(kdz.tip,"sub"));
+ if((kdz.models||[]).length){const c=el("div","cmd-filters kdz-models");c.id="kdzModels";kdz.models.forEach(m=>{const b=withI("copy",m,"button","cmd-chip");b.type="button";b.setAttribute("aria-label",tr("common.copy")+": "+m);b.onclick=async()=>{try{await navigator.clipboard.writeText(m);toast(tr("common.copied")+": "+m)}catch(e){toast(tr("common.copyFailed"))}};c.append(b)});parts.push(el("h4","","V60 models: tap to copy / Copy ke liye tap karein"),c)}
+ const rows=(kdz.rows||[]).filter(r=>r&&r.name);if(rows.length){const w=el("div","tw"),t=el("table"),line=(tag,cells)=>{const r=el("tr");cells.forEach(x=>r.append(el(tag,"",String(x||""))));return r};t.append(line("th",["Tab","Models","Builds"]),...rows.map(r=>line("td",[r.name,r.models,r.builds])));w.append(t);if(kdz.rowsTitle)parts.push(el("h4","",kdz.rowsTitle));parts.push(w)}
+ if(kdz.warn){const w=el("div","warn");kdz.warn.split("\n").filter(t=>t.trim()).forEach((t,n)=>{if(n)w.append(el("br"));w.append(document.createTextNode(t.trim()))});parts.push(w)}
+ bx.replaceChildren(...parts);polishSection(s);bx.querySelectorAll(".sec-card .cmd-mark").forEach(m=>m.replaceChildren(ico("smartphone")))
+}
+/* The same names on the home page's cards. */
+function stockNames(){
+ if(!kdz||!box)return;box.querySelectorAll(".nx-card>b").forEach(b=>{if(b.textContent==="Stock Firmware (KDZ)"&&b.nextElementSibling){b.textContent=kdz.title;b.nextElementSibling.textContent=kdz.short||""}});
+ box.querySelectorAll(".nx-folder b").forEach(b=>{if(b.textContent===OLD_KDZ)b.textContent=kdz.title})
+}
 /* ===== the ROMs in motion ===== */
 const say2=(en,ur)=>currentLanguage==="ur-Latn"?ur:en,tidyTitle=t=>String(t||"").replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu,"").replace(/^\s*\|\s*/,"").trim();
 let showTimer,showRail=null;
@@ -2094,7 +2125,7 @@ const showNext=()=>{clearTimeout(showTimer);if(!showRail||!moving())return;showT
  const r=showRail,box=r.getBoundingClientRect();if(!r.isConnected)return;
  if(!document.hidden&&box.bottom>80&&box.top<innerHeight-80&&!document.querySelector(".ov.on")&&!r.matches(":hover,:focus-within")&&Date.now()-(r.touched||0)>7000)r.go(r.at+1>=r.children.length?0:r.at+1);showNext()},3800)};
 function showBox(){
- const list=posts.filter(p=>["Thunder OS","Custom ROMs","PORT ROM"].includes(folderOf(p))).sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")));if(list.length<2)return null;
+ const list=posts.filter(p=>["Thunder OS","Custom ROMs","PORT ROM"].includes(folderOf(p))).sort(homeOrder);if(list.length<2)return null;
  const box=el("section","nx-box"),h=el("div","rs-head"),d=el("div"),rail=el("div","rs-rail"),dots=el("div","rs-dots"),mo=el("button","rs-motion");box.id="nx-show";box.setAttribute("aria-label","New ROMs");
  mo.type="button";mo.paint=()=>{const on=moving();mo.setAttribute("aria-pressed",String(on));mo.setAttribute("aria-label",on?"Animations on, switch off":"Animations off, switch on");mo.replaceChildren(ico(on?"pause":"play"),el("span","",on?"Animation on":"Animation off"))};mo.onclick=()=>setMoving(!moving());mo.paint();
  d.append(el("h2","","New ROMs"),el("small","","Swipe, or let them play"));h.append(ico("smartphone"),d,mo);rail.tabIndex=0;rail.setAttribute("role","group");rail.setAttribute("aria-label","New ROMs");dots.setAttribute("aria-hidden","true");
@@ -2151,7 +2182,7 @@ if(work.length&&$("posts"))new MutationObserver(()=>{
  g.prepend(...hit.map(w=>{const c=window.card(asPost(w)),t=c.querySelector(".tg");c.dataset.work=w.id;if(t)t.prepend(...tags(w));c.onclick=()=>openWork(w);c.onkeydown=e=>{if(e.key==="Enter")openWork(w)};return c}))
 }).observe($("posts"),{childList:true});
 /* The home page is rebuilt when a post or the design changes, so the card goes back to its place. */
-const box=$("neon"),place=()=>{const hero=box&&box.querySelector("#nx-top");if(hero){if(card.nextElementSibling!==hero)hero.before(card);if(!$("nx-show")){const s=showBox();if(s)hero.after(s)}const f=$("nx-folders");if(work.length&&f&&!$("nx-work"))f.after(workBox())}else if(!box&&!card.isConnected)document.querySelector("main").prepend(card)};
+const box=$("neon"),place=()=>{const hero=box&&box.querySelector("#nx-top");if(hero){orderRail();stockNames();if(card.nextElementSibling!==hero)hero.before(card);if(!$("nx-show")){const s=showBox();if(s)hero.after(s)}const f=$("nx-folders");if(work.length&&f&&!$("nx-work"))f.after(workBox())}else if(!box&&!card.isConnected)document.querySelector("main").prepend(card)};
 /* A free counter adds one per phone or computer for every ten minutes. It gets no name, account or place. */
 const COUNT="https://abacus.jasoncameron.dev/",SLOT=600000,mine={};
 const count=async(kind,key)=>{const r=await fetch(COUNT+kind+"/lgv60.dev/"+key,{cache:"no-store"});if(r.status===404)return 0;if(!r.ok)throw new Error("count");return(await r.json()).value||0};
@@ -2170,7 +2201,8 @@ function statPanel(p){
  if(s.dl===undefined)Promise.all(["dl","ok","bad"].map(k=>count("get",k+"-"+keyOf(id)))).then(([d,o,x])=>{Object.assign(s,{dl:Math.max(d,s.dl||0),ok:Math.max(o,s.ok||0),bad:Math.max(x,s.bad||0),off:false})}).catch(()=>{s.off=true}).finally(()=>b.paint());
  body.querySelectorAll(".pv-links a").forEach(a=>{if(["download","mirror"].includes(a.dataset.category)||a.classList.contains("pv-main"))a.addEventListener("click",()=>gotIt(id))})
 }
-{const first=window.open;window.open=function(p){const r=first.apply(this,arguments);if(p&&typeof p==="object"&&p.id)statPanel(p);return r}}
+/* The page uses the name open() for its posts, which hid the browser's own: buttons that open a link, such as Join now, showed an empty window. */
+{const first=window.open;window.open=function(p){if(typeof p==="string"){const a=el("a"),u=safe(p);if(u){a.href=u;a.target="_blank";a.rel="noopener noreferrer";a.click()}return null}const r=first.apply(this,arguments);if(p&&typeof p==="object"&&p.id)statPanel(p);return r}}
 const online=el("span");online.id="nx-on";online.hidden=true;online.setAttribute("role","status");online.append(el("i"),el("span"));
 async function people(){
  if(document.hidden)return;const slot=Math.floor(Date.now()/SLOT),day=new Date(Date.now()+18000000).toISOString().slice(0,10);
@@ -2189,8 +2221,17 @@ function tidy(){
  if(chars.some(plain)){b.setAttribute("aria-label",chars.map(c=>plain(c)||c).join(""));b.setAttribute("role","text");b.classList.add("tiles");b.replaceChildren(...chars.filter(c=>c.trim()).map(c=>{const x=plain(c);return el(x?"i":"em","",x||c)}))}
  if(small&&/^\s*\u{1F451}/u.test(small.textContent)){small.textContent=small.textContent.replace(/^\s*\u{1F451}\uFE0F?\s*/u,"");small.prepend(ico("crown"))}
 }
+try{stockPage()}catch(e){}
+{const o=SET.folderOrder;if(Array.isArray(o)&&o.length){const at=f=>{const n=o.indexOf(f);return n<0?999:n};OPT.folder.sort((a,b)=>at(a)-at(b))}if(kdz||Array.isArray(o)&&o.length){if(typeof tabs==="function")tabs();render()}}
+/* Posts the owner wrote for later: they appear once their time has come. */
+{const l=(Array.isArray(SET.later)?SET.later:[]).filter(p=>p&&p.id&&Date.parse(p.at)<=Date.now()&&!posts.some(x=>x.id===p.id)).map(({at,...p})=>p);if(l.length){posts=[...l,...posts];if(typeof tabs==="function")tabs();render()}}
+/* A GitHub token kept in a browser can be read by every script on the page, also by ads. The website's admin panel no longer keeps it. */
+try{const c=JSON.parse(localStorage.getItem("v60_gh_cfg")||"null");if(c&&c.tok){delete c.tok;localStorage.setItem("v60_gh_cfg",JSON.stringify(c))}}catch(e){}
+{const m=$("ghm");if(m){m.checked=false;(m.closest("label")||m).style.display="none"}const t=$("ght");if(t&&t.value)t.value=""}
 tidy();if($("profileStrip"))new MutationObserver(tidy).observe($("profileStrip"),{childList:true});
 place();if(box)new MutationObserver(place).observe(box,{childList:true});translateHome();if(!calm())setTimeout(openLogo,500);
+/* Weather, folders, reviews, About: in a file of its own. */
+{const s=el("script");s.src="app/plus.js?v=12";s.async=true;document.body.append(s)}
 })();</script>
 <!-- V60APP_END -->
 <script>requestAnimationFrame(()=>document.documentElement.classList.remove("v60-wait","v60-night"));</script>

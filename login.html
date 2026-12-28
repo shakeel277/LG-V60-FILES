@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Sign in for the V60 Dark app</title>
+<style>
+:root{--bg:#100d22;--card:#1a1733;--line:#3a2f6b;--ink:#f4f2ff;--mut:#b6b1d6;--acc:#b58bff;--g:linear-gradient(100deg,#8a3df0,#4655f0);color-scheme:dark}
+@media(prefers-color-scheme:light){:root{--bg:#f4f1fd;--card:#fff;--line:#d5c9f4;--ink:#171433;--mut:#565076;--acc:#6b2fd6;color-scheme:light}}
+*{box-sizing:border-box}body{display:grid;place-items:center;min-height:100dvh;margin:0;padding:18px;background:var(--bg);color:var(--ink);font:400 1rem/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{display:grid;justify-items:center;gap:14px;width:min(400px,100%);padding:28px 22px;border:1px solid var(--line);border-radius:26px;background:var(--card);text-align:center}h1{margin:0;font-size:1.5rem;line-height:1.2}p{margin:0;color:var(--mut)}
+#go{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;border-radius:99px;background:var(--g);color:#fff;font-weight:800;text-decoration:none}[hidden]{display:none!important}#place{min-height:46px}a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+/* Inside the website's own sign-in window only the button is shown. */
+.in body{min-height:0;padding:5px 0;background:none}.in main{width:100%;padding:0;border:0;background:none}.in :is(h1,#text,#note,#go){display:none}.in #place{display:grid;justify-content:center;width:100%}.in{color-scheme:normal!important}
+</style>
+</head>
+<body>
+<main><h1 id="title">Sign in with Google</h1><p id="text"></p><div id="place"></div><a id="go" hidden href="#">Back to the app</a><p id="note" role="status"></p></main>
+<script src="app/hub.js?v=12"></script>
+<script>
+"use strict";
+/* The V60 Dark app opens this page to sign in: Google does not allow its sign-in inside an app's own screens.
+   The app sends only the fingerprint of a secret. What comes back is a code that works once, for five minutes, and only together with that secret. */
+const $=id=>document.getElementById(id),q=new URLSearchParams(location.hash.slice(1)),ur=q.get("l")==="ur",T=(en,r)=>ur?r:en,mark=q.get("c")||"";
+history.replaceState(null,"",location.pathname);
+/* The website opens this page inside itself; any other website that tries that gets nothing. */
+let inside=false;try{inside=q.get("w")==="1"&&parent!==self&&parent.location.origin===location.origin}catch(e){}
+const site=f=>fetch("./",{cache:"no-cache"}).then(r=>r.text()).then(s=>{const m=/\/\*POSTS_START\*\/const PUBLISHED=[\s\S]*?;var SITE_CONTENT=([\s\S]*?);\/\*POSTS_END\*\//.exec(s);Hub.setup(JSON.parse(m[1]).hub,{L:T});if(!Hub.on())throw{code:"setup"};return f()});
+Hub.setup(null,{L:T});$("title").textContent=T("Sign in with Google","Google se sign in karein");$("text").textContent=Hub.WHO();$("go").textContent=T("Back to the app","App me wapas jayein");
+if(inside){
+ document.documentElement.classList.add("in");document.documentElement.dataset.mode=parent.document.documentElement.dataset.mode||"dark";
+ const tell=x=>parent.postMessage(x,location.origin),nonce=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,"0")).join("");
+ site(()=>Hub.button($("place"),nonce,async t=>{tell({v60say:T("Checking","Check ho raha hai")});try{tell({v60login:await Hub.post({a:"login",t,n:nonce})})}catch(e){tell({v60say:Hub.text(e)})}})).catch(e=>tell({v60say:Hub.text(e)}))
+}
+else if(!/^[\w-]{43}$/.test(mark)){$("text").textContent=T("Open this page from the V60 Dark app.","Yeh page V60 Dark app se khulta hai.")}
+else site(async()=>{
+ document.documentElement.dataset.mode=matchMedia("(prefers-color-scheme:light)").matches?"light":"dark";
+ await Hub.button($("place"),mark,async t=>{
+  $("note").textContent=T("Checking","Check ho raha hai");
+  try{const r=await Hub.post({a:"login",app:1,t,n:mark}),u="v60dark://login?code="+encodeURIComponent(r.code);$("place").hidden=true;$("title").textContent=T("You are signed in","Aap sign in ho gaye");$("text").textContent=T("Go back to the app to write.","Likhne ke liye app me wapas jayein.");$("note").textContent="";$("go").href=u;$("go").hidden=false;$("go").focus();location.href=u}
+  catch(e){$("note").textContent=Hub.text(e)}
+ })
+}).catch(e=>{$("note").textContent=Hub.text(e)});
+</script>
+</body>
+</html>
