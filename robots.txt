@@ -1,0 +1,4 @@
+# Written by the V60 Dark app
+User-agent: *
+Allow: /
+Sitemap: https://www.lgv60.dev/sitemap.xml
